@@ -1,7 +1,7 @@
 # Early Pulse
 
 An early-warning health app prototype for people far from care. It helps you understand your numbers and
-symptoms and **know when to see a doctor**. It does not diagnose. It has four separate checks:
+symptoms and **know when to see a doctor**. It does not diagnose. It has eight separate checks:
 
 - **Heart check**: vitals, symptoms and clinic results. Flags emergencies, estimates heart disease with a
   logistic-regression model trained in the browser on 1,920 patients (UCI Heart Disease + a 1,000-patient
@@ -13,6 +13,18 @@ symptoms and **know when to see a doctor**. It does not diagnose. It has four se
   COVID-19, TB, asthma/COPD flares and colds, with emergency triage and research guides.
 - **Lung X-ray check**: a convolutional neural network written from scratch in JavaScript, trained on 10,000
   chest X-rays (Normal, TB, bacterial pneumonia, viral pneumonia, COVID-19). Runs on the device.
+
+- **Parkinson's check**: early movement and non-movement signs, separating Parkinson's from common look-alikes.
+  Includes an honest test of the Oxford voice dataset (63-75% of held-out people), which is why the app doesn't score voices.
+- **Breast health check**: symptoms, risk factors and screening advice, plus a demo of a biopsy model trained on
+  the Wisconsin data (99% on held-out biopsies).
+- **Kidney check**: screening and lab-based models trained on 399 patients, plus eGFR (CKD-EPI 2021) staging.
+- **Thyroid check**: symptom pattern plus a 3-class model (normal / underactive / overactive) trained on
+  3,760 Garavan Institute patients that runs when a TSH result is entered (90.5% on held-out patients).
+- The diabetes check also scores symptoms with a model trained on the Early Stage Diabetes dataset (87.5%).
+
+Datasets reviewed but not used: heart failure records and Ljubljana breast cancer (they predict survival or
+recurrence, not early detection), UCI lung cancer (32 patients), BUPA liver disorders (no diagnosis column).
 
 A "When to see a doctor" page explains what the app is for and how soon to get care.
 This is a learning prototype, not a medical device.
@@ -29,6 +41,8 @@ This is a learning prototype, not a medical device.
 | `train/` | Training tools: `preprocess_lung.js`, `train_lung.js` (multi-core), `prepare_heart_data.js` |
 | `lung-model.bin/.json` | Trained X-ray network weights and its test results |
 | `samples/` | Five held-out test X-rays for trying the X-ray check |
+| `train/train_*.js` | One training script per model: breast, early diabetes, kidney, thyroid, Parkinson's |
+| `*-model.json` | Trained weights and test results for each model |
 | `build.js` | Assembles `early-pulse.html` from `src/` and the models |
 | `data/heart.csv` | UCI Heart Disease dataset (Cleveland, Hungary, VA Long Beach, Switzerland) |
 | `data/heart-combined.csv` | UCI + India cardiovascular dataset (1,920 patients), what the app trains on |

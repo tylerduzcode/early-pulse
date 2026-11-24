@@ -132,6 +132,8 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
 .pick.heart .ico{background:var(--accent-soft)}
 .pick.lungs .ico{background:var(--ok-soft)} .pick.lungs .ico svg path{stroke:var(--ok)}
 .pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
+.pick.kidney .ico{background:var(--warn-soft)} .pick.kidney .ico svg path{stroke:var(--warn)}
+.pick.thyroid .ico{background:var(--accent-soft)} .pick.thyroid .ico svg path{stroke:var(--accent-2)}
 .pick.park .ico{background:var(--peach)} .pick.park .ico svg path{stroke:#526281}
 .pick.xray .ico{background:var(--accent-soft)} .pick.xray .ico svg *{stroke:var(--accent-2)}
 .purpose{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--accent-3)}
@@ -193,6 +195,8 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
       <a href="#xray" data-view="xray">X-ray</a>
       <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
       <a href="#breast" data-view="breast">Breast</a>
+      <a href="#kidney" data-view="kidney">Kidney</a>
+      <a href="#thyroid" data-view="thyroid">Thyroid</a>
       <a href="#about" data-view="about">When to see a doctor</a>
     </nav>
   </header>
@@ -246,6 +250,20 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
         <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
         <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>
         <span class="go">Start breast check →</span>
+      </a>
+      <a class="pick kidney" href="#kidney">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C5.5 4 4 7.5 4 11s1.5 8 5 8c2 0 3-1.5 3-3.5 0-1.3-1.2-2-1.2-3.5S12 10 12 8.5C12 6 11 4 9 4zM15 4c3.5 0 5 3.5 5 7s-1.5 8-5 8c-2 0-3-1.5-3-3.5" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <h2>Kidney check</h2>
+        <p>Blood pressure, diabetes, swelling and any kidney labs. Calculates kidney function (eGFR) from a creatinine result.</p>
+        <ul><li>Models trained on 399 patients</li><li>Works with or without lab tests</li><li>Tells you which tests to ask for</li></ul>
+        <span class="go">Start kidney check →</span>
+      </a>
+      <a class="pick thyroid" href="#thyroid">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 11c-1-3-3.5-5-6-4.5C3.5 7 3 10 3.8 13c.7 2.5 2.7 4.5 5 4.5 1.8 0 3.2-1.3 3.2-3.5M12 11c1-3 3.5-5 6-4.5 2.5.5 3 3.5 2.2 6.5-.7 2.5-2.7 4.5-5 4.5-1.8 0-3.2-1.3-3.2-3.5" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Thyroid check</h2>
+        <p>Signs of an underactive or overactive thyroid, plus your TSH result if you have one.</p>
+        <ul><li>Model trained on 3,760 patients</li><li>Explains TSH results in plain words</li><li>Flags thyroid emergencies</li></ul>
+        <span class="go">Start thyroid check →</span>
       </a>
     </div>
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
@@ -763,6 +781,104 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
     </section>
   </section>
 
+  <!-- ============ KIDNEY CHECK ============ -->
+  <section id="view-kidney" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="kform" novalidate>
+        <h2>Kidney check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="k_age" type="number" min="18" max="110" value="61"></label>
+            <label class="f">Sex at birth<select id="k_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">High blood pressure<select id="k_htn"><option value="">Don't know</option><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+            <label class="f">Diabetes<select id="k_dm"><option value="">Don't know</option><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+            <label class="f">Heart disease<select id="k_cad"><option value="">Don't know</option><option value="1">Yes</option><option value="0" selected>No</option></select></label>
+          </div>
+          <div class="chks" id="kSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Lab results (optional, from a routine blood or urine test)</h3>
+          <div class="fields">
+            <label class="f">Creatinine <span class="u">mg/dL</span><input id="k_creat" type="number" step="0.01" min="0.2" max="20" value="1.6"></label>
+            <label class="f">Hemoglobin <span class="u">g/dL</span><input id="k_hemo" type="number" step="0.1" min="3" max="20"></label>
+            <label class="f">Urine protein (dipstick)<select id="k_prot"><option value="">Unknown</option><option value="0">Negative</option><option value="1" selected>1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+            <label class="f">Blood glucose <span class="u">mg/dL</span><input id="k_gluc" type="number" min="20" max="600"></label>
+          </div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save kidney check</button></div>
+        <p class="note" id="k_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="kAlert"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" id="karc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h3>Kidney disease model</h3><div class="big" id="kNum">–</div><span class="pill" id="kPill">–</span><span class="note" id="kLine"></span></div>
+        </div>
+        <div id="kEgfr"></div>
+        <div class="factors" id="kFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What you can do</h3><ul class="tips" id="kTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=chronic%20kidney%20disease" target="_blank" rel="noopener">Chronic kidney disease (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=GFR%20test" target="_blank" rel="noopener">GFR test (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=chronic%20kidney%20disease%20early%20detection%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Chronic%20Kidney%20Diseases" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Kidney disease is diagnosed with blood and urine tests repeated over 3 months. This check helps you decide whether to ask for them. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the kidney models</h2><span class="note">UCI Chronic Kidney Disease data: 399 patients, Apollo Hospitals, India</span></div>
+      <div class="stats" id="kStats"></div>
+      <p class="note">Two logistic-regression models trained on 80% of patients and tested on the other 80 people. The screening model uses only what you'd know without tests. The full model adds lab results and scored 100% on the test set, which is too good to expect elsewhere: the healthy people in this hospital study were very healthy, so the groups are easy to separate. Kidney function itself is shown by eGFR, calculated from creatinine with the CKD-EPI 2021 equation that US labs use.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your kidney checks</h2><span class="note" id="kHistNote"></span></div><div class="tablewrap"><table id="kHistTable"></table></div></section>
+  </section>
+
+  <!-- ============ THYROID CHECK ============ -->
+  <section id="view-thyroid" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="tform" novalidate>
+        <h2>Thyroid check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="t_age" type="number" min="1" max="110" value="44"></label>
+            <label class="f">Sex at birth<select id="t_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+            <label class="f">TSH result <span class="u">mIU/L, blank = unknown</span><input id="t_tsh" type="number" step="0.01" min="0" max="500"></label>
+          </div>
+          <div class="chks" id="tHistChks"></div>
+        </fieldset>
+        <fieldset><h3>Signs of an underactive thyroid</h3><div class="chks" id="tHypoChks"></div></fieldset>
+        <fieldset><h3>Signs of an overactive thyroid</h3><div class="chks" id="tHyperChks"></div></fieldset>
+        <fieldset><h3>Right now</h3><div class="chks" id="tUrgChks"></div></fieldset>
+        <div class="btns"><button class="primary" type="submit">Save thyroid check</button></div>
+        <p class="note" id="t_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="tAlert"></div>
+        <div class="factors" id="tPattern"></div>
+        <div class="factors" id="tModel"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What you can do</h3><ul class="tips" id="tTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=hypothyroidism" target="_blank" rel="noopener">Underactive thyroid (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=hyperthyroidism" target="_blank" rel="noopener">Overactive thyroid (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=thyroid%20disease%20diagnosis%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Thyroid%20Diseases" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Thyroid problems are diagnosed with blood tests (TSH and free T4). Many of these symptoms have other causes. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the thyroid model</h2><span class="note">Garavan Institute thyroid records (Sydney, 1987)</span></div>
+      <div class="stats" id="tStats"></div>
+      <p class="note">A 3-class softmax regression trained on 2,793 patients and tested on 967 separate patients. It uses TSH plus history (thyroid medicine, surgery, goitre, pregnancy, age, sex). It only runs when you enter a TSH result, because without a blood test the data can't tell thyroid problems apart. It was tuned to catch abnormal results, so its mistakes are mostly false alarms rather than misses. TSH reference ranges vary a little between labs.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your thyroid checks</h2><span class="note" id="tHistNote"></span></div><div class="tablewrap"><table id="tHistTable"></table></div></section>
+  </section>
+
 </div>
 
 <script>
@@ -1124,7 +1240,7 @@ const LUNG = (() => {
 })();
 
 const EARLY_DIAB={"metrics":{"n":520,"nPos":320,"nTrain":416,"nTest":104,"cvAccuracy":0.8485576923076923,"accuracy":0.875,"sensitivity":0.875,"specificity":0.875},"symptoms":[["urine","Peeing much more than usual"],["thirst","Very thirsty"],["weight","Sudden weight loss"],["weak","Weakness"],["hunger","Very hungry even after eating"],["thrush","Genital yeast infection"],["vision","Blurry vision"],["itch","Itching"],["irritable","Irritable"],["sores","Cuts or sores heal slowly"],["paresis","Weakness in part of the body (e.g. legs)"],["stiff","Muscle stiffness"],["hairloss","Hair loss"],["obese","Obese (BMI 30+)"]],"cols":[{"f":"age","mean":48.19951923076923,"sd":12.166161290156056,"w":-0.20417312634915938},{"f":"urine","mean":0.5024038461538461,"sd":0.49999422149027567,"w":1.237612253430011},{"f":"thirst","mean":0.4423076923076923,"sd":0.496660445005575,"w":1.0541241322812318},{"f":"weight","mean":0.4254807692307692,"sd":0.49441569983725575,"w":0.42662922496283745},{"f":"weak","mean":0.5985576923076923,"sd":0.49019014809253747,"w":0.15791269318650053},{"f":"hunger","mean":0.45913461538461536,"sd":0.49832722215451714,"w":0.3227094025184289},{"f":"thrush","mean":0.2283653846153846,"sd":0.41977927024193507,"w":0.41632926539173615},{"f":"vision","mean":0.45913461538461536,"sd":0.4983272221545172,"w":0.39739430063696646},{"f":"itch","mean":0.5072115384615384,"sd":0.4999479910080836,"w":-0.5259994220377933},{"f":"irritable","mean":0.25,"sd":0.4330127018922193,"w":0.4663520340498197},{"f":"sores","mean":0.4543269230769231,"sd":0.49790960027336184,"w":-0.27137356659794526},{"f":"paresis","mean":0.43028846153846156,"sd":0.4951164523678513,"w":0.5431398135842824},{"f":"stiff","mean":0.3870192307692308,"sd":0.4870681120582871,"w":-0.19169030782468557},{"f":"hairloss","mean":0.3485576923076923,"sd":0.47651361726694347,"w":-0.3463392026306526},{"f":"obese","mean":0.17067307692307693,"sd":0.3762230425381832,"w":-0.25237880751680125}],"b":1.3998055393179707};
-const BREAST_META={"n":569,"nTest":113,"cvAccuracy":0.9736842105263158,"test":{"acc":0.9911504424778761,"sens":1,"spec":0.9859154929577465,"tp":42,"tn":70,"fp":1,"fn":0},"demo":[{"id":"926125","truth":"Cancer (malignant)","p":1,"show":{"mean radius":20.92,"mean texture":25.09,"worst area":1819,"worst concave points":0.2542,"worst smoothness":0.1407}},{"id":"85922302","truth":"Cancer (malignant)","p":0.9825,"show":{"mean radius":12.68,"mean texture":23.84,"worst area":888.3,"worst concave points":0.1716,"worst smoothness":0.1851}},{"id":"854002","truth":"Cancer (malignant)","p":0.9999,"show":{"mean radius":19.27,"mean texture":26.47,"worst area":1813,"worst concave points":0.1785,"worst smoothness":0.1509}},{"id":"894618","truth":"Cancer (malignant)","p":0.9932,"show":{"mean radius":20.16,"mean texture":19.66,"worst area":1657,"worst concave points":0.1425,"worst smoothness":0.1054}},{"id":"925236","truth":"Benign","p":0,"show":{"mean radius":9.423,"mean texture":27.88,"worst area":330.6,"worst concave points":0,"worst smoothness":0.1073}},{"id":"892604","truth":"Benign","p":0.0105,"show":{"mean radius":12.46,"mean texture":19.89,"worst area":551.3,"worst concave points":0.07625,"worst smoothness":0.105}},{"id":"859464","truth":"Benign","p":0.001,"show":{"mean radius":9.465,"mean texture":21.01,"worst area":330.7,"worst concave points":0.06517,"worst smoothness":0.1548}},{"id":"89511501","truth":"Benign","p":0.0031,"show":{"mean radius":12.2,"mean texture":15.21,"worst area":583.1,"worst concave points":0.05556,"worst smoothness":0.1256}}]};const PARK_META={"appFeatures":{"recAcc":0.6307692307692307,"sens":0.6802721088435374,"spec":0.4791666666666667,"personAcc":0.625,"nPeople":32},"allFeatures":{"recAcc":0.6974358974358974,"sens":0.7482993197278912,"spec":0.5416666666666666,"personAcc":0.75,"nPeople":32}};
+const BREAST_META={"n":569,"nTest":113,"cvAccuracy":0.9736842105263158,"test":{"acc":0.9911504424778761,"sens":1,"spec":0.9859154929577465,"tp":42,"tn":70,"fp":1,"fn":0},"demo":[{"id":"926125","truth":"Cancer (malignant)","p":1,"show":{"mean radius":20.92,"mean texture":25.09,"worst area":1819,"worst concave points":0.2542,"worst smoothness":0.1407}},{"id":"85922302","truth":"Cancer (malignant)","p":0.9825,"show":{"mean radius":12.68,"mean texture":23.84,"worst area":888.3,"worst concave points":0.1716,"worst smoothness":0.1851}},{"id":"854002","truth":"Cancer (malignant)","p":0.9999,"show":{"mean radius":19.27,"mean texture":26.47,"worst area":1813,"worst concave points":0.1785,"worst smoothness":0.1509}},{"id":"894618","truth":"Cancer (malignant)","p":0.9932,"show":{"mean radius":20.16,"mean texture":19.66,"worst area":1657,"worst concave points":0.1425,"worst smoothness":0.1054}},{"id":"925236","truth":"Benign","p":0,"show":{"mean radius":9.423,"mean texture":27.88,"worst area":330.6,"worst concave points":0,"worst smoothness":0.1073}},{"id":"892604","truth":"Benign","p":0.0105,"show":{"mean radius":12.46,"mean texture":19.89,"worst area":551.3,"worst concave points":0.07625,"worst smoothness":0.105}},{"id":"859464","truth":"Benign","p":0.001,"show":{"mean radius":9.465,"mean texture":21.01,"worst area":330.7,"worst concave points":0.06517,"worst smoothness":0.1548}},{"id":"89511501","truth":"Benign","p":0.0031,"show":{"mean radius":12.2,"mean texture":15.21,"worst area":583.1,"worst concave points":0.05556,"worst smoothness":0.1256}}]};const KIDNEY_MODEL={"n":399,"screen":{"metrics":{"cvAccuracy":0.8840125391849529,"accuracy":0.9125,"sensitivity":0.86,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.03807138926148606},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.7657892871590987},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.8123791322045284},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.27798422761570263},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5520659860562672},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5455919921730169},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.4577002079088525}],"b":1.2897514190926247},"full":{"metrics":{"cvAccuracy":0.9843260188087775,"accuracy":1,"sensitivity":1,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.06850207970828666},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.42116030645435115},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.46807022072155324},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.12341800597819665},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.34346435460389524},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.30906131884315},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.18394326313006118},{"f":"creatinine","mean":0.5619861847370764,"sd":0.9404217056336687,"w":0.6265378529756874},{"f":"hemoglobin","mean":12.48892857142857,"sd":2.8770617939708085,"w":-0.8335436182979591},{"f":"urineProtein","mean":1.0387323943661972,"sd":1.3486742886397478,"w":0.5829376912698677},{"f":"urineSG","mean":1.0172084805653705,"sd":0.005730921535749339,"w":-0.9077948969494768},{"f":"glucose","mean":4.900415787637505,"sd":0.44239437302048207,"w":0.3381586980165536},{"f":"urea","mean":3.789759436676519,"sd":0.7023925629372422,"w":-0.008057447008025378}],"b":1.697039249111951}};const THY_MODEL={"classes":["Normal","Underactive (hypothyroid)","Overactive (hyperthyroid)"],"nTrain":2793,"nTest":967,"accuracy":0.9048603929679421,"recall":[0.8973774230330672,1,0.8947368421052632],"cols":[{"f":"age","mean":51.72411322106772,"sd":18.97171674499487,"w":[0.003610550180292335,-0.1204559690372668,0.11684541885697426]},{"f":"female","mean":0.67946328736489,"sd":0.46668289928835793,"w":[-0.11210092514086326,-0.049561005049329025,0.16166193019019245]},{"f":"onThyroxine","mean":0.11815252416756176,"sd":0.32278863858630136,"w":[0.6168282927394374,-0.6758004129616262,0.05897212022218799]},{"f":"onAntithyroid","mean":0.01217329036877909,"sd":0.10965902320546238,"w":[-0.07719017763895579,-0.1486424729882275,0.22583265062718333]},{"f":"pregnant","mean":0.013605442176870748,"sd":0.11584616575460094,"w":[0.06798041663125616,-0.13281815269570593,0.06483773606445022]},{"f":"surgery","mean":0.013963480128893663,"sd":0.11733925750396998,"w":[0.36115909589627265,-0.2514412362724471,-0.10971785962382524]},{"f":"goitre","mean":0.00895094880057286,"sd":0.09418508011432651,"w":[0.16882331634001446,-0.10063898149305431,-0.06818433484696046]},{"f":"logTSH","mean":0.058617203477340944,"sd":1.6933158956511483,"w":[-1.293642790061483,3.5577033847911577,-2.2640605947296746]},{"f":"T3","mean":2.0199275362318874,"sd":0.8203586471576941,"w":[-0.510486559739662,-0.6705486862845882,1.1810352460242508]},{"f":"TT4","mean":109.05611345343044,"sd":35.409648382041745,"w":[0.3904336555439236,-0.9878164598518625,0.5973828043079396]},{"f":"FTI","mean":110.82301841473179,"sd":32.87582532026917,"w":[-0.8627721851109672,-0.19529066175965487,1.0580628468706228]},{"f":"T4U","mean":0.9972251602564097,"sd":0.19334751149237756,"w":[-0.08537722075034691,0.5815478495028027,-0.4961706287524536]}],"b":[3.023633454870434,-1.7890590335553223,-1.2345744213151038]};const PARK_META={"appFeatures":{"recAcc":0.6307692307692307,"sens":0.6802721088435374,"spec":0.4791666666666667,"personAcc":0.625,"nPeople":32},"allFeatures":{"recAcc":0.6974358974358974,"sens":0.7482993197278912,"spec":0.5416666666666666,"personAcc":0.75,"nPeople":32}};
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -2087,9 +2203,146 @@ $("bform").addEventListener("submit",e=>{
   renderBreastHistory();
 });
 
+/* ================= KIDNEY CHECK ================= */
+const KIDNEY_KEY = "earlypulse.kidney.v1";
+let kidneyHist = loadList(KIDNEY_KEY);
+const KSYM = [["swelling","Swollen ankles, feet or legs"],["appetite","Poor appetite"],["anemia","Told I have anemia (low blood count)"],["foamy","Foamy or bubbly urine"],
+  ["night","Peeing more at night"],["itch","Itchy skin all over"],["family","A parent or sibling has kidney disease"],["nsaid","Take ibuprofen or naproxen most days"],["littleurine","Peeing very little or not at all today"]];
+// eGFR from creatinine: CKD-EPI 2021 equation (no race term), mL/min/1.73m²
+function egfr(cr, age, female){
+  const k=female?0.7:0.9, a=female?-0.241:-0.302;
+  return 142*Math.min(cr/k,1)**a*Math.max(cr/k,1)**-1.2*0.9938**age*(female?1.012:1);
+}
+const STAGES = [[90,"G1","Normal or high"],[60,"G2","Mildly decreased"],[45,"G3a","Mild to moderately decreased"],[30,"G3b","Moderately to severely decreased"],[15,"G4","Severely decreased"],[0,"G5","Kidney failure"]];
+function readKidney(){
+  const k={ age:num("k_age"), sex:$("k_sex").value, htn:$("k_htn").value, dm:$("k_dm").value, cad:$("k_cad").value, creat:num("k_creat"), hemo:num("k_hemo"), prot:$("k_prot").value, gluc:num("k_gluc") };
+  KSYM.forEach(([id])=>k[id]=on("k_"+id));
+  return k;
+}
+function kidneyModel(k){
+  const b=v=>v===""?null:+v, lg=v=>isFinite(v)&&v>0?Math.log(v):null;
+  const r={ age:isFinite(k.age)?k.age:null, htn:b(k.htn), dm:b(k.dm), cad:b(k.cad), poorAppetite:k.appetite?1:0, swelling:k.swelling?1:0, anemia:k.anemia?1:0,
+    creatinine:lg(k.creat), hemoglobin:isFinite(k.hemo)?k.hemo:null, urineProtein:k.prot===""?null:+k.prot, urineSG:null, glucose:lg(k.gluc), urea:null };
+  const full = r.creatinine!=null || r.hemoglobin!=null || r.urineProtein!=null, m=full?KIDNEY_MODEL.full:KIDNEY_MODEL.screen;
+  let z=m.b; const contrib=[];
+  m.cols.forEach(c=>{ const x=r[c.f]==null?0:(r[c.f]-c.mean)/c.sd; z+=c.w*x; contrib.push([KLABEL[c.f]||c.f, c.w*x]); });
+  return { p:1/(1+Math.exp(-z)), full, contrib:contrib.filter(c=>Math.abs(c[1])>0.02).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])) };
+}
+const KLABEL={age:"Age",htn:"High blood pressure",dm:"Diabetes",cad:"Heart disease",poorAppetite:"Poor appetite",swelling:"Swelling",anemia:"Anemia",creatinine:"Creatinine",hemoglobin:"Hemoglobin",urineProtein:"Urine protein",urineSG:"Urine concentration",glucose:"Blood glucose",urea:"Urea"};
+function renderKidney(){
+  const k=readKidney(), m=kidneyModel(k), pct=m.p*100;
+  const e = isFinite(k.creat)&&isFinite(k.age) ? egfr(k.creat, k.age, k.sex==="F") : null, st = e==null?null:STAGES.find(s=>e>=s[0]);
+  const now=[], soon=[];
+  if(k.littleurine) now.push("Peeing very little or nothing can mean the kidneys have suddenly stopped working. Get care today, or call 911 if you're also confused, short of breath or very swollen.");
+  if(e!=null && e<15) now.push(`An eGFR of ${e.toFixed(0)} is in the kidney failure range. Contact your clinician or a kidney specialist today.`);
+  if(e!=null && e>=15 && e<30) soon.push(`An eGFR of ${e.toFixed(0)} means severely reduced kidney function. Ask to see a kidney specialist (nephrologist) soon.`);
+  if(e!=null && e>=30 && e<60) soon.push(`An eGFR of ${e.toFixed(0)} is below 60. If a repeat test in 3 months is also below 60, that's chronic kidney disease.`);
+  if(k.prot!=="" && +k.prot>=1) soon.push("Protein in the urine can be an early sign of kidney damage. Ask for a urine albumin-to-creatinine test (ACR) to confirm.");
+  if(isFinite(k.hemo) && k.hemo<10) soon.push(`Hemoglobin of ${k.hemo} g/dL is low (anemia), which can come with kidney disease.`);
+  if(!now.length && !soon.length && pct>=50) soon.push("Your answers look like the kidney disease patients in the data. Ask for two simple tests: a blood creatinine (eGFR) and a urine ACR.");
+  $("kAlert").innerHTML = now.length ? `<div class="alert bad"><strong>Get care today</strong><ul>${now.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : soon.length ? `<div class="alert warn"><strong>Make an appointment soon</strong><ul>${soon.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="alert ok"><strong>No warning signs</strong><span>Kidney disease is usually silent early on, so testing matters more than symptoms.</span></div>`;
+  $("kNum").textContent=(pct<1?pct.toFixed(1):pct.toFixed(0))+"%";
+  const band=pct<15?["Low match","ok"]:pct<50?["Some match","warn"]:["Strong match","bad"];
+  $("kPill").textContent=band[0]+" to kidney disease"; $("kPill").className="pill "+band[1]; setGauge("karc", m.p, band[1]);
+  $("kLine").textContent = m.full ? "Full model, using your lab results." : "Screening model, no tests needed. Add a creatinine or urine result for a sharper estimate.";
+  $("kEgfr").innerHTML = st ? `<div class="factors"><h3>Kidney function (eGFR)</h3><div class="erow"><span>eGFR ${e.toFixed(0)} · stage ${st[1]}</span><span class="bar"><i style="width:${Math.min(100,e/1.2).toFixed(1)}%;background:${e>=60?"var(--ok)":e>=30?"var(--warn)":"var(--bad)"}"></i></span><span class="v">${st[2]}</span></div><span class="note">Calculated from your creatinine, age and sex. Above 60 is normal for most people; one low result should be repeated.</span></div>` : "";
+  $("kFactors").innerHTML = barRows(m.contrib, "What the model is weighing", "Red raises the match, green lowers it (log-odds). Unknown answers count as average.");
+  const tips=[];
+  if(k.dm==="1"||k.htn==="1"||k.age>=60||k.family) tips.push("With diabetes, high blood pressure, age 60+ or family history, ask for a yearly eGFR blood test and urine ACR test. Both are cheap and catch kidney disease years before symptoms.");
+  if(k.htn==="1") tips.push("Keeping blood pressure under control is the best way to protect your kidneys. The Heart check can track it.");
+  if(k.dm==="1") tips.push("Keeping blood sugar in your target range protects your kidneys. Some newer diabetes medicines (SGLT2 inhibitors) also slow kidney disease; ask your clinician.");
+  if(k.nsaid) tips.push("Taking ibuprofen or naproxen often can harm the kidneys. Ask about safer pain relief.");
+  tips.push("Drink water when thirsty, limit salt, and don't smoke.");
+  $("kTips").innerHTML=tips.map(t=>`<li>${t}</li>`).join("");
+  renderKidneyHistory();
+  return {k,m,e};
+}
+function renderKidneyCard(){
+  const pc=v=>(v*100).toFixed(0)+"%", s=KIDNEY_MODEL.screen.metrics, f=KIDNEY_MODEL.full.metrics;
+  $("kStats").innerHTML=[[KIDNEY_MODEL.n,"patients (250 with kidney disease)"],[pc(s.accuracy),"screening model on 80 test patients (no labs)"],[pc(s.sensitivity),"of kidney disease caught by screening"],[pc(f.accuracy),"full model with labs (see note)"]]
+    .map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("");
+}
+function renderKidneyHistory(){
+  const rows=kidneyHist.slice(-10).reverse();
+  $("kHistNote").textContent = kidneyHist.length ? `${kidneyHist.length} saved` : "No saved checks yet";
+  $("kHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Creatinine</th><th>eGFR</th><th>Urine protein</th><th>Match</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.creat)}</td><td>${isNum(h.egfr)?h.egfr.toFixed(0):"–"}</td><td>${h.prot===""||h.prot==null?"–":(+h.prot?h.prot+"+":"Neg")}</td><td>${isNum(h.p)?(h.p*100).toFixed(0)+"%":"–"}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check each time you get kidney labs to watch your eGFR over time.</td></tr>`;
+}
+$("kSymChks").innerHTML = KSYM.map(([k,l])=>`<label class="chk${k==="littleurine"?" sym":""}"><input type="checkbox" id="k_${k}"${k==="swelling"?" checked":""}> ${l}</label>`).join("");
+$("kform").addEventListener("input",renderKidney); $("kform").addEventListener("change",renderKidney);
+$("kform").addEventListener("submit",e=>{ e.preventDefault(); const {k,m,e:g}=renderKidney();
+  kidneyHist.push(clean({date:fmtDate(new Date()), creat:k.creat, egfr:g, prot:k.prot, p:m.p}));
+  $("k_saveMsg").textContent = saveList(KIDNEY_KEY, kidneyHist) ? "Saved kidney check." : "Saved for this visit only. This browser is blocking storage."; renderKidneyHistory(); });
+
+/* ================= THYROID CHECK ================= */
+const THY_KEY = "earlypulse.thyroid.v1";
+let thyHist = loadList(THY_KEY);
+const THIST = [["onThyroxine","Take thyroid hormone (levothyroxine)"],["onAntithyroid","Take antithyroid medicine (methimazole)"],["surgery","Had thyroid surgery or radioactive iodine"],["goitre","Swelling at the front of the neck"],["pregnant","Pregnant"]];
+const THYPO = [["tired","Tired all the time"],["cold","Feel cold when others don't"],["gain","Weight gain without eating more"],["constip","Constipation"],["dry","Dry skin or thinning hair"],["slow","Slow heartbeat or slowed thinking"],["low","Low mood"]];
+const THYPER = [["loss","Weight loss despite a good appetite"],["heat","Feel hot, sweating a lot"],["racing","Racing or pounding heartbeat"],["tremor","Shaky hands"],["anxious","Anxious, irritable or restless"],["bowel","More frequent bowel movements"],["eyes","Bulging, gritty or irritated eyes"]];
+const TURG = [["fever","High fever"],["confused","Confused or very drowsy"],["veryfast","Heart racing over 140, or chest pain"]];
+function readThy(){ const t={ age:num("t_age"), sex:$("t_sex").value, tsh:num("t_tsh") }; [...THIST,...THYPO,...THYPER,...TURG].forEach(([k])=>t[k]=on("t_"+k)); return t; }
+function thyModel(t){
+  const r={ age:isFinite(t.age)?t.age:null, female:t.sex==="F"?1:0, onThyroxine:t.onThyroxine?1:0, onAntithyroid:t.onAntithyroid?1:0, pregnant:t.pregnant?1:0, surgery:t.surgery?1:0, goitre:t.goitre?1:0,
+    logTSH:isFinite(t.tsh)?Math.log(t.tsh+0.01):null, T3:null, TT4:null, FTI:null, T4U:null };
+  const z=THY_MODEL.b.map((b,k)=>THY_MODEL.cols.reduce((s,c)=>s+c.w[k]*(r[c.f]==null?0:(r[c.f]-c.mean)/c.sd),b));
+  const mx=Math.max(...z), e=z.map(v=>Math.exp(v-mx)), s=e.reduce((a,b)=>a+b,0); return e.map(v=>v/s);
+}
+function renderThy(){
+  const t=readThy(), nHypo=THYPO.filter(([k])=>t[k]).length, nHyper=THYPER.filter(([k])=>t[k]).length;
+  const now=[], soon=[];
+  if((t.fever||t.veryfast) && (nHyper>=2||t.onAntithyroid) && (t.confused||t.veryfast)) now.push("Fever, a very fast heartbeat or confusion with an overactive thyroid can be a thyroid storm, which is an emergency. Call 911.");
+  else if(t.confused && (nHypo>=3||t.onThyroxine)) now.push("Confusion or extreme drowsiness with signs of an underactive thyroid can be dangerous. Call 911.");
+  else if(t.veryfast) now.push("A heart rate over 140 at rest or chest pain needs emergency care. Call 911.");
+  if(isFinite(t.tsh)){
+    if(t.tsh>10) soon.push(`TSH of ${t.tsh} is high, which usually means an underactive thyroid${t.onThyroxine?" or a dose that's too low":""}.`);
+    else if(t.tsh>4.5) soon.push(`TSH of ${t.tsh} is mildly high. It's often rechecked with a free T4 test in a few weeks.`);
+    else if(t.tsh<0.1) soon.push(`TSH of ${t.tsh} is very low, which usually means an overactive thyroid${t.onThyroxine?" or a dose that's too high":""}.`);
+    else if(t.tsh<0.4) soon.push(`TSH of ${t.tsh} is mildly low. Ask about rechecking with free T4 and T3.`);
+  } else if(nHypo>=3||nHyper>=3||t.goitre) soon.push("Your symptoms are worth a simple blood test. Ask for a TSH test (and free T4).");
+  if(t.eyes) soon.push("Eye bulging or irritation with an overactive thyroid (Graves' disease) should be checked by a doctor.");
+  $("tAlert").innerHTML = now.length ? `<div class="alert bad"><strong>Call 911 now</strong><ul>${now.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : soon.length ? `<div class="alert warn"><strong>Make an appointment soon</strong><ul>${soon.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="alert ok"><strong>No warning signs</strong><span>${isFinite(t.tsh)?`TSH of ${t.tsh} is in the usual range (about 0.4–4.5).`:"Nothing you entered points strongly to a thyroid problem."}</span></div>`;
+  $("tPattern").innerHTML = `<h3>Symptom pattern</h3><div class="erow"><span>Underactive signs</span><span class="bar"><i style="width:${(nHypo/7*100).toFixed(0)}%;background:var(--accent-2)"></i></span><span class="v">${nHypo} of 7</span></div><div class="erow"><span>Overactive signs</span><span class="bar"><i style="width:${(nHyper/7*100).toFixed(0)}%;background:var(--warn)"></i></span><span class="v">${nHyper} of 7</span></div><span class="note">These symptoms are common and have many causes, so they point to a blood test, not an answer.</span>`;
+  if(isFinite(t.tsh)){
+    const p=thyModel(t);
+    $("tModel").innerHTML = `<h3>Thyroid model (uses your TSH)</h3>${THY_MODEL.classes.map((c,i)=>`<div class="erow"><span>${c}</span><span class="bar"><i style="width:${(p[i]*100).toFixed(1)}%;background:${i===p.indexOf(Math.max(...p))?"var(--accent)":"var(--accent-3)"}"></i></span><span class="v">${(p[i]*100).toFixed(0)}%</span></div>`).join("")}<span class="note">Trained on 2,793 patients; right for ${(THY_MODEL.accuracy*100).toFixed(0)}% of 967 test patients.</span>`;
+  } else $("tModel").innerHTML = `<p class="note">Enter a TSH result to run the thyroid model.</p>`;
+  const tips=[];
+  if(t.onThyroxine) tips.push("Take levothyroxine on an empty stomach, 30–60 minutes before breakfast, and not with calcium or iron. Your TSH is usually checked 6–8 weeks after any dose change.");
+  if(t.pregnant) tips.push("Thyroid levels matter a lot in pregnancy. Make sure your prenatal care includes a TSH test.");
+  if(nHypo+nHyper>=2 && !isFinite(t.tsh)) tips.push("A TSH blood test is cheap and widely available, including at many community health centers.");
+  tips.push("Both underactive and overactive thyroid are very treatable once diagnosed.");
+  $("tTips").innerHTML=tips.map(x=>`<li>${x}</li>`).join("");
+  renderThyHistory();
+  return {t, nHypo, nHyper};
+}
+function renderThyCard(){
+  const m=THY_MODEL, pc=v=>(v*100).toFixed(0)+"%";
+  $("tStats").innerHTML=[[(m.nTrain+m.nTest).toLocaleString(),"patients"],[pc(m.accuracy),`accuracy on ${m.nTest} test patients`],[pc(m.recall[1]),"of underactive cases caught"],[pc(m.recall[2]),"of overactive cases caught"]]
+    .map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("");
+}
+function renderThyHistory(){
+  const rows=thyHist.slice(-10).reverse();
+  $("tHistNote").textContent = thyHist.length ? `${thyHist.length} saved` : "No saved checks yet";
+  $("tHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>TSH</th><th>Underactive signs</th><th>Overactive signs</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.tsh)}</td><td>${h.hypo}</td><td>${h.hyper}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check after each TSH test to see the trend.</td></tr>`;
+}
+$("tHistChks").innerHTML = THIST.map(([k,l])=>`<label class="chk"><input type="checkbox" id="t_${k}"> ${l}</label>`).join("");
+$("tHypoChks").innerHTML = THYPO.map(([k,l])=>`<label class="chk"><input type="checkbox" id="t_${k}"${["tired","cold","gain"].includes(k)?" checked":""}> ${l}</label>`).join("");
+$("tHyperChks").innerHTML = THYPER.map(([k,l])=>`<label class="chk"><input type="checkbox" id="t_${k}"> ${l}</label>`).join("");
+$("tUrgChks").innerHTML = TURG.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="t_${k}"> ${l}</label>`).join("");
+$("tform").addEventListener("input",renderThy); $("tform").addEventListener("change",renderThy);
+$("tform").addEventListener("submit",e=>{ e.preventDefault(); const {t,nHypo,nHyper}=renderThy();
+  thyHist.push(clean({date:fmtDate(new Date()), tsh:t.tsh, hypo:nHypo, hyper:nHyper}));
+  $("t_saveMsg").textContent = saveList(THY_KEY, thyHist) ? "Saved thyroid check." : "Saved for this visit only. This browser is blocking storage."; renderThyHistory(); });
+
 /* ================= Router: home picker and the separate checks ================= */
-const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","about"];
-let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false;
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -2100,6 +2353,8 @@ function route(){
   if(v==="lungs" && !lungStarted){ lungStarted=true; renderLung(); }
   if(v==="xray") startXray();
   if(v==="breast" && !breastStarted){ breastStarted=true; renderBreastCard(); renderBreast(); }
+  if(v==="kidney" && !kidneyStarted){ kidneyStarted=true; renderKidneyCard(); renderKidney(); }
+  if(v==="thyroid" && !thyStarted){ thyStarted=true; renderThyCard(); renderThy(); }
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }

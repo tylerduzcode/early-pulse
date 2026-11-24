@@ -1,0 +1,98 @@
+  <!-- ============ KIDNEY CHECK ============ -->
+  <section id="view-kidney" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="kform" novalidate>
+        <h2>Kidney check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="k_age" type="number" min="18" max="110" value="61"></label>
+            <label class="f">Sex at birth<select id="k_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">High blood pressure<select id="k_htn"><option value="">Don't know</option><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+            <label class="f">Diabetes<select id="k_dm"><option value="">Don't know</option><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+            <label class="f">Heart disease<select id="k_cad"><option value="">Don't know</option><option value="1">Yes</option><option value="0" selected>No</option></select></label>
+          </div>
+          <div class="chks" id="kSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Lab results (optional, from a routine blood or urine test)</h3>
+          <div class="fields">
+            <label class="f">Creatinine <span class="u">mg/dL</span><input id="k_creat" type="number" step="0.01" min="0.2" max="20" value="1.6"></label>
+            <label class="f">Hemoglobin <span class="u">g/dL</span><input id="k_hemo" type="number" step="0.1" min="3" max="20"></label>
+            <label class="f">Urine protein (dipstick)<select id="k_prot"><option value="">Unknown</option><option value="0">Negative</option><option value="1" selected>1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+            <label class="f">Blood glucose <span class="u">mg/dL</span><input id="k_gluc" type="number" min="20" max="600"></label>
+          </div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save kidney check</button></div>
+        <p class="note" id="k_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="kAlert"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" id="karc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h3>Kidney disease model</h3><div class="big" id="kNum">–</div><span class="pill" id="kPill">–</span><span class="note" id="kLine"></span></div>
+        </div>
+        <div id="kEgfr"></div>
+        <div class="factors" id="kFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What you can do</h3><ul class="tips" id="kTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=chronic%20kidney%20disease" target="_blank" rel="noopener">Chronic kidney disease (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=GFR%20test" target="_blank" rel="noopener">GFR test (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=chronic%20kidney%20disease%20early%20detection%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Chronic%20Kidney%20Diseases" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Kidney disease is diagnosed with blood and urine tests repeated over 3 months. This check helps you decide whether to ask for them. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the kidney models</h2><span class="note">UCI Chronic Kidney Disease data: 399 patients, Apollo Hospitals, India</span></div>
+      <div class="stats" id="kStats"></div>
+      <p class="note">Two logistic-regression models trained on 80% of patients and tested on the other 80 people. The screening model uses only what you'd know without tests. The full model adds lab results and scored 100% on the test set, which is too good to expect elsewhere: the healthy people in this hospital study were very healthy, so the groups are easy to separate. Kidney function itself is shown by eGFR, calculated from creatinine with the CKD-EPI 2021 equation that US labs use.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your kidney checks</h2><span class="note" id="kHistNote"></span></div><div class="tablewrap"><table id="kHistTable"></table></div></section>
+  </section>
+
+  <!-- ============ THYROID CHECK ============ -->
+  <section id="view-thyroid" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="tform" novalidate>
+        <h2>Thyroid check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="t_age" type="number" min="1" max="110" value="44"></label>
+            <label class="f">Sex at birth<select id="t_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+            <label class="f">TSH result <span class="u">mIU/L, blank = unknown</span><input id="t_tsh" type="number" step="0.01" min="0" max="500"></label>
+          </div>
+          <div class="chks" id="tHistChks"></div>
+        </fieldset>
+        <fieldset><h3>Signs of an underactive thyroid</h3><div class="chks" id="tHypoChks"></div></fieldset>
+        <fieldset><h3>Signs of an overactive thyroid</h3><div class="chks" id="tHyperChks"></div></fieldset>
+        <fieldset><h3>Right now</h3><div class="chks" id="tUrgChks"></div></fieldset>
+        <div class="btns"><button class="primary" type="submit">Save thyroid check</button></div>
+        <p class="note" id="t_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="tAlert"></div>
+        <div class="factors" id="tPattern"></div>
+        <div class="factors" id="tModel"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What you can do</h3><ul class="tips" id="tTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=hypothyroidism" target="_blank" rel="noopener">Underactive thyroid (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=hyperthyroidism" target="_blank" rel="noopener">Overactive thyroid (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=thyroid%20disease%20diagnosis%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Thyroid%20Diseases" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Thyroid problems are diagnosed with blood tests (TSH and free T4). Many of these symptoms have other causes. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the thyroid model</h2><span class="note">Garavan Institute thyroid records (Sydney, 1987)</span></div>
+      <div class="stats" id="tStats"></div>
+      <p class="note">A 3-class softmax regression trained on 2,793 patients and tested on 967 separate patients. It uses TSH plus history (thyroid medicine, surgery, goitre, pregnancy, age, sex). It only runs when you enter a TSH result, because without a blood test the data can't tell thyroid problems apart. It was tuned to catch abnormal results, so its mistakes are mostly false alarms rather than misses. TSH reference ranges vary a little between labs.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your thyroid checks</h2><span class="note" id="tHistNote"></span></div><div class="tablewrap"><table id="tHistTable"></table></div></section>
+  </section>
+

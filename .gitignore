@@ -28,3 +28,4 @@ train/baseline-stretched/*.bin
 data/parkinsons_raw/
 data/breast_raw/
 data/more_raw/
+data/more_raw/liver/
