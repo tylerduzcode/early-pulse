@@ -1,7 +1,7 @@
 # Early Pulse
 
 An early-warning health app prototype for people far from care. It helps you understand your numbers and
-symptoms and **know when to see a doctor**. It does not diagnose. It has eight separate checks:
+symptoms and **know when to see a doctor**. It does not diagnose. It has nine separate checks:
 
 - **Heart check**: vitals, symptoms and clinic results. Flags emergencies, estimates heart disease with a
   logistic-regression model trained in the browser on 1,920 patients (UCI Heart Disease + a 1,000-patient
@@ -21,6 +21,9 @@ symptoms and **know when to see a doctor**. It does not diagnose. It has eight s
 - **Kidney check**: screening and lab-based models trained on 399 patients, plus eGFR (CKD-EPI 2021) staging.
 - **Thyroid check**: symptom pattern plus a 3-class model (normal / underactive / overactive) trained on
   3,760 Garavan Institute patients that runs when a TSH result is entered (90.5% on held-out patients).
+- **Stroke check**: BE FAST signs, mini-stroke (TIA) check, a model trained on 5,109 people compared with others
+  the same age, and the preventable risk factors ranked from medical research (in this dataset age alone was
+  nearly as predictive as the full model: AUC 0.81 vs 0.83).
 - The diabetes check also scores symptoms with a model trained on the Early Stage Diabetes dataset (87.5%).
 
 Datasets reviewed but not used: heart failure records and Ljubljana breast cancer (they predict survival or

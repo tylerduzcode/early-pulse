@@ -12,6 +12,7 @@
 .pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
 .pick.kidney .ico{background:var(--warn-soft)} .pick.kidney .ico svg path{stroke:var(--warn)}
 .pick.thyroid .ico{background:var(--accent-soft)} .pick.thyroid .ico svg path{stroke:var(--accent-2)}
+.pick.stroke .ico{background:var(--bad-soft)} .pick.stroke .ico svg path{stroke:var(--bad)}
 .pick.park .ico{background:var(--peach)} .pick.park .ico svg path{stroke:#526281}
 .pick.xray .ico{background:var(--accent-soft)} .pick.xray .ico svg *{stroke:var(--accent-2)}
 .purpose{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--accent-3)}
@@ -75,6 +76,7 @@
       <a href="#breast" data-view="breast">Breast</a>
       <a href="#kidney" data-view="kidney">Kidney</a>
       <a href="#thyroid" data-view="thyroid">Thyroid</a>
+      <a href="#stroke" data-view="stroke">Stroke</a>
       <a href="#about" data-view="about">When to see a doctor</a>
     </nav>
   </header>
@@ -142,6 +144,13 @@
         <p>Signs of an underactive or overactive thyroid, plus your TSH result if you have one.</p>
         <ul><li>Model trained on 3,760 patients</li><li>Explains TSH results in plain words</li><li>Flags thyroid emergencies</li></ul>
         <span class="go">Start thyroid check →</span>
+      </a>
+      <a class="pick stroke" href="#stroke">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5C7 4.5 5 6.3 5 8.6c-1.2.6-2 1.8-2 3.2 0 1.6 1 2.9 2.5 3.4.3 2 2 3.3 4 3.3h1.5V4.5zM14.5 4.5c2.5 0 4.5 1.8 4.5 4.1 1.2.6 2 1.8 2 3.2 0 1.6-1 2.9-2.5 3.4-.3 2-2 3.3-4 3.3H13" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 9.5l-1.5 2.5h2l-1.5 2.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Stroke check</h2>
+        <p>BE FAST warning signs, mini-stroke check, and your risk factors compared with people your age.</p>
+        <ul><li>Model trained on 5,109 people</li><li>Ranks the risk factors you can change</li><li>Built for fast action far from a hospital</li></ul>
+        <span class="go">Start stroke check →</span>
       </a>
     </div>
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>

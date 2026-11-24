@@ -1,0 +1,56 @@
+  <!-- ============ STROKE CHECK ============ -->
+  <section id="view-stroke" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="sform" novalidate>
+        <h2>Stroke check</h2>
+        <fieldset>
+          <h3>Right now: BE FAST</h3>
+          <div class="chks" id="sFastChks"></div>
+          <div class="chks"><label class="chk sym"><input type="checkbox" id="s_tia"> Had any of these that went away on their own (in the last few days)</label></div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="s_age" type="number" min="18" max="110" value="66"></label>
+            <label class="f">Sex at birth<select id="s_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="s_height" type="number" min="36" max="96" value="69"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="s_weight" type="number" min="40" max="700" value="210"></label>
+            <label class="f">Systolic BP <span class="u">mmHg, blank = unknown</span><input id="s_sbp" type="number" min="70" max="260" value="146"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, blank = unknown</span><input id="s_gluc" type="number" min="40" max="500"></label>
+            <label class="f">Smoking<select id="s_smoking"><option value="">Prefer not to say</option><option value="never">Never</option><option value="former" selected>Former</option><option value="current">Current (or vapes)</option></select></label>
+          </div>
+          <div class="chks" id="sRiskChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save stroke check</button></div>
+        <p class="note" id="s_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="sAlert"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" id="sarc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h3>Stroke model</h3><div class="big" id="sNum">–</div><span class="pill" id="sPill">–</span><span class="note" id="sLine"></span></div>
+        </div>
+        <div class="factors" id="sRisks"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What you can do</h3><ul class="tips" id="sTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=stroke" target="_blank" rel="noopener">Stroke (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=transient%20ischemic%20attack" target="_blank" rel="noopener">Mini-stroke / TIA (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=stroke%20risk%20prediction%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=telestroke%20rural" target="_blank" rel="noopener">Telestroke in rural areas</a>
+          <a href="https://clinicaltrials.gov/search?cond=Stroke" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">A stroke is an emergency, not something to check at home. If you notice any BE FAST sign, call 911 first. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the stroke model</h2><span class="note">Kaggle Stroke Prediction Dataset: 5,109 people (original source undocumented)</span></div>
+      <div class="stats" id="sStats"></div>
+      <div class="prose">
+        <p>A logistic-regression model trained on 80% of people and tested on the other 1,022. It uses age, sex, high blood pressure, heart disease, blood glucose, BMI and smoking. I left out marital status, job type and city vs. countryside because they mostly stand in for age and don't cause strokes.</p>
+        <p>The surprising result: age alone predicts almost as well as the whole model. In this data, high blood pressure and smoking barely changed the prediction, even though large medical studies show high blood pressure is the biggest preventable cause of stroke. That suggests the dataset doesn't capture those factors well, so the risk factor list above comes from medical research, not from this model.</p>
+      </div>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your stroke checks</h2><span class="note" id="sHistNote"></span></div><div class="tablewrap"><table id="sHistTable"></table></div></section>
+  </section>
+
