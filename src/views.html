@@ -1,0 +1,319 @@
+<style>
+/* Navigation between the check picker and the two separate checks */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--band);color:var(--on-band);border-radius:14px;padding:18px 20px;border-bottom:4px solid var(--peach)}
+.topbar h1{color:var(--on-band)} .topbar h1 svg polyline{stroke:var(--peach)}
+.topbar .tag{color:#dfe6f2}
+.tabs{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:3px;gap:3px}
+.tabs a{font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:7px;color:#e6ecf6;text-decoration:none}
+.tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
+.pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
+.pick.heart .ico{background:var(--accent-soft)}
+.tabs a:focus-visible,.pick:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.back{font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:none}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pick{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.pick:hover{border-color:var(--accent)}
+.pick .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.pick .ico svg{width:26px;height:26px}
+.pick h2{font-size:1.35rem}
+.pick p{margin:0;color:var(--muted)}
+.pick ul{margin:0;padding-left:18px;color:var(--muted);font-size:.86rem;display:flex;flex-direction:column;gap:2px}
+.pick .go{margin-top:auto;font-weight:700;color:var(--accent)}
+.sos{border:1px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.sos strong{color:var(--bad);font-family:var(--display)}
+.tips{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.bmi{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</h1>
+      <p class="tag" id="tagline">Health checks that catch warning signs early, built on models trained with real patient data.</p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Checks" hidden>
+      <a href="#heart" data-view="heart">Heart</a>
+      <a href="#diabetes" data-view="diabetes">Diabetes</a>
+    </nav>
+  </header>
+
+  <!-- ============ HOME: choose a check ============ -->
+  <section id="view-home" class="wrap" style="gap:16px">
+    <h2>Which check would you like to run?</h2>
+    <div class="picker">
+      <a class="pick heart" href="#heart">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <h2>Heart check</h2>
+        <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
+        <ul><li>Model trained on 920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
+        <span class="go">Start heart check →</span>
+      </a>
+      <a class="pick diab" href="#diabetes">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <h2>Diabetes check</h2>
+        <p>Age, weight, blood pressure and smoking. Add an HbA1c or glucose result if you have one.</p>
+        <ul><li>Model trained on 100,000 patients</li><li>Works without a blood test</li><li>Explains lab results in plain words</li></ul>
+        <span class="go">Start diabetes check →</span>
+      </a>
+    </div>
+    <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
+    <p class="note">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device.</p>
+  </section>
+
+  <!-- ============ HEART CHECK ============ -->
+  <section id="view-heart" class="wrap" hidden>
+    <div class="panel-head">
+      <a class="back" href="#home">← All checks</a>
+      <div class="btns">
+        <button id="loadSample" type="button">Load example history</button>
+        <button id="clearAll" type="button">Clear heart history</button>
+      </div>
+    </div>
+    <div class="grid">
+      <form class="panel" id="form" novalidate>
+        <h2>Heart check</h2>
+        <fieldset>
+          <h3>Vitals (from watch or cuff)</h3>
+          <div class="fields">
+            <label class="f">Resting heart rate <span class="u">bpm</span><input id="hr" type="number" min="25" max="220" value="78"></label>
+            <label class="f">Systolic BP <span class="u">mmHg</span><input id="sbp" type="number" min="70" max="260" value="138"></label>
+            <label class="f">Diastolic BP <span class="u">mmHg</span><input id="dbp" type="number" min="40" max="160" value="86"></label>
+            <label class="f">Blood oxygen <span class="u">SpO₂ %</span><input id="spo2" type="number" min="70" max="100" value="96"></label>
+            <label class="f">HR variability <span class="u">ms (RMSSD)</span><input id="hrv" type="number" min="5" max="200" value="32"></label>
+            <label class="f">Temperature <span class="u">°F</span><input id="temp" type="number" step="0.1" min="90" max="110" value="98.4"></label>
+            <label class="f">Max HR during exercise <span class="u">bpm (blank = unknown)</span><input id="thalch" type="number" min="60" max="220" value="128"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="age" type="number" min="18" max="100" value="68"></label>
+            <label class="f">Sex at birth<select id="sex"><option value="Female">Female</option><option value="Male">Male</option></select></label>
+            <label class="f">BMI <span class="u">kg/m²</span><input id="bmi" type="number" step="0.1" min="12" max="70" value="29.5"></label>
+            <label class="f">Total cholesterol <span class="u">mg/dL</span><input id="chol" type="number" min="80" max="600" value="245"></label>
+            <label class="f">HDL cholesterol <span class="u">mg/dL</span><input id="hdl" type="number" min="15" max="120" value="44"></label>
+            <label class="f">Miles to nearest ER <span class="u">mi</span><input id="dist" type="number" min="0" max="500" value="70"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Habits</h3>
+          <div class="fields">
+            <label class="f">Exercise <span class="u">min / week</span><input id="ex" type="number" min="0" max="2000" value="60"></label>
+            <label class="f">Sleep <span class="u">hours / night</span><input id="sleep" type="number" step="0.5" min="0" max="16" value="5.5"></label>
+            <label class="f">Smoking<select id="smoking"><option value="">Prefer not to say</option><option value="never" selected>Never</option><option value="former">Former</option><option value="current">Current (or vapes)</option></select></label>
+          </div>
+          <div class="chks">
+            <label class="chk"><input type="checkbox" id="diab" checked> Diabetes or fasting sugar over 120</label>
+            <label class="chk"><input type="checkbox" id="bpmed"> Takes BP medication</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Family history &amp; genomics</h3>
+          <div class="chks">
+            <label class="chk"><input type="checkbox" id="famhx" checked> Parent/sibling heart attack before 60</label>
+            <label class="chk"><input type="checkbox" id="fh"> Familial hypercholesterolemia variant (LDLR/APOB/PCSK9)</label>
+            <label class="chk"><input type="checkbox" id="lpa"> High Lp(a) (LPA variant)</label>
+            <label class="chk"><input type="checkbox" id="chr9"> 9p21 risk allele</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Chest pain &amp; clinic results</h3>
+          <div class="fields">
+            <label class="f">Chest pain type
+              <select id="cp"><option value="">None / not sure</option><option value="typical angina">Typical angina (pressure with exertion, eases with rest)</option><option value="atypical angina">Atypical angina</option><option value="non-anginal">Non-anginal pain</option></select></label>
+            <label class="f">Pain or pressure during exercise
+              <select id="exang"><option value="">Unknown</option><option value="TRUE">Yes</option><option value="FALSE">No</option></select></label>
+          </div>
+          <details class="clin">
+            <summary>Test results from a clinic (optional, leave as Unknown if you don't have them)</summary>
+            <div class="fields">
+              <label class="f">Resting ECG<select id="restecg"><option value="">Unknown</option><option value="normal">Normal</option><option value="st-t abnormality">ST-T abnormality</option><option value="lv hypertrophy">LV hypertrophy</option></select></label>
+              <label class="f">ST depression (oldpeak) <span class="u">mm, blank = unknown</span><input id="oldpeak" type="number" step="0.1" min="-3" max="7"></label>
+              <label class="f">ST slope on stress test<select id="slope"><option value="">Unknown</option><option value="upsloping">Upsloping</option><option value="flat">Flat</option><option value="downsloping">Downsloping</option></select></label>
+              <label class="f">Vessels seen on fluoroscopy<select id="ca"><option value="">Unknown</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+              <label class="f">Thallium stress scan<select id="thal"><option value="">Unknown</option><option value="normal">Normal</option><option value="fixed defect">Fixed defect</option><option value="reversable defect">Reversible defect</option></select></label>
+            </div>
+          </details>
+        </fieldset>
+        <fieldset>
+          <h3>How do you feel right now?</h3>
+          <div class="chks" id="symChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save heart check-in</button></div>
+        <p class="note" id="saveMsg" role="status"></p>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div id="alertBox"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/>
+            <circle class="arc" id="arc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <h3>Heart disease model</h3>
+            <div class="big" id="riskNum">…</div>
+            <span class="pill" id="riskPill">Training on 920 patients…</span>
+            <span class="note" id="sevLine"></span>
+          </div>
+        </div>
+        <div class="factors" id="factors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>15 most similar patients in the data</h3>
+          <div class="dots" id="dots"></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4)</span></div>
+          <span class="note" id="dotsNote"></span>
+        </div>
+        <div class="factors" id="life"></div>
+        <div>
+          <h3 style="margin-bottom:8px">Today's vitals vs. your normal</h3>
+          <div class="vitals" id="vitals"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Symptom matcher</h2>
+        <span class="note">Naive Bayes over your symptoms, vital signs and the heart model's result</span>
+      </div>
+      <div class="match">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div class="conds" id="conds"></div>
+          <p class="note">Percentages show how well each condition fits what you entered compared with the others listed. They are not a diagnosis. Select a condition to research it.</p>
+        </div>
+        <article class="research" id="research"></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>About the heart model</h2>
+        <span class="note">UCI Heart Disease data: Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich</span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="two">
+        <div class="factors" id="learned"></div>
+        <div class="explore">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <h3>Explore the data</h3>
+            <label class="f" style="flex-direction:row;align-items:center;gap:8px">Disease rate by
+              <select id="exploreBy" style="width:auto">
+                <option value="cp">Chest pain type</option><option value="exang">Exercise-induced angina</option><option value="sex">Sex</option>
+                <option value="age">Age group</option><option value="thalch">Max heart rate</option><option value="slope">ST slope</option>
+                <option value="thal">Thallium scan</option><option value="ca">Vessels on fluoroscopy</option><option value="dataset">Hospital</option>
+              </select></label>
+          </div>
+          <div id="explore" class="explore"></div>
+        </div>
+      </div>
+      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Missing values (common outside Cleveland) are filled with the training average, so anything you leave as Unknown counts as neutral. Everyone in this dataset was referred for heart testing, so 55% have disease. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Trend: resting heart rate &amp; systolic BP</h2>
+        <span class="note" id="histNote"></span>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="tablewrap"><table id="histTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ DIABETES CHECK ============ -->
+  <section id="view-diabetes" class="wrap" hidden>
+    <div class="panel-head">
+      <a class="back" href="#home">← All checks</a>
+      <button id="d_clear" type="button">Clear diabetes history</button>
+    </div>
+    <div class="grid">
+      <form class="panel" id="dform" novalidate>
+        <h2>Diabetes check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="d_age" type="number" min="1" max="110" value="52"></label>
+            <label class="f">Sex at birth<select id="d_sex"><option value="Female">Female</option><option value="Male">Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="d_height" type="number" min="36" max="96" value="64"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="d_weight" type="number" min="40" max="700" value="185"></label>
+          </div>
+          <span class="bmi" id="d_bmi"></span>
+        </fieldset>
+        <fieldset>
+          <h3>Health history</h3>
+          <div class="fields">
+            <label class="f">High blood pressure<select id="d_htn"><option value="">Don't know</option><option value="1" selected>Yes (diagnosed or on medication)</option><option value="0">No</option></select></label>
+            <label class="f">Heart disease<select id="d_hd"><option value="">Don't know</option><option value="1">Yes</option><option value="0" selected>No</option></select></label>
+            <label class="f">Smoking<select id="d_smoking"><option value="">Prefer not to say</option><option value="never" selected>Never</option><option value="former">Former</option><option value="current">Current (or vapes)</option></select></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="d_diag"> I've already been diagnosed with diabetes</label></div>
+        </fieldset>
+        <fieldset>
+          <h3>Lab results (optional)</h3>
+          <div class="fields">
+            <label class="f">HbA1c <span class="u">%, blank = unknown</span><input id="d_hba1c" type="number" step="0.1" min="3" max="15"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, blank = unknown</span><input id="d_glucose" type="number" min="20" max="600"></label>
+            <label class="f">Glucose test was<select id="d_fasting"><option value="">Not sure</option><option value="fasting">Fasting (8+ hours)</option><option value="random">Random / after eating</option></select></label>
+          </div>
+          <p class="note">No blood test? Leave these blank. The screening model only needs the answers above.</p>
+        </fieldset>
+        <fieldset>
+          <h3>Any of these lately?</h3>
+          <div class="chks" id="dSymChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save diabetes check</button></div>
+        <p class="note" id="d_saveMsg" role="status"></p>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div id="dAlert"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/>
+            <circle class="arc" id="darc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <h3>Chance of diabetes</h3>
+            <div class="big" id="dNum">–</div>
+            <span class="pill" id="dPill">–</span>
+            <span class="note" id="dLine"></span>
+          </div>
+        </div>
+        <div id="dLabs"></div>
+        <div class="factors" id="dFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>What you can do</h3>
+          <ul class="tips" id="dTips"></ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>Research further</h3>
+          <div class="sources">
+            <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=prediabetes" target="_blank" rel="noopener">Prediabetes (MedlinePlus)</a>
+            <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=type%202%20diabetes" target="_blank" rel="noopener">Type 2 diabetes (MedlinePlus)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20prevention%20program%20lifestyle" target="_blank" rel="noopener">Prevention studies (PubMed)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20risk%20prediction%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+            <a href="https://clinicaltrials.gov/search?cond=type%202%20diabetes" target="_blank" rel="noopener">Clinical trials</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>About the diabetes models</h2>
+        <span class="note">diabetes_prediction_dataset.csv: 100,000 patients, 8.5% with diabetes</span>
+      </div>
+      <div class="stats" id="dStats"></div>
+      <div class="two">
+        <div class="factors" id="dLearnedScreen"></div>
+        <div class="factors" id="dLearnedFull"></div>
+      </div>
+      <p class="note">Two logistic-regression models trained on 80,000 patients and tested on 20,000 they never saw. The screening model needs no blood test, so anyone can use it. The full model adds HbA1c and blood glucose and is much sharper, but an HbA1c of 6.5% or more already counts as diabetes on its own, so that model mostly confirms what a lab result shows. Because only 8.5% of patients have diabetes, a model that always says "no" is 91.5% accurate. That's why the app shows a risk level instead of a yes/no answer.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Your diabetes checks</h2><span class="note" id="dHistNote"></span></div>
+      <div class="tablewrap"><table id="dHistTable"></table></div>
+    </section>
+  </section>
+</div>

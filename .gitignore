@@ -1,0 +1,19 @@
+# Dependencies and native build output
+node_modules/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/ios/App/Pods/
+mobile/ios/App/build/
+*.keystore
+*.jks
+
+# Raw training data (download it yourself; the trained weights are in diabetes-model.json)
+data/diabetes_raw/
+
+# Editor / tool settings
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

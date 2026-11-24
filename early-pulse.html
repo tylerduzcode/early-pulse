@@ -1,0 +1,1184 @@
+<title>Early Pulse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: check-in form left, live readout right; full-width bands below for the symptom matcher, the model card and trends */
+/* Palette: "Green Cactus" — slate #526281, denim #6279A3, cornflower #738CB8, mist #C3DCE8, cactus #344D24, peach #F8CAB1 on warm off-white */
+:root{
+  --bg:#f4f1f0; --surface:#ffffff; --ink:#2a3245; --muted:#5d6984; --line:#dde2ea;
+  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --ok:#344d24; --ok-soft:#dfe8d6; --warn:#9c4f26; --warn-soft:#fbe2d3; --bad:#b3261e; --bad-soft:#f8dcd9;
+  --display:"Manrope",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+h1 svg{width:34px;height:22px}
+.tag{color:var(--muted);margin:2px 0 0;max-width:62ch}
+h2{font-family:var(--display);font-size:1.1rem;margin:0;font-weight:700;text-wrap:balance}
+h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0;font-weight:600}
+h4{font-family:var(--display);font-size:.95rem;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+label.f span.u{font-family:var(--mono);font-size:.72rem}
+input[type=number],select{font:500 .95rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-variant-numeric:tabular-nums}
+select{font-family:var(--body);font-size:.88rem}
+input:focus-visible,select:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.clin{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+details.clin summary{cursor:pointer;font-weight:600;font-size:.88rem}
+details.clin[open] summary{margin-bottom:10px}
+.chks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;cursor:pointer;background:var(--bg);user-select:none}
+.chk:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.chk.sym:has(input:checked){background:var(--bad-soft);border-color:var(--bad)}
+.chk input{accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 .9rem var(--body);border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:600}
+button:hover{filter:brightness(1.06)}
+.alert{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border:1px solid}
+.alert strong{font-family:var(--display);font-size:1.05rem}
+.alert.bad{background:var(--bad-soft);border-color:var(--bad)} .alert.bad strong{color:var(--bad)}
+.alert.warn{background:var(--warn-soft);border-color:var(--warn)} .alert.warn strong{color:var(--warn)}
+.alert.ok{background:var(--ok-soft);border-color:var(--ok)} .alert.ok strong{color:var(--ok)}
+.alert ul{margin:4px 0 0;padding-left:18px}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gauge{width:124px;height:124px;flex:none}
+.score .big{font:500 2.4rem var(--mono);line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--accent-soft);color:var(--accent)}
+.factors{display:flex;flex-direction:column;gap:6px}
+.fac{display:grid;grid-template-columns:minmax(0,10rem) 1fr 3.5rem;gap:10px;align-items:center;font-size:.84rem}
+.fac .bar{position:relative;height:10px;background:var(--bg);border-radius:5px}
+.fac .bar i{position:absolute;top:0;bottom:0;border-radius:5px}
+.fac .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.fac .v{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--muted)}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dots span{width:18px;height:18px;border-radius:50%;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.76rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.vitals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.vit{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.vit.warn{border-left-color:var(--warn)} .vit.bad{border-left-color:var(--bad)}
+.vit b{font:500 1.15rem var(--mono)} .vit small{color:var(--muted);font-size:.74rem}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media (max-width:860px){.match{grid-template-columns:minmax(0,1fr)}}
+.conds{display:flex;flex-direction:column;gap:8px}
+.cond{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.cond[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cond .nm{font-weight:600}
+.cond .pb{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.cond .pb i{display:block;height:100%;background:var(--accent)}
+.cond .pct{font-family:var(--mono);font-size:.85rem}
+.research{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.research p{margin:0;max-width:68ch}
+.research ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rgrid > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sources{display:flex;flex-wrap:wrap;gap:8px}
+.sources a{font-size:.84rem;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none}
+.sources a:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font:500 1.4rem var(--mono);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:.76rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.explore{display:flex;flex-direction:column;gap:10px}
+.erow{display:grid;grid-template-columns:minmax(0,9rem) 1fr 5.5rem;gap:10px;align-items:center;font-size:.84rem}
+.erow .bar{height:14px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.erow .bar i{display:block;height:100%;background:var(--bad)}
+.erow .v{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--muted)}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:320px;height:auto}
+.note{font-size:.8rem;color:var(--muted);max-width:78ch;margin:0}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)} th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+td{font-family:var(--mono)}
+.tablewrap{overflow-x:auto}
+@media (prefers-reduced-motion:no-preference){.gauge circle.arc{transition:stroke-dasharray .5s ease}.cond .pb i{transition:width .3s ease}}
+[hidden]{display:none!important}
+input[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-soft)}
+label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";color:var(--bad);font-size:.72rem}
+</style>
+
+<style>
+/* Navigation between the check picker and the two separate checks */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--band);color:var(--on-band);border-radius:14px;padding:18px 20px;border-bottom:4px solid var(--peach)}
+.topbar h1{color:var(--on-band)} .topbar h1 svg polyline{stroke:var(--peach)}
+.topbar .tag{color:#dfe6f2}
+.tabs{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:3px;gap:3px}
+.tabs a{font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:7px;color:#e6ecf6;text-decoration:none}
+.tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
+.pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
+.pick.heart .ico{background:var(--accent-soft)}
+.tabs a:focus-visible,.pick:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.back{font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:none}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pick{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.pick:hover{border-color:var(--accent)}
+.pick .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.pick .ico svg{width:26px;height:26px}
+.pick h2{font-size:1.35rem}
+.pick p{margin:0;color:var(--muted)}
+.pick ul{margin:0;padding-left:18px;color:var(--muted);font-size:.86rem;display:flex;flex-direction:column;gap:2px}
+.pick .go{margin-top:auto;font-weight:700;color:var(--accent)}
+.sos{border:1px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.sos strong{color:var(--bad);font-family:var(--display)}
+.tips{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.bmi{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</h1>
+      <p class="tag" id="tagline">Health checks that catch warning signs early, built on models trained with real patient data.</p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Checks" hidden>
+      <a href="#heart" data-view="heart">Heart</a>
+      <a href="#diabetes" data-view="diabetes">Diabetes</a>
+    </nav>
+  </header>
+
+  <!-- ============ HOME: choose a check ============ -->
+  <section id="view-home" class="wrap" style="gap:16px">
+    <h2>Which check would you like to run?</h2>
+    <div class="picker">
+      <a class="pick heart" href="#heart">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <h2>Heart check</h2>
+        <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
+        <ul><li>Model trained on 920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
+        <span class="go">Start heart check →</span>
+      </a>
+      <a class="pick diab" href="#diabetes">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <h2>Diabetes check</h2>
+        <p>Age, weight, blood pressure and smoking. Add an HbA1c or glucose result if you have one.</p>
+        <ul><li>Model trained on 100,000 patients</li><li>Works without a blood test</li><li>Explains lab results in plain words</li></ul>
+        <span class="go">Start diabetes check →</span>
+      </a>
+    </div>
+    <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
+    <p class="note">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device.</p>
+  </section>
+
+  <!-- ============ HEART CHECK ============ -->
+  <section id="view-heart" class="wrap" hidden>
+    <div class="panel-head">
+      <a class="back" href="#home">← All checks</a>
+      <div class="btns">
+        <button id="loadSample" type="button">Load example history</button>
+        <button id="clearAll" type="button">Clear heart history</button>
+      </div>
+    </div>
+    <div class="grid">
+      <form class="panel" id="form" novalidate>
+        <h2>Heart check</h2>
+        <fieldset>
+          <h3>Vitals (from watch or cuff)</h3>
+          <div class="fields">
+            <label class="f">Resting heart rate <span class="u">bpm</span><input id="hr" type="number" min="25" max="220" value="78"></label>
+            <label class="f">Systolic BP <span class="u">mmHg</span><input id="sbp" type="number" min="70" max="260" value="138"></label>
+            <label class="f">Diastolic BP <span class="u">mmHg</span><input id="dbp" type="number" min="40" max="160" value="86"></label>
+            <label class="f">Blood oxygen <span class="u">SpO₂ %</span><input id="spo2" type="number" min="70" max="100" value="96"></label>
+            <label class="f">HR variability <span class="u">ms (RMSSD)</span><input id="hrv" type="number" min="5" max="200" value="32"></label>
+            <label class="f">Temperature <span class="u">°F</span><input id="temp" type="number" step="0.1" min="90" max="110" value="98.4"></label>
+            <label class="f">Max HR during exercise <span class="u">bpm (blank = unknown)</span><input id="thalch" type="number" min="60" max="220" value="128"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="age" type="number" min="18" max="100" value="68"></label>
+            <label class="f">Sex at birth<select id="sex"><option value="Female">Female</option><option value="Male">Male</option></select></label>
+            <label class="f">BMI <span class="u">kg/m²</span><input id="bmi" type="number" step="0.1" min="12" max="70" value="29.5"></label>
+            <label class="f">Total cholesterol <span class="u">mg/dL</span><input id="chol" type="number" min="80" max="600" value="245"></label>
+            <label class="f">HDL cholesterol <span class="u">mg/dL</span><input id="hdl" type="number" min="15" max="120" value="44"></label>
+            <label class="f">Miles to nearest ER <span class="u">mi</span><input id="dist" type="number" min="0" max="500" value="70"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Habits</h3>
+          <div class="fields">
+            <label class="f">Exercise <span class="u">min / week</span><input id="ex" type="number" min="0" max="2000" value="60"></label>
+            <label class="f">Sleep <span class="u">hours / night</span><input id="sleep" type="number" step="0.5" min="0" max="16" value="5.5"></label>
+            <label class="f">Smoking<select id="smoking"><option value="">Prefer not to say</option><option value="never" selected>Never</option><option value="former">Former</option><option value="current">Current (or vapes)</option></select></label>
+          </div>
+          <div class="chks">
+            <label class="chk"><input type="checkbox" id="diab" checked> Diabetes or fasting sugar over 120</label>
+            <label class="chk"><input type="checkbox" id="bpmed"> Takes BP medication</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Family history &amp; genomics</h3>
+          <div class="chks">
+            <label class="chk"><input type="checkbox" id="famhx" checked> Parent/sibling heart attack before 60</label>
+            <label class="chk"><input type="checkbox" id="fh"> Familial hypercholesterolemia variant (LDLR/APOB/PCSK9)</label>
+            <label class="chk"><input type="checkbox" id="lpa"> High Lp(a) (LPA variant)</label>
+            <label class="chk"><input type="checkbox" id="chr9"> 9p21 risk allele</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Chest pain &amp; clinic results</h3>
+          <div class="fields">
+            <label class="f">Chest pain type
+              <select id="cp"><option value="">None / not sure</option><option value="typical angina">Typical angina (pressure with exertion, eases with rest)</option><option value="atypical angina">Atypical angina</option><option value="non-anginal">Non-anginal pain</option></select></label>
+            <label class="f">Pain or pressure during exercise
+              <select id="exang"><option value="">Unknown</option><option value="TRUE">Yes</option><option value="FALSE">No</option></select></label>
+          </div>
+          <details class="clin">
+            <summary>Test results from a clinic (optional, leave as Unknown if you don't have them)</summary>
+            <div class="fields">
+              <label class="f">Resting ECG<select id="restecg"><option value="">Unknown</option><option value="normal">Normal</option><option value="st-t abnormality">ST-T abnormality</option><option value="lv hypertrophy">LV hypertrophy</option></select></label>
+              <label class="f">ST depression (oldpeak) <span class="u">mm, blank = unknown</span><input id="oldpeak" type="number" step="0.1" min="-3" max="7"></label>
+              <label class="f">ST slope on stress test<select id="slope"><option value="">Unknown</option><option value="upsloping">Upsloping</option><option value="flat">Flat</option><option value="downsloping">Downsloping</option></select></label>
+              <label class="f">Vessels seen on fluoroscopy<select id="ca"><option value="">Unknown</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+              <label class="f">Thallium stress scan<select id="thal"><option value="">Unknown</option><option value="normal">Normal</option><option value="fixed defect">Fixed defect</option><option value="reversable defect">Reversible defect</option></select></label>
+            </div>
+          </details>
+        </fieldset>
+        <fieldset>
+          <h3>How do you feel right now?</h3>
+          <div class="chks" id="symChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save heart check-in</button></div>
+        <p class="note" id="saveMsg" role="status"></p>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div id="alertBox"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/>
+            <circle class="arc" id="arc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <h3>Heart disease model</h3>
+            <div class="big" id="riskNum">…</div>
+            <span class="pill" id="riskPill">Training on 920 patients…</span>
+            <span class="note" id="sevLine"></span>
+          </div>
+        </div>
+        <div class="factors" id="factors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>15 most similar patients in the data</h3>
+          <div class="dots" id="dots"></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4)</span></div>
+          <span class="note" id="dotsNote"></span>
+        </div>
+        <div class="factors" id="life"></div>
+        <div>
+          <h3 style="margin-bottom:8px">Today's vitals vs. your normal</h3>
+          <div class="vitals" id="vitals"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Symptom matcher</h2>
+        <span class="note">Naive Bayes over your symptoms, vital signs and the heart model's result</span>
+      </div>
+      <div class="match">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div class="conds" id="conds"></div>
+          <p class="note">Percentages show how well each condition fits what you entered compared with the others listed. They are not a diagnosis. Select a condition to research it.</p>
+        </div>
+        <article class="research" id="research"></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>About the heart model</h2>
+        <span class="note">UCI Heart Disease data: Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich</span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="two">
+        <div class="factors" id="learned"></div>
+        <div class="explore">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <h3>Explore the data</h3>
+            <label class="f" style="flex-direction:row;align-items:center;gap:8px">Disease rate by
+              <select id="exploreBy" style="width:auto">
+                <option value="cp">Chest pain type</option><option value="exang">Exercise-induced angina</option><option value="sex">Sex</option>
+                <option value="age">Age group</option><option value="thalch">Max heart rate</option><option value="slope">ST slope</option>
+                <option value="thal">Thallium scan</option><option value="ca">Vessels on fluoroscopy</option><option value="dataset">Hospital</option>
+              </select></label>
+          </div>
+          <div id="explore" class="explore"></div>
+        </div>
+      </div>
+      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Missing values (common outside Cleveland) are filled with the training average, so anything you leave as Unknown counts as neutral. Everyone in this dataset was referred for heart testing, so 55% have disease. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Trend: resting heart rate &amp; systolic BP</h2>
+        <span class="note" id="histNote"></span>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="tablewrap"><table id="histTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ DIABETES CHECK ============ -->
+  <section id="view-diabetes" class="wrap" hidden>
+    <div class="panel-head">
+      <a class="back" href="#home">← All checks</a>
+      <button id="d_clear" type="button">Clear diabetes history</button>
+    </div>
+    <div class="grid">
+      <form class="panel" id="dform" novalidate>
+        <h2>Diabetes check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="d_age" type="number" min="1" max="110" value="52"></label>
+            <label class="f">Sex at birth<select id="d_sex"><option value="Female">Female</option><option value="Male">Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="d_height" type="number" min="36" max="96" value="64"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="d_weight" type="number" min="40" max="700" value="185"></label>
+          </div>
+          <span class="bmi" id="d_bmi"></span>
+        </fieldset>
+        <fieldset>
+          <h3>Health history</h3>
+          <div class="fields">
+            <label class="f">High blood pressure<select id="d_htn"><option value="">Don't know</option><option value="1" selected>Yes (diagnosed or on medication)</option><option value="0">No</option></select></label>
+            <label class="f">Heart disease<select id="d_hd"><option value="">Don't know</option><option value="1">Yes</option><option value="0" selected>No</option></select></label>
+            <label class="f">Smoking<select id="d_smoking"><option value="">Prefer not to say</option><option value="never" selected>Never</option><option value="former">Former</option><option value="current">Current (or vapes)</option></select></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="d_diag"> I've already been diagnosed with diabetes</label></div>
+        </fieldset>
+        <fieldset>
+          <h3>Lab results (optional)</h3>
+          <div class="fields">
+            <label class="f">HbA1c <span class="u">%, blank = unknown</span><input id="d_hba1c" type="number" step="0.1" min="3" max="15"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, blank = unknown</span><input id="d_glucose" type="number" min="20" max="600"></label>
+            <label class="f">Glucose test was<select id="d_fasting"><option value="">Not sure</option><option value="fasting">Fasting (8+ hours)</option><option value="random">Random / after eating</option></select></label>
+          </div>
+          <p class="note">No blood test? Leave these blank. The screening model only needs the answers above.</p>
+        </fieldset>
+        <fieldset>
+          <h3>Any of these lately?</h3>
+          <div class="chks" id="dSymChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save diabetes check</button></div>
+        <p class="note" id="d_saveMsg" role="status"></p>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div id="dAlert"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/>
+            <circle class="arc" id="darc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <h3>Chance of diabetes</h3>
+            <div class="big" id="dNum">–</div>
+            <span class="pill" id="dPill">–</span>
+            <span class="note" id="dLine"></span>
+          </div>
+        </div>
+        <div id="dLabs"></div>
+        <div class="factors" id="dFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>What you can do</h3>
+          <ul class="tips" id="dTips"></ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>Research further</h3>
+          <div class="sources">
+            <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=prediabetes" target="_blank" rel="noopener">Prediabetes (MedlinePlus)</a>
+            <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=type%202%20diabetes" target="_blank" rel="noopener">Type 2 diabetes (MedlinePlus)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20prevention%20program%20lifestyle" target="_blank" rel="noopener">Prevention studies (PubMed)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20risk%20prediction%20machine%20learning" target="_blank" rel="noopener">Machine learning research</a>
+            <a href="https://clinicaltrials.gov/search?cond=type%202%20diabetes" target="_blank" rel="noopener">Clinical trials</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>About the diabetes models</h2>
+        <span class="note">diabetes_prediction_dataset.csv: 100,000 patients, 8.5% with diabetes</span>
+      </div>
+      <div class="stats" id="dStats"></div>
+      <div class="two">
+        <div class="factors" id="dLearnedScreen"></div>
+        <div class="factors" id="dLearnedFull"></div>
+      </div>
+      <p class="note">Two logistic-regression models trained on 80,000 patients and tested on 20,000 they never saw. The screening model needs no blood test, so anyone can use it. The full model adds HbA1c and blood glucose and is much sharper, but an HbA1c of 6.5% or more already counts as diabetes on its own, so that model mostly confirms what a lab result shows. Because only 8.5% of patients have diabetes, a model that always says "no" is 91.5% accurate. That's why the app shows a risk level instead of a yes/no answer.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Your diabetes checks</h2><span class="note" id="dHistNote"></span></div>
+      <div class="tablewrap"><table id="dHistTable"></table></div>
+    </section>
+  </section>
+</div>
+
+<script>
+/* Early Pulse ML core: trains on the UCI Heart Disease data (Cleveland, Hungary, VA Long Beach, Switzerland).
+   Pure JavaScript, no libraries: CSV parsing, encoding, softmax (logistic) regression, k-nearest neighbours, evaluation. */
+const ML = (() => {
+  const NUM = ["age","trestbps","chol","thalch","oldpeak","ca"];
+  const CAT = {
+    sex:["Male","Female"],
+    cp:["typical angina","atypical angina","non-anginal","asymptomatic"],
+    fbs:["TRUE","FALSE"],
+    restecg:["normal","st-t abnormality","lv hypertrophy"],
+    exang:["TRUE","FALSE"],
+    slope:["upsloping","flat","downsloping"],
+    thal:["normal","fixed defect","reversable defect"],
+  };
+  const LABEL = {
+    age:"Age", trestbps:"Resting BP", chol:"Cholesterol", thalch:"Max heart rate", oldpeak:"ST depression (oldpeak)", ca:"Vessels seen on fluoroscopy",
+    sex:"Sex", cp:"Chest pain type", fbs:"Fasting sugar > 120", restecg:"Resting ECG", exang:"Exercise-induced angina", slope:"ST slope", thal:"Thallium scan",
+  };
+
+  function parseCSV(text){
+    const lines = text.trim().split(/\r?\n/);
+    const head = lines[0].split(",");
+    return lines.slice(1).map(l => { const v=l.split(","); const o={}; head.forEach((h,i)=>o[h]=v[i]===undefined?"":v[i].trim()); return o; });
+  }
+
+  // Raw row -> clean record. Missing becomes null. chol=0 and trestbps=0 in the source mean "not measured".
+  function clean(r){
+    const o={};
+    NUM.forEach(k=>{ const v=parseFloat(r[k]); o[k]= (r[k]===""||!isFinite(v)||((k==="chol"||k==="trestbps")&&v===0)) ? null : v; });
+    Object.keys(CAT).forEach(k=>{ o[k]= CAT[k].includes(r[k]) ? r[k] : null; });
+    o.num = parseInt(r.num,10); o.dataset=r.dataset;
+    return o;
+  }
+
+  // Encoder: numeric -> z-score; categorical -> one-hot then z-score. Missing -> 0 (the training mean), so "unknown" is neutral.
+  function fitEncoder(rows){
+    const cols=[];
+    NUM.forEach(k=>cols.push({k, kind:"num", label:LABEL[k]}));
+    Object.entries(CAT).forEach(([k,lv])=>lv.forEach(l=>cols.push({k, kind:"cat", level:l, label:`${LABEL[k]}: ${l}`})));
+    const raw = c => r => r[c.k]===null ? null : (c.kind==="num" ? r[c.k] : (r[c.k]===c.level?1:0));
+    cols.forEach(c=>{
+      const v=rows.map(raw(c)).filter(x=>x!==null);
+      c.mean=v.reduce((a,b)=>a+b,0)/v.length;
+      c.sd=Math.sqrt(v.reduce((a,b)=>a+(b-c.mean)**2,0)/v.length)||1;
+      c.get=raw(c);
+    });
+    return { cols, encode: r => cols.map(c=>{ const v=c.get(r); return v===null?0:(v-c.mean)/c.sd; }) };
+  }
+
+  // Multinomial logistic regression (softmax), full-batch gradient descent with L2.
+  function trainSoftmax(X, y, K, {iters=1500, lr=0.3, l2=0.02}={}){
+    const n=X.length, d=X[0].length;
+    const W=Array.from({length:K},()=>new Float64Array(d+1));
+    for(let it=0; it<iters; it++){
+      const G=Array.from({length:K},()=>new Float64Array(d+1));
+      for(let i=0;i<n;i++){
+        const p=predictRow(W,X[i]);
+        for(let k=0;k<K;k++){ const e=p[k]-(y[i]===k?1:0); G[k][d]+=e; for(let j=0;j<d;j++) G[k][j]+=e*X[i][j]; }
+      }
+      for(let k=0;k<K;k++) for(let j=0;j<=d;j++) W[k][j]-=lr*(G[k][j]/n + (j<d?l2*W[k][j]:0));
+    }
+    return W;
+  }
+  function predictRow(W,x){
+    const d=x.length, z=W.map(w=>{ let s=w[d]; for(let j=0;j<d;j++) s+=w[j]*x[j]; return s; });
+    const m=Math.max(...z), e=z.map(v=>Math.exp(v-m)), t=e.reduce((a,b)=>a+b,0);
+    return e.map(v=>v/t);
+  }
+
+  function knn(Xtr, ytr, x, k=15){
+    const dist=Xtr.map((r,i)=>{ let s=0; for(let j=0;j<r.length;j++){ const d=r[j]-x[j]; s+=d*d; } return [s,i]; });
+    dist.sort((a,b)=>a[0]-b[0]);
+    return dist.slice(0,k).map(([s,i])=>({i, d:Math.sqrt(s), y:ytr[i]}));
+  }
+
+  function auc(scores, labels){
+    const pairs=scores.map((s,i)=>[s,labels[i]]).sort((a,b)=>a[0]-b[0]);
+    let rank=0, sumPos=0, nPos=0;
+    pairs.forEach(([s,l],i)=>{ if(l){ sumPos+=i+1; nPos++; } });
+    const nNeg=pairs.length-nPos;
+    return (sumPos - nPos*(nPos+1)/2)/(nPos*nNeg);
+  }
+
+  // Seeded shuffle so the train/test split is reproducible.
+  function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+
+  function train(csvText){
+    const rows=parseCSV(csvText).map(clean);
+    const rand=rng(42);
+    // Stratified 80/20 split on disease yes/no
+    const pos=rows.filter(r=>r.num>0), neg=rows.filter(r=>r.num===0);
+    const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+    const sp=shuffle(pos), sn=shuffle(neg);
+    const cut=(a)=>Math.round(a.length*0.8);
+    const tr=[...sp.slice(0,cut(sp)),...sn.slice(0,cut(sn))], te=[...sp.slice(cut(sp)),...sn.slice(cut(sn))];
+
+    const enc=fitEncoder(tr);
+    const Xtr=tr.map(enc.encode), Xte=te.map(enc.encode);
+    const ybin=r=>r.num>0?1:0, ysev=r=>r.num===0?0:(r.num===1?1:2);
+
+    const Wb=trainSoftmax(Xtr, tr.map(ybin), 2);
+    const Ws=trainSoftmax(Xtr, tr.map(ysev), 3);
+
+    // Evaluate on held-out patients
+    const pb=Xte.map(x=>predictRow(Wb,x)[1]), yb=te.map(ybin);
+    let tp=0,tn=0,fp=0,fn=0; pb.forEach((p,i)=>{ const h=p>=0.5; if(h&&yb[i])tp++; else if(h)fp++; else if(yb[i])fn++; else tn++; });
+    const sevPred=Xte.map(x=>{ const p=predictRow(Ws,x); return p.indexOf(Math.max(...p)); });
+    const sevAcc=sevPred.filter((p,i)=>p===ysev(te[i])).length/te.length;
+    const baseRate=yb.filter(Boolean).length/yb.length;
+
+    const metrics={ nTrain:tr.length, nTest:te.length, nAll:rows.length,
+      accuracy:(tp+tn)/te.length, auc:auc(pb,yb), sensitivity:tp/(tp+fn), specificity:tn/(tn+fp), tp,tn,fp,fn,
+      sevAccuracy:sevAcc, majorityBaseline:Math.max(baseRate,1-baseRate) };
+
+    const d=enc.cols.length;
+    const weights=enc.cols.map((c,j)=>({label:c.label, w:Wb[1][j]-Wb[0][j]})).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w));
+
+    return {
+      rows, train:tr, metrics, weights, cols:enc.cols,
+      predict(rec){
+        const x=enc.encode(rec);
+        const p=predictRow(Wb,x)[1], sev=predictRow(Ws,x);
+        // Sum each feature's columns (e.g. all chest-pain levels) into one contribution in log-odds
+        const by={}; enc.cols.forEach((c,j)=>{ by[c.k]=(by[c.k]||0)+(Wb[1][j]-Wb[0][j])*x[j]; });
+        const contrib=Object.entries(by).map(([k,v])=>({k, label:LABEL[k], v})).filter(c=>Math.abs(c.v)>0.02).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+        const nb=knn(Xtr, tr.map(r=>r.num), x, 15);
+        return { p, sev, contrib, neighbours:nb.map(n=>({...tr[n.i], dist:n.d})) };
+      },
+    };
+  }
+  return { train, parseCSV, clean, NUM, CAT, LABEL };
+})();
+
+/* Diabetes model shared code: the same encoder runs in Node (training) and in the app (prediction).
+   Data: diabetes_prediction_dataset.csv (100,000 patients). */
+const DIAB = (() => {
+  // Each feature: how to read it from a record. null means unknown -> neutral (training mean).
+  const SMOKE = ["never", "former", "current"];   // "ever" and "not current" fold into former; "No Info" = unknown
+  const FEATURES = {
+    screen: ["age", "age2", "bmi", "female", "hypertension", "heart_disease", ...SMOKE.map(s => "smoke_" + s)],
+    full:   ["age", "age2", "bmi", "female", "hypertension", "heart_disease", ...SMOKE.map(s => "smoke_" + s), "hba1c", "glucose"],
+  };
+  const LABEL = { age: "Age", age2: "Age (curve)", bmi: "BMI", female: "Sex", hypertension: "High blood pressure", heart_disease: "Heart disease",
+    smoke_never: "Never smoked", smoke_former: "Former smoker", smoke_current: "Current smoker", hba1c: "HbA1c", glucose: "Blood glucose" };
+
+  // rec: {age, bmi, sex:"Female"|"Male"|null, hypertension:0/1/null, heart_disease:0/1/null, smoking:"never"|"former"|"current"|null, hba1c, glucose}
+  function raw(rec, f) {
+    const n = v => (v === null || v === undefined || !isFinite(v)) ? null : +v;
+    switch (f) {
+      case "age": return n(rec.age);
+      case "age2": return n(rec.age) === null ? null : (rec.age / 10) ** 2;
+      case "bmi": return n(rec.bmi);
+      case "female": return rec.sex === "Female" ? 1 : rec.sex === "Male" ? 0 : null;
+      case "hypertension": return n(rec.hypertension);
+      case "heart_disease": return n(rec.heart_disease);
+      case "hba1c": return n(rec.hba1c);
+      case "glucose": return n(rec.glucose);
+      default: if (f.startsWith("smoke_")) return rec.smoking ? (rec.smoking === f.slice(6) ? 1 : 0) : null;
+    }
+  }
+  function fromCSVRow(r) {
+    const sm = { never: "never", former: "former", ever: "former", "not current": "former", current: "current" }[r.smoking_history] || null;
+    return { age: +r.age, bmi: +r.bmi, sex: r.gender === "Other" ? null : r.gender, hypertension: +r.hypertension, heart_disease: +r.heart_disease,
+      smoking: sm, hba1c: +r.HbA1c_level, glucose: +r.blood_glucose_level, y: +r.diabetes };
+  }
+  // model: {kind, cols:[{f, mean, sd, w}], b}
+  function predict(model, rec) {
+    let z = model.b; const contrib = [];
+    model.cols.forEach(c => { const v = raw(rec, c.f); const x = v === null ? 0 : (v - c.mean) / c.sd; z += c.w * x; contrib.push({ f: c.f, label: LABEL[c.f], v: c.w * x }); });
+    // group smoking columns and the two age terms so the app shows one bar each
+    const g = {}; contrib.forEach(c => { const k = c.f.startsWith("smoke_") ? "Smoking" : c.f.startsWith("age") ? "Age" : c.label; g[k] = (g[k] || 0) + c.v; });
+    return { p: 1 / (1 + Math.exp(-z)), contrib: Object.entries(g).map(([label, v]) => ({ label, v })).filter(c => Math.abs(c.v) > 0.02).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)) };
+  }
+  return { FEATURES, LABEL, raw, fromCSVRow, predict };
+})();
+
+const DIAB_MODEL={"screen":{"kind":"screen","cols":[{"f":"age","mean":41.866103500000094,"sd":22.513391124113046,"w":2.1025935131396345},{"f":"age2","mean":22.596234021800473,"sd":19.262483785994494,"w":-0.8234753774000402},{"f":"bmi","mean":27.316013750003354,"sd":6.655019100635231,"w":0.5966841337493127},{"f":"female","mean":0.5880580594346582,"sd":0.4921846992426631,"w":-0.13619177996037837},{"f":"hypertension","mean":0.0748875,"sd":0.2632097307160351,"w":0.20480640162121558},{"f":"heart_disease","mean":0.039975,"sd":0.19590048334573065,"w":0.14709635132604038},{"f":"smoke_never","mean":0.5464894527905347,"sd":0.49783403939387105,"w":-0.0342059644251842},{"f":"smoke_former","mean":0.30871020471705457,"sd":0.46196126917821306,"w":0.002369594946236306},{"f":"smoke_current","mean":0.14480034249241067,"sd":0.35189942214559417,"w":0.04528064370000616}],"b":-3.302468350953732,"metrics":{"nTrain":80000,"nTest":20000,"auc":0.8264125361620058,"baseRate":0.085,"majorityAccuracy":0.915,"at50":{"threshold":0.5,"accuracy":0.9146,"sensitivity":0.05647058823529412,"specificity":0.9943169398907103,"precision":0.48},"atScreen":{"threshold":0.15,"accuracy":0.82295,"sensitivity":0.5652941176470588,"specificity":0.8468852459016394,"precision":0.2553813446718044}}},"full":{"kind":"full","cols":[{"f":"age","mean":41.866103500000094,"sd":22.513391124113046,"w":1.4726179159259076},{"f":"age2","mean":22.596234021800473,"sd":19.262483785994494,"w":-0.3715008532051338},{"f":"bmi","mean":27.316013750003354,"sd":6.655019100635231,"w":0.5981211119656233},{"f":"female","mean":0.5880580594346582,"sd":0.4921846992426631,"w":-0.12798404570098887},{"f":"hypertension","mean":0.0748875,"sd":0.2632097307160351,"w":0.2037663584881474},{"f":"heart_disease","mean":0.039975,"sd":0.19590048334573065,"w":0.149415104421918},{"f":"smoke_never","mean":0.5464894527905347,"sd":0.49783403939387105,"w":-0.031068411666471868},{"f":"smoke_former","mean":0.30871020471705457,"sd":0.46196126917821306,"w":0.011801854751523613},{"f":"smoke_current","mean":0.14480034249241067,"sd":0.35189942214559417,"w":0.02845958943834986},{"f":"hba1c","mean":5.529547499998763,"sd":1.0697055413727203,"w":2.455553403214973},{"f":"glucose","mean":137.98395,"sd":40.70361768192721,"w":1.3600762894116025}],"b":-5.263200670125099,"metrics":{"nTrain":80000,"nTest":20000,"auc":0.9584561234329797,"baseRate":0.085,"majorityAccuracy":0.915,"at50":{"threshold":0.5,"accuracy":0.9599,"sensitivity":0.6217647058823529,"specificity":0.9913114754098361,"precision":0.8692434210526315},"atScreen":{"threshold":0.15,"accuracy":0.92085,"sensitivity":0.7976470588235294,"specificity":0.9322950819672131,"precision":0.522543352601156}}}};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+// Read a number field. Values outside the field's min/max (typos like SpO₂ "9" or HR "-5") count as blank,
+// and the field is marked invalid so the person can see it was ignored.
+const num = id => {
+  const e = $(id), v = parseFloat(e.value);
+  const lo = e.min === "" || e.min == null ? -Infinity : +e.min, hi = e.max === "" || e.max == null ? Infinity : +e.max;
+  const bad = e.value !== "" && !(v >= lo && v <= hi);
+  if (e.setAttribute) bad ? e.setAttribute("aria-invalid", "true") : e.removeAttribute("aria-invalid");
+  return bad ? NaN : v;
+};
+const on = id => $(id).checked;
+let MODEL = null;   // heart model, trained when the heart check is first opened
+
+/* ================= Symptom knowledge base for the heart check's matcher ================= */
+const SYMPTOMS = [
+  ["chest","Chest pain or pressure"],["arm","Pain in arm, jaw, neck or back"],["breath","Short of breath"],["sweat","Cold sweat / nausea"],
+  ["exertion","Symptoms get worse with activity"],["palp","Racing or fluttering heartbeat"],["faint","Dizzy or faint"],["tired","Unusual fatigue"],
+  ["swell","Swollen ankles or legs"],["cough","Cough"],["heartburn","Burning after meals / lying down"],["panic","Sudden fear or panic"],
+  ["face","Face droop / slurred speech"],["numb","Weakness or numbness on one side"],["headache","Sudden severe headache"],
+];
+// Vital-sign findings are derived automatically from the readings above
+const SIGNS = { hiBP:"BP ≥ 180/120", loO2:"SpO₂ below 92%", tachy:"Resting HR ≥ 110", fever:"Temperature ≥ 100.4°F" };
+
+const CONDITIONS = {
+  mi:{ name:"Heart attack", urgency:"bad", urgencyText:"Emergency", prior:.02,
+    p:{chest:.7,arm:.45,breath:.55,sweat:.55,faint:.2,tired:.5,exertion:.3,tachy:.2,panic:.2,heartburn:.15,palp:.15},
+    summary:"A heart attack (myocardial infarction) happens when a coronary artery is blocked, usually by a ruptured plaque and clot, and part of the heart muscle stops getting oxygen. Every minute of delay loses heart muscle.",
+    warn:["Chest pressure, squeezing or fullness lasting more than a few minutes","Pain spreading to arm, jaw, neck or back","Shortness of breath, cold sweat, nausea or lightheadedness","Women, older adults and people with diabetes often have only fatigue, nausea or breathlessness"],
+    risk:["High blood pressure, high LDL cholesterol, diabetes","Smoking","Family history of early heart disease; inherited conditions such as familial hypercholesterolemia and high Lp(a)","Age, inactivity, obesity"],
+    tests:["12-lead ECG within 10 minutes of arrival","Blood troponin levels","Coronary angiography (cardiac catheterization)"],
+    rural:"Call 911 instead of driving. EMS can send an ECG ahead to the hospital so the team is ready, and give clot-dissolving drugs when a cath lab is too far away. Chew aspirin only if the dispatcher tells you to.",
+    q:"myocardial infarction", plus:"heart attack"},
+  cad:{ name:"Coronary artery disease / angina", urgency:"warn", urgencyText:"See a doctor soon", prior:.06,
+    p:{chest:.8,exertion:.8,arm:.3,breath:.4,tired:.3,sweat:.1},
+    summary:"Coronary artery disease is a buildup of plaque in the arteries that feed the heart. Stable angina is chest discomfort that comes on with exertion and eases with rest. It is the condition the UCI model on this page was trained to detect.",
+    warn:["Angina that is new, more frequent, or happens at rest (unstable angina) needs emergency care","Chest pain lasting longer than 5 minutes or not relieved by rest"],
+    risk:["Same as heart attack: blood pressure, LDL, diabetes, smoking, family history","In the UCI data: exercise-induced angina, flat or downsloping ST segment, low max heart rate and abnormal thallium scans"],
+    tests:["Exercise stress test (ECG, echo or nuclear)","Coronary CT angiography and calcium score","Cardiac catheterization"],
+    rural:"Ask your primary care clinic about a stress test or telecardiology referral. Many rural clinics can do an ECG and send it to a cardiologist remotely.",
+    q:"coronary artery disease", plus:"angina", data:true},
+  stroke:{ name:"Stroke", urgency:"bad", urgencyText:"Emergency", prior:.01,
+    p:{face:.7,numb:.8,headache:.3,faint:.3,hiBP:.3},
+    summary:"A stroke happens when blood flow to part of the brain is blocked (ischemic) or a vessel bleeds (hemorrhagic). Treatments that dissolve or remove clots work best in the first few hours.",
+    warn:["BE FAST: Balance loss, Eyes (vision loss), Face drooping, Arm weakness, Speech trouble, Time to call 911","Sudden severe headache unlike any before"],
+    risk:["High blood pressure (the biggest one)","Atrial fibrillation","Smoking, diabetes, high cholesterol"],
+    tests:["CT or MRI of the brain","CT angiography of head and neck vessels","Blood sugar check to rule out low sugar mimicking stroke"],
+    rural:"Note the exact time symptoms started. Many rural hospitals use telestroke, where a neurologist examines the patient by video and decides on clot-busting treatment.",
+    q:"stroke", plus:"telestroke rural"},
+  afib:{ name:"Atrial fibrillation", urgency:"warn", urgencyText:"See a doctor soon", prior:.04,
+    p:{palp:.8,tachy:.6,tired:.5,breath:.4,faint:.25,chest:.2},
+    summary:"Atrial fibrillation is an irregular, often fast heart rhythm. Blood can pool and clot in the heart, raising stroke risk about five-fold. Smartwatches with ECG or irregular-rhythm alerts can detect it.",
+    warn:["Fast irregular heartbeat with chest pain, fainting or breathlessness needs emergency care","Any stroke sign"],
+    risk:["Age, high blood pressure, heart failure","Sleep apnea, obesity, heavy alcohol use","Thyroid disease"],
+    tests:["ECG or wearable ECG strip","Holter or patch monitor for 1–14 days","Echocardiogram"],
+    rural:"Save smartwatch ECG strips and irregular-rhythm alerts to share with your clinician. A patch monitor can be mailed and worn at home.",
+    q:"atrial fibrillation", plus:"smartwatch detection"},
+  hf:{ name:"Heart failure", urgency:"warn", urgencyText:"See a doctor today", prior:.03,
+    p:{breath:.8,swell:.7,tired:.7,exertion:.6,cough:.3,loO2:.3,tachy:.3},
+    summary:"Heart failure means the heart can't pump or fill well enough to meet the body's needs, so fluid backs up into the lungs and legs.",
+    warn:["Breathless lying flat or waking up gasping","Weight gain of 2–3 lb in a day or 5 lb in a week","Breathlessness at rest or pink frothy cough needs emergency care"],
+    risk:["Previous heart attack or coronary artery disease","Long-standing high blood pressure","Diabetes, valve disease, obesity"],
+    tests:["BNP / NT-proBNP blood test","Echocardiogram (ejection fraction)","Chest X-ray"],
+    rural:"Daily weights and home BP readings let a care team adjust medicines remotely. Many health systems run remote heart-failure monitoring programs.",
+    q:"heart failure", plus:"remote monitoring"},
+  htn:{ name:"Hypertensive crisis", urgency:"bad", urgencyText:"Urgent", prior:.01,
+    p:{hiBP:.97,headache:.5,chest:.25,breath:.2,faint:.15,numb:.1,face:.05},
+    summary:"Blood pressure of 180/120 or higher. With symptoms such as chest pain, breathlessness, vision change or confusion it is an emergency that can damage the heart, brain and kidneys.",
+    warn:["BP ≥ 180/120 with chest pain, breathlessness, back pain, numbness, vision or speech change","Recheck after 5 minutes of rest; if still high without symptoms, call your clinician the same day"],
+    risk:["Untreated or under-treated high blood pressure","Missed medication doses","Kidney disease, stimulants"],
+    tests:["Repeat BP readings in both arms","Blood and urine tests for kidney injury","ECG"],
+    rural:"Keep a validated home cuff and log readings. Rural hypertension programs often use pharmacists and community health workers to adjust treatment.",
+    q:"hypertensive crisis", plus:"hypertensive emergency"},
+  pe:{ name:"Pulmonary embolism", urgency:"bad", urgencyText:"Emergency", prior:.01,
+    p:{breath:.85,chest:.6,tachy:.6,loO2:.5,faint:.2,swell:.3,cough:.3,sweat:.2},
+    summary:"A blood clot, usually from a leg vein, that travels to the lungs. It causes sudden breathlessness and sharp chest pain that worsens with breathing.",
+    warn:["Sudden shortness of breath","Sharp chest pain on breathing in","Coughing blood, fainting","One swollen, painful leg"],
+    risk:["Recent surgery, long travel or bed rest","Cancer, pregnancy, estrogen medicines","Previous clots"],
+    tests:["D-dimer blood test","CT pulmonary angiogram","Leg ultrasound"],
+    rural:"Sudden breathlessness with low oxygen is a 911 call. Long car rides to appointments count as long travel: stop to walk every couple of hours.",
+    q:"pulmonary embolism", plus:"diagnosis"},
+  pneu:{ name:"Pneumonia / respiratory infection", urgency:"warn", urgencyText:"See a doctor today", prior:.06,
+    p:{cough:.85,fever:.7,breath:.6,tired:.7,loO2:.3,tachy:.3,chest:.3,sweat:.2},
+    summary:"Infection of the lungs by bacteria or viruses (including COVID-19 and flu). Older adults may have confusion or low oxygen with little fever.",
+    warn:["SpO₂ below 92%","Breathing fast or hard","Confusion or bluish lips"],
+    risk:["Age 65+","Smoking, COPD, diabetes, heart failure","Not up to date on flu, COVID-19 or pneumococcal vaccines"],
+    tests:["Chest X-ray","Pulse oximetry","Viral swab (COVID-19, flu, RSV)"],
+    rural:"A home pulse oximeter catches silent drops in oxygen. Telehealth visits can start treatment early and decide who needs to travel in.",
+    q:"pneumonia", plus:"pulse oximetry"},
+  panic:{ name:"Panic attack", urgency:"ok", urgencyText:"Routine", prior:.06,
+    p:{panic:.9,palp:.7,breath:.6,chest:.45,sweat:.5,faint:.4,tachy:.4,numb:.2},
+    summary:"A sudden surge of intense fear with strong physical symptoms that peaks within minutes. It can feel like a heart attack, so first-time episodes should still be checked.",
+    warn:["A first episode, or chest pain in someone with heart risk factors, should be evaluated to rule out a heart cause"],
+    risk:["Stress, family history of anxiety","Caffeine and stimulants","Other anxiety or mood disorders"],
+    tests:["Diagnosis after ruling out heart, thyroid and lung causes","ECG and basic blood tests"],
+    rural:"Cognitive behavioral therapy works well over video. Many states fund rural telehealth mental health services.",
+    q:"panic disorder", plus:"treatment"},
+  gerd:{ name:"Acid reflux (GERD)", urgency:"ok", urgencyText:"Routine", prior:.10,
+    p:{heartburn:.9,chest:.5,cough:.2},
+    summary:"Stomach acid flowing back into the esophagus causes burning chest pain, often after meals or when lying down. It is one of the most common causes of non-cardiac chest pain.",
+    warn:["Chest pain with exertion, sweating or breathlessness is not reflux until a heart cause is ruled out","Trouble swallowing, vomiting blood, black stools"],
+    risk:["Obesity, large or late meals","Smoking, alcohol","Hiatal hernia, pregnancy"],
+    tests:["Trial of acid-reducing medicine","Upper endoscopy if alarm symptoms"],
+    rural:"Usually manageable through primary care or telehealth.",
+    q:"gastroesophageal reflux", plus:"non-cardiac chest pain"},
+  hypo:{ name:"Low blood sugar", urgency:"warn", urgencyText:"Act now", prior:.03,
+    p:{sweat:.7,faint:.6,panic:.4,palp:.4,tired:.5,tachy:.3,numb:.1},
+    summary:"Blood glucose below 70 mg/dL, most often in people taking insulin or sulfonylureas. It causes shakiness, sweating, confusion and can lead to seizures.",
+    warn:["Confusion, seizure or unable to swallow: call 911","Check sugar if you have a meter; if low, take 15 g of fast sugar and recheck in 15 minutes"],
+    risk:["Insulin or sulfonylurea use","Skipped meals, extra exercise, alcohol","Kidney disease"],
+    tests:["Fingerstick or continuous glucose monitor reading"],
+    rural:"Continuous glucose monitors can alert family members remotely. Keep glucose tablets in the car for long drives.",
+    q:"hypoglycemia", plus:"diabetes"},
+  well:{ name:"No serious condition", urgency:"ok", urgencyText:"Keep monitoring", prior:.60,
+    p:{tired:.15,heartburn:.05,sweat:.01,breath:.01},
+    summary:"Nothing you entered points strongly to a specific condition. Keep logging check-ins so changes from your normal stand out.",
+    warn:["Any new chest pain, stroke sign, or breathlessness at rest"],
+    risk:["Keep blood pressure, cholesterol and blood sugar checked yearly"],
+    tests:["Routine yearly check-up"],
+    rural:"Use telehealth visits for questions and save in-person trips for tests.",
+    q:"cardiovascular disease prevention", plus:"rural"},
+};
+
+function matchConditions(r, modelP){
+  const sym={}; SYMPTOMS.forEach(([k])=>sym[k]=r["s_"+k]);
+  sym.hiBP = r.sbp>=180||r.dbp>=120; sym.loO2 = r.spo2<92; sym.tachy = r.hr>=110; sym.fever = r.temp>=100.4;
+  const any = Object.values(sym).some(Boolean);
+  const scores = Object.entries(CONDITIONS).map(([id,c])=>{
+    let prior=c.prior;
+    if((id==="mi"||id==="cad") && modelP!=null) prior*=Math.min(3,Math.max(.3,modelP/.45));
+    if(r.diab){ if(id==="hypo") prior*=3; if(id==="mi") prior*=1.5; }
+    if(r.age>=65 && ["mi","stroke","afib","hf","pneu"].includes(id)) prior*=2;
+    if(r.smoke && ["mi","stroke","pe","pneu"].includes(id)) prior*=1.5;
+    let ll=Math.log(prior);
+    Object.keys(sym).forEach(s=>{ const p=c.p[s]??.03; ll+=Math.log(sym[s]?p:1-p); });
+    return {id, ll};
+  });
+  const m=Math.max(...scores.map(s=>s.ll)), t=scores.reduce((a,s)=>a+Math.exp(s.ll-m),0);
+  return {any, list:scores.map(s=>({...s, p:Math.exp(s.ll-m)/t})).sort((a,b)=>b.p-a.p), sym};
+}
+
+/* ================= HEART CHECK ================= */
+const HEART_KEY = "earlypulse.history.v1";
+const isNum = v => typeof v === "number" && isFinite(v);
+const show = v => isNum(v) ? v : "–";          // never print NaN / null
+function loadList(key){ try{ const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function saveList(key, h){ try{ localStorage.setItem(key, JSON.stringify(h)); return true; }catch(e){ return false; } }
+let heartHist = loadList(HEART_KEY);
+let isExample = false;
+let selected = null;
+
+function readForm(){
+  const r = {};
+  ["hr","sbp","dbp","spo2","hrv","temp","age","bmi","chol","hdl","dist","ex","sleep","thalch","oldpeak"].forEach(k=>r[k]=num(k));
+  ["sex","cp","exang","restecg","slope","ca","thal","smoking"].forEach(k=>r[k]=$(k).value);
+  ["diab","bpmed","famhx","fh","lpa","chr9"].forEach(k=>r[k]=on(k));
+  r.smoke = r.smoking==="current";
+  SYMPTOMS.forEach(([k])=>r["s_"+k]=on("s_"+k));
+  return r;
+}
+// Map the form to the 13 UCI features. Blank means unknown (null), which the model treats as average.
+function toUCI(r){
+  const n=v=>isFinite(v)?v:null, s=v=>v===""?null:v;
+  return { age:n(r.age), sex:r.sex, trestbps:n(r.sbp), chol:n(r.chol), thalch:n(r.thalch), oldpeak:n(r.oldpeak), ca:r.ca===""?null:+r.ca,
+    cp:s(r.cp), fbs:r.diab?"TRUE":"FALSE", restecg:s(r.restecg), exang:s(r.exang), slope:s(r.slope), thal:s(r.thal) };
+}
+
+/* Lifestyle & genetics (not in the UCI data; rule-based weights) */
+function lifestyle(r){
+  const c=(v,d)=>isFinite(v)?v:d;
+  return [
+    ["Smoking", r.smoke?0.7:0],["BMI", 0.035*(c(r.bmi,25)-25)],["HDL", -0.022*(c(r.hdl,50)-50)],
+    ["Exercise", -0.0025*(Math.min(c(r.ex,150),400)-150)],["Sleep", c(r.sleep,7)<6?0.22:(c(r.sleep,7)>9.5?0.12:0)],
+    ["Family history", r.famhx?0.45:0],["Genetic variants",(r.fh?0.9:0)+(r.lpa?0.4:0)+(r.chr9?0.2:0)],["BP medication", r.bpmed?0.25:0],
+  ].filter(x=>Math.abs(x[1])>0.005).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+}
+
+function baseline(key){
+  const v = heartHist.map(h=>h[key]).filter(isNum);   // skip blanks (saved as null)
+  if(v.length<4) return null;
+  const m = v.reduce((a,b)=>a+b,0)/v.length;
+  const sd = Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length-1)) || 1;
+  return {m, sd};
+}
+
+function triage(r){
+  const urgent=[], soon=[];
+  const sym = r.s_chest||r.s_arm||r.s_breath||r.s_sweat;
+  const bp = `${show(r.sbp)}/${show(r.dbp)}`;
+  if(r.s_chest && (r.s_arm||r.s_breath||r.s_sweat)) urgent.push("Chest pain with arm/jaw pain, breathlessness or sweating can be a heart attack.");
+  else if(r.s_chest) urgent.push("New chest pain or pressure needs emergency evaluation.");
+  if(r.s_face||r.s_numb) urgent.push("Face droop, slurred speech or one-sided weakness can be a stroke. Note the time symptoms started.");
+  if(r.s_headache && (r.sbp>=180||r.dbp>=120)) urgent.push("Severe headache with very high blood pressure is an emergency.");
+  if(r.sbp>=180 || r.dbp>=120) (sym||r.s_faint ? urgent : soon).push(`Blood pressure ${bp} is in the hypertensive-crisis range.`);
+  if(r.spo2<90) urgent.push(`Blood oxygen ${r.spo2}% is dangerously low.`);
+  else if(r.spo2<94) soon.push(`Blood oxygen ${r.spo2}% is below normal.`);
+  if(r.hr>=130 || r.hr<40) (sym||r.s_faint?urgent:soon).push(`Resting heart rate ${r.hr} bpm is outside the safe range.`);
+  if(r.temp>=103) soon.push(`Temperature ${r.temp}°F is a high fever.`);
+  if(r.s_breath && !r.s_chest) soon.push("Shortness of breath should be checked today.");
+  if(r.s_faint && !urgent.length) soon.push("Dizziness or fainting should be checked today.");
+  if(r.s_palp && !urgent.length) soon.push("A racing or fluttering heartbeat can be atrial fibrillation. Save a watch ECG if you can.");
+  // Quiet heart-attack pattern: two of fatigue / cold sweat-nausea / breathlessness together, no chest pain needed
+  if(((r.s_tired&&r.s_sweat) || ((r.s_tired||r.s_sweat)&&r.s_breath)) && !urgent.length)
+    soon.push(`Fatigue with sweating, nausea or breathlessness can be a heart attack without chest pain${(r.diab||r.sex==="Female"||r.age>=65)?", which is more common in women, older adults and people with diabetes":""}.`);
+  const hb = baseline("hr");
+  if(hb && isFinite(r.hr) && (r.hr-hb.m)/hb.sd>=2.5) soon.push(`Resting HR is ${Math.round(r.hr-hb.m)} bpm above your usual ${Math.round(hb.m)}.`);
+  const vb = baseline("hrv");
+  if(vb && isFinite(r.hrv) && (r.hrv-vb.m)/vb.sd<=-2.5) soon.push(`HR variability dropped well below your usual ${Math.round(vb.m)} ms, a sign of strain or illness.`);
+  return {urgent, soon};
+}
+
+function vitalStatus(key,v){
+  const T={hr:[[50,100],[40,130]],sbp:[[90,130],[80,180]],dbp:[[55,85],[45,120]],spo2:[[95,101],[90,101]],hrv:[[25,999],[12,999]],temp:[[97,99.6],[95,103]]};
+  const [g,w]=T[key]; if(!isFinite(v)) return "";
+  if(v>=g[0]&&v<=g[1]) return ""; if(v>=w[0]&&v<w[1]) return "warn"; return "bad";
+}
+
+function barRows(list, title, foot){
+  const mx=Math.max(0.5,...list.map(f=>Math.abs(f[1])));
+  return `<h3>${title}</h3>` + list.slice(0,8).map(([n,v])=>{
+    const w=Math.abs(v)/mx*50, left=v>=0?50:50-w, col=v>=0?"var(--bad)":"var(--ok)";
+    return `<div class="fac"><span>${n}</span><span class="bar"><i style="left:${left}%;width:${w}%;background:${col}"></i></span><span class="v">${v>=0?"+":"−"}${Math.abs(v).toFixed(2)}</span></div>`;
+  }).join("") + (foot?`<span class="note">${foot}</span>`:"");
+}
+function setGauge(id, frac, tone){
+  const arc=$(id), L=2*Math.PI*54;
+  arc.setAttribute("stroke-dasharray",`${Math.max(0,Math.min(frac,1))*L} ${L}`);
+  arc.setAttribute("stroke", tone==="ok"?"var(--ok)":tone==="warn"?"var(--warn)":tone==="bad"?"var(--bad)":"var(--accent)");
+}
+
+const SEVCOL = n => n===0?"var(--ok)":n===1?"var(--warn)":"var(--bad)";
+
+function render(){
+  const r = readForm();
+  const {urgent,soon} = triage(r);
+  const far = r.dist>=30;
+
+  $("alertBox").innerHTML = urgent.length
+    ? `<div class="alert bad"><strong>Call 911 now</strong><span>Do not drive yourself.${far?` You are ${r.dist} miles from an ER, so call now and let EMS come to you.`:""}</span><ul>${urgent.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : soon.length
+    ? `<div class="alert warn"><strong>Contact a clinician today</strong><span>${far?`With the nearest ER ${r.dist} miles away, call your clinic or a nurse line now rather than waiting to see if it gets worse.`:"Call your doctor, a nurse line, or visit urgent care."}</span><ul>${soon.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="alert ok"><strong>No warning signs today</strong><span>Keep checking in so Early Pulse can learn your normal and spot changes sooner.</span></div>`;
+
+  let modelP=null;
+  if(MODEL){
+    const pr = MODEL.predict(toUCI(r)); modelP=pr.p;
+    const pct=pr.p*100;
+    $("riskNum").textContent = pct.toFixed(0)+"%";
+    const band = pct<30?["Low match to heart disease","ok"]:pct<60?["Moderate match","warn"]:["Strong match to heart disease","bad"];
+    $("riskPill").textContent=band[0]; $("riskPill").className="pill "+band[1];
+    setGauge("arc", pr.p, band[1]);
+    $("sevLine").textContent = `Predicted level: none ${(pr.sev[0]*100).toFixed(0)}% · mild ${(pr.sev[1]*100).toFixed(0)}% · moderate–severe ${(pr.sev[2]*100).toFixed(0)}%`;
+    $("factors").innerHTML = barRows(pr.contrib.map(c=>[c.label,c.v]), "What the trained model is weighing", "Learned from the data. Red pushes toward heart disease, green away (log-odds). Unknown fields count as average.");
+    const nb=pr.neighbours, sick=nb.filter(n=>n.num>0).length;
+    $("dots").innerHTML = nb.map(n=>`<span style="background:${SEVCOL(n.num)}" title="${n.age} y ${n.sex}, ${n.dataset}, level ${n.num}"></span>`).join("");
+    $("dotsNote").textContent = `${sick} of 15 patients most like you had heart disease on angiography (k-nearest neighbours).`;
+  }
+  $("life").innerHTML = barRows(lifestyle(r), "Habits & genetics (not in the dataset)", "These factors aren't in the UCI data, so their weights are set by hand from published risk research rather than learned.");
+
+  const V=[["hr","Resting HR","bpm"],["sbp","Systolic","mmHg"],["dbp","Diastolic","mmHg"],["spo2","SpO₂","%"],["hrv","HRV","ms"],["temp","Temp","°F"]];
+  $("vitals").innerHTML=V.map(([k,n,u])=>{
+    const v=r[k], b=baseline(k);
+    const d = b&&isFinite(v)? `usual ${b.m.toFixed(k==="temp"?1:0)}` : "learning your normal";
+    return `<div class="vit ${vitalStatus(k,v)}"><small>${n}</small><b>${show(v)} <small>${u}</small></b><small>${d}</small></div>`;
+  }).join("");
+
+  renderMatcher(r, modelP);
+  renderHistory();
+}
+
+function renderMatcher(r, modelP){
+  const res = matchConditions(r, modelP);
+  const top = res.list.filter(c=>c.p>=0.01).slice(0,6);
+  if(!selected || !top.find(c=>c.id===selected)) selected = top[0].id;
+  const signs = Object.entries(SIGNS).filter(([k])=>res.sym[k]).map(([,v])=>v);
+  $("conds").innerHTML = (res.any?"":`<p class="note">No symptoms selected. Tick how you feel in the form to rank conditions.</p>`)
+    + (signs.length?`<p class="note">Also using your readings: ${signs.join(", ")}.</p>`:"")
+    + top.map(c=>{ const C=CONDITIONS[c.id];
+      return `<button type="button" class="cond" data-id="${c.id}" aria-pressed="${c.id===selected}"><span class="nm">${C.name}</span><span class="pct">${(c.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(c.p*100).toFixed(1)}%"></i></span><span><span class="pill ${C.urgency}">${C.urgencyText}</span></span></button>`;
+    }).join("");
+  renderResearch(selected, res.sym);
+}
+
+function renderResearch(id, sym){
+  const C=CONDITIONS[id];
+  const matched = Object.keys(C.p).filter(k=>sym && sym[k]).map(k=>(SYMPTOMS.find(s=>s[0]===k)||[k,SIGNS[k]])[1]);
+  const enc=encodeURIComponent;
+  $("research").innerHTML = `
+    <div class="panel-head"><h2>${C.name}</h2><span class="pill ${C.urgency}">${C.urgencyText}</span></div>
+    <p>${C.summary}</p>
+    ${matched.length?`<p class="note">Matches what you entered: ${matched.join(", ")}.</p>`:""}
+    <div class="rgrid">
+      <div><h3>Warning signs</h3><ul>${C.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>Risk factors</h3><ul>${C.risk.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>How it's diagnosed</h3><ul>${C.tests.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>If you live far from care</h3><p>${C.rural}</p></div>
+    </div>
+    ${C.data && MODEL ? `<p class="note">This is the condition the heart model was trained on. See "Explore the data" below for how each factor relates to it in the 920 patients.</p>`:""}
+    <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3>
+      <div class="sources">
+        <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${enc(C.q)}" target="_blank" rel="noopener">MedlinePlus (patient guide)</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${enc(C.q+" "+C.plus)}" target="_blank" rel="noopener">PubMed studies</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${enc(C.q+" machine learning")}" target="_blank" rel="noopener">Machine learning research</a>
+        <a href="https://clinicaltrials.gov/search?cond=${enc(C.q)}" target="_blank" rel="noopener">Clinical trials</a>
+      </div>
+    </div>`;
+}
+
+/* Model card & data explorer */
+function renderModelCard(){
+  const m=MODEL.metrics, pc=v=>(v*100).toFixed(0)+"%";
+  $("stats").innerHTML = [
+    [m.nAll,"patients from 4 hospitals"],[pc(m.accuracy),`accuracy on ${m.nTest} held-out patients`],[m.auc.toFixed(2),"ROC AUC (1.0 = perfect)"],
+    [pc(m.sensitivity),"of sick patients caught (sensitivity)"],[pc(m.specificity),"of healthy patients cleared (specificity)"],[pc(m.sevAccuracy),`severity level accuracy (guessing: ${pc(m.majorityBaseline)})`],
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+  $("learned").innerHTML = barRows(MODEL.weights.slice(0,10).map(w=>[w.label,w.w]), "Strongest learned weights", "Per one standard deviation of each input. These are what the model learned on its own from the training patients.");
+  renderExplore();
+}
+const BINS = {
+  age:{ order:["Under 40","40–49","50–59","60–69","70+"], f:v=>v<40?"Under 40":v<50?"40–49":v<60?"50–59":v<70?"60–69":"70+" },
+  thalch:{ order:["Under 110","110–129","130–149","150–169","170+"], f:v=>v<110?"Under 110":v<130?"110–129":v<150?"130–149":v<170?"150–169":"170+" },
+  ca:{ order:["0","1","2","3"], f:v=>String(v) },
+};
+function renderExplore(){
+  const by=$("exploreBy").value, rows=MODEL.rows;
+  const key = r => r[by]==null ? "Not recorded" : BINS[by] ? BINS[by].f(r[by]) : (by==="exang" ? (r[by]==="TRUE"?"Yes":"No") : String(r[by]));
+  const g={}; rows.forEach(r=>{ const k=key(r); (g[k]=g[k]||[0,0]); g[k][0]++; if(r.num>0) g[k][1]++; });
+  const rank = k => k==="Not recorded" ? 1e9 : BINS[by] ? BINS[by].order.indexOf(k) : -g[k][1]/g[k][0];
+  const order = Object.keys(g).sort((a,b)=>rank(a)-rank(b));
+  $("explore").innerHTML = order.map(k=>{ const [n,s]=g[k], p=s/n;
+    return `<div class="erow"><span>${k}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="v">${(p*100).toFixed(0)}% of ${n}</span></div>`; }).join("")
+    + `<p class="note">Share of patients in each group diagnosed with heart disease (level 1–4). "Asymptomatic" chest pain having the highest rate is a known quirk of this data: these were people referred for testing for other reasons.</p>`;
+}
+
+/* History */
+function renderHistory(){
+  const all=heartHist.slice(-30), h=all.filter(d=>isNum(d.hr)&&isNum(d.sbp));
+  $("histNote").textContent = heartHist.length ? `${heartHist.length} check-in${heartHist.length>1?"s":""}${isExample?" · example data":""}` : "No check-ins yet";
+  const pc=v=>isNum(v)?(v*100).toFixed(0)+"%":"–";
+  const rows=all.slice(-7).reverse();
+  $("histTable").innerHTML = rows.length ? `<tr><th>Date</th><th>HR</th><th>BP</th><th>SpO₂</th><th>HRV</th><th>Sleep</th><th>Heart model</th></tr>`+
+    rows.map(d=>`<tr><td>${d.date}</td><td>${show(d.hr)}</td><td>${show(d.sbp)}/${show(d.dbp)}</td><td>${show(d.spo2)}%</td><td>${show(d.hrv)}</td><td>${show(d.sleep)}h</td><td>${pc(d.risk)}</td></tr>`).join("") : "";
+  if(h.length<2){ $("chart").innerHTML=`<p class="note">Save at least two check-ins with heart rate and blood pressure to see a trend. Use "Load example history" to preview.</p>`; return; }
+  const W=720,H=220,pl=40,pr=40,pt=18,pb=28;
+  const x=i=>pl+i*(W-pl-pr)/(h.length-1);
+  const hrs=h.map(d=>d.hr), sb=h.map(d=>d.sbp);
+  const yr=(lo,hi)=>v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+  const hlo=Math.floor(Math.min(...hrs,55)/10)*10, hhi=Math.ceil(Math.max(...hrs,95)/10)*10;
+  const slo=Math.floor(Math.min(...sb,100)/20)*20, shi=Math.ceil(Math.max(...sb,160)/20)*20;
+  const yh=yr(hlo,hhi), ys=yr(slo,shi);
+  const line=(arr,y)=>arr.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  let g="";
+  for(let t=0;t<=4;t++){ const yy=pt+t*(H-pt-pb)/4;
+    g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/>`;
+    g+=`<text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--accent)">${Math.round(hhi-t*(hhi-hlo)/4)}</text>`;
+    g+=`<text x="${W-pr+6}" y="${yy+4}" font-size="10" fill="var(--warn)">${Math.round(shi-t*(shi-slo)/4)}</text>`;}
+  [...new Set([0,Math.floor((h.length-1)/2),h.length-1])].forEach(i=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${h[i].date}</text>`);
+  const b=baseline("hr");
+  const pts=h.map((d,i)=>{ const z=b?(d.hr-b.m)/b.sd:0; return z>=2.5?`<circle cx="${x(i)}" cy="${yh(d.hr)}" r="5" fill="var(--bad)"/>`:""; }).join("");
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend of resting heart rate and systolic blood pressure">
+    ${g}<path d="${line(sb,ys)}" fill="none" stroke="var(--warn)" stroke-width="2"/>
+    <path d="${line(hrs,yh)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <circle cx="${x(h.length-1)}" cy="${yh(hrs[hrs.length-1])}" r="4" fill="var(--accent)"/>${pts}
+    <text x="${pl}" y="11" font-size="10" fill="var(--accent)">Resting HR (bpm)</text>
+    <text x="${W-pr}" y="11" font-size="10" text-anchor="end" fill="var(--warn)">Systolic BP (mmHg)</text>
+  </svg><p class="note">Red dots mark days your resting heart rate was unusually high for you (more than 2.5 standard deviations above your average).</p>`;
+}
+
+function fmtDate(d){ return d.toLocaleDateString(undefined,{month:"short",day:"numeric"}); }
+// JSON turns NaN into null; store blanks as null on purpose so reloads match
+const clean = r => { const o={}; for(const k in r) o[k] = (typeof r[k]==="number" && !isFinite(r[k])) ? null : r[k]; return o; };
+function sample(){
+  const out=[], today=new Date(), base=readForm();
+  for(let i=20;i>=1;i--){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const drift = i<=3 ? (4-i)*5 : 0;
+    const rec={date:fmtDate(d), hr:Math.round(68+Math.sin(i)*3+drift+(i%3)), sbp:Math.round(134+Math.cos(i*1.3)*6+drift*0.6), dbp:Math.round(84+Math.sin(i*.7)*4),
+      spo2:96+(i%3===0?1:0), hrv:Math.round(38+Math.cos(i)*4-drift*0.8), temp:98.4, sleep:[6,5.5,6.5,5,7][i%5]};
+    rec.risk = MODEL ? MODEL.predict(toUCI(Object.assign({},base,rec))).p : null;
+    out.push(rec);
+  }
+  return out;
+}
+
+let heartStarted = false;
+function startHeart(){
+  if(heartStarted) return; heartStarted = true;
+  if(!heartHist.length){ heartHist=sample(); isExample=true; }
+  render();
+  fetch("data/heart.csv").then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(text=>{
+    setTimeout(()=>{
+      MODEL = ML.train(text);
+      if(isExample) heartHist=sample();
+      renderModelCard(); render();
+    }, 30);
+  }).catch(()=>{
+    $("riskNum").textContent="–"; $("riskPill").textContent="Training data didn't load"; $("riskPill").className="pill warn";
+    $("sevLine").textContent="Reload to try again. Emergency alerts and the symptom matcher still work.";
+    $("stats").innerHTML=`<p class="note">The dataset file (data/heart.csv) could not be loaded, so the model is not trained.</p>`;
+  });
+}
+
+$("symChks").innerHTML = SYMPTOMS.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="s_${k}"${k==="tired"?" checked":""}> ${l}</label>`).join("");
+$("form").addEventListener("input",render);
+$("form").addEventListener("change",render);
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(isExample){ heartHist=[]; isExample=false; }
+  const r=clean(readForm()); r.date=fmtDate(new Date()); r.risk = MODEL ? MODEL.predict(toUCI(readForm())).p : null;
+  heartHist.push(r);
+  const ok=saveList(HEART_KEY, heartHist);
+  $("saveMsg").textContent = ok ? `Saved check-in for ${r.date}.` : `Saved for this visit only. This browser is blocking storage, so history will not be kept after you close the page.`;
+  render();
+});
+$("conds").addEventListener("click",e=>{
+  const b=e.target.closest(".cond"); if(!b) return;
+  selected=b.dataset.id;
+  document.querySelectorAll(".cond").forEach(x=>x.setAttribute("aria-pressed", x.dataset.id===selected));
+  renderResearch(selected, matchConditions(readForm(), null).sym);
+});
+$("exploreBy").addEventListener("change",()=>MODEL&&renderExplore());
+$("loadSample").addEventListener("click",()=>{ heartHist=sample(); isExample=true; $("saveMsg").textContent="Loaded 20 days of example readings (not saved). Your first real check-in replaces them."; render(); });
+$("clearAll").addEventListener("click",()=>{ heartHist=[]; isExample=false; saveList(HEART_KEY, heartHist); $("saveMsg").textContent="Heart history cleared."; render(); });
+
+/* ================= DIABETES CHECK (separate from the heart check) ================= */
+const DIAB_KEY = "earlypulse.diabetes.v1";
+let diabHist = loadList(DIAB_KEY);
+const DSYMPTOMS = [["thirst","Very thirsty"],["urine","Peeing more often"],["hunger","Hungry even after eating"],["vision","Blurry vision"],
+  ["sores","Cuts or sores that heal slowly"],["weight","Losing weight without trying"],["tingle","Tingling or numb hands or feet"],["tired","Very tired"]];
+
+function readDiab(){
+  const d={}; ["age","height","weight","hba1c","glucose"].forEach(k=>d[k]=num("d_"+k));
+  ["sex","htn","hd","smoking","fasting"].forEach(k=>d[k]=$("d_"+k).value);
+  d.diag = on("d_diag");
+  d.bmi = (d.height>0 && d.weight>0) ? 703*d.weight/(d.height*d.height) : NaN;
+  DSYMPTOMS.forEach(([k])=>d["s_"+k]=on("ds_"+k));
+  return d;
+}
+// Form -> model inputs. Blank or "Don't know" becomes null, which the model treats as average.
+function toDiab(d){
+  const n=v=>isFinite(v)?v:null, b=v=>v===""?null:+v;
+  return { age:n(d.age), bmi:n(d.bmi), sex:d.sex, smoking:d.smoking||null, hypertension:b(d.htn), heart_disease:b(d.hd), hba1c:n(d.hba1c), glucose:n(d.glucose) };
+}
+function diabPredict(d){
+  const m=toDiab(d), full = m.hba1c!==null || m.glucose!==null;
+  return { full, ...DIAB.predict(full?DIAB_MODEL.full:DIAB_MODEL.screen, m) };
+}
+
+function labVerdict(d){
+  const out=[];
+  if(isFinite(d.hba1c)) out.push(d.hba1c>=6.5?["bad",`HbA1c ${d.hba1c}% is in the diabetes range (6.5% or higher).`]:d.hba1c>=5.7?["warn",`HbA1c ${d.hba1c}% is in the prediabetes range (5.7–6.4%).`]:["ok",`HbA1c ${d.hba1c}% is normal (below 5.7%).`]);
+  if(isFinite(d.glucose)){
+    const g=d.glucose;
+    if(g<70) out.push(["bad",`Glucose ${g} mg/dL is low.`]);
+    else if(d.fasting==="fasting") out.push(g>=126?["bad",`Fasting glucose ${g} mg/dL is in the diabetes range (126 or higher).`]:g>=100?["warn",`Fasting glucose ${g} mg/dL is in the prediabetes range (100–125).`]:["ok",`Fasting glucose ${g} mg/dL is normal.`]);
+    else if(d.fasting==="random") out.push(g>=200?["bad",`Random glucose ${g} mg/dL is in the diabetes range (200 or higher).`]:g>=140?["warn",`Random glucose ${g} mg/dL is higher than usual. An HbA1c test gives a clearer answer.`]:["ok",`Random glucose ${g} mg/dL is in the usual range. It can't rule out diabetes by itself.`]);
+    else out.push(g>=200?["bad",`Glucose ${g} mg/dL is in the diabetes range even for a random test (200 or higher).`]:g>=126?["warn",`Glucose ${g} mg/dL would be in the diabetes range if fasting (126 or higher).`]:g>=100?["warn",`Glucose ${g} mg/dL would be prediabetes if fasting (100–125).`]:["ok",`Glucose ${g} mg/dL is normal.`]);
+  }
+  return out;
+}
+
+function diabAlert(d, p){
+  const bad=[], warn=[];
+  const nSym = DSYMPTOMS.filter(([k])=>d["s_"+k]).length;
+  if(d.glucose<54) bad.push(`Glucose ${d.glucose} mg/dL is dangerously low. Take 15 g of fast sugar (juice, glucose tablets) now and recheck in 15 minutes. If confused or unable to swallow, call 911.`);
+  else if(d.glucose<70) warn.push(`Glucose ${d.glucose} mg/dL is low. Take 15 g of fast sugar and recheck in 15 minutes.`);
+  if(d.glucose>=300) bad.push(`Glucose ${d.glucose} mg/dL is very high. Vomiting, confusion or deep, fast breathing can mean diabetic ketoacidosis: call 911.`);
+  const inRange = d.hba1c>=6.5 || d.glucose>=200 || (d.fasting==="fasting" && d.glucose>=126);
+  if(inRange && !d.diag && !bad.length) warn.push("A result is in the diabetes range. See a clinician within a few days to confirm with a repeat test.");
+  if(nSym>=2 && !d.diag) warn.push(`You marked ${nSym} classic diabetes symptoms. Get an HbA1c or glucose test this week.`);
+  if(d.s_weight && d.s_thirst && d.s_urine && !bad.length) warn.push("Thirst, frequent peeing and weight loss together can mean blood sugar is very high. Get tested within a day or two.");
+  return {bad, warn};
+}
+
+function diabTips(d, p){
+  const t=[];
+  if(d.diag){
+    t.push("Many adults with diabetes aim for an HbA1c under 7%. Ask your care team what target fits you.");
+    t.push("Log glucose here when you check it so highs and lows stand out.");
+  }
+  if(d.bmi>=25){ const lb=Math.round(d.weight*0.07); t.push(`Losing about 7% of body weight (around ${lb} lb for you) plus 150 minutes of activity a week cut new diabetes by 58% in the Diabetes Prevention Program study.`); }
+  else t.push("150 minutes a week of brisk walking or similar activity lowers diabetes risk.");
+  if(d.smoking==="current") t.push("Quitting smoking lowers diabetes risk and protects your heart, kidneys and eyes.");
+  if(d.htn==="1") t.push("Keeping blood pressure controlled matters even more when blood sugar is high. The Heart check can track it.");
+  if(!d.diag && (p>=0.05 || (d.age>=35 && d.bmi>=25)) && !isFinite(d.hba1c))
+    t.push("Ask a clinic or pharmacy for an HbA1c test. US guidelines recommend screening adults 35 to 70 who are overweight. Many community health centers offer low-cost tests.");
+  return t;
+}
+
+function renderDiab(){
+  const d=readDiab();
+  $("d_bmi").textContent = isFinite(d.bmi) ? `BMI ${d.bmi.toFixed(1)}${d.bmi>=30?" (obese range)":d.bmi>=25?" (overweight range)":d.bmi<18.5?" (underweight range)":" (healthy range)"}` : "Enter height and weight to calculate BMI.";
+  const labs=labVerdict(d);
+  $("dLabs").innerHTML = labs.length ? `<div class="factors"><h3>Your lab results</h3>${labs.map(([c,t])=>`<span><span class="pill ${c}">${c==="ok"?"Normal":c==="warn"?"Borderline":"Out of range"}</span> ${t}</span>`).join("")}</div>` : "";
+  let p=null;
+  if(d.diag){
+    $("dNum").textContent="—"; $("dPill").textContent="Already diagnosed"; $("dPill").className="pill info";
+    $("dLine").textContent="The prediction model is for people without a diagnosis. Lab alerts and tips still apply.";
+    setGauge("darc", 0); $("dFactors").innerHTML="";
+  } else {
+    const r=diabPredict(d); p=r.p; const pct=p*100;
+    $("dNum").textContent = (pct<1?pct.toFixed(1):pct.toFixed(0))+"%";
+    const band = pct<5?["Low","ok"]:pct<15?["Elevated","warn"]:pct<40?["High","bad"]:["Very high","bad"];
+    $("dPill").textContent=`${band[0]} chance of diabetes`; $("dPill").className="pill "+band[1];
+    setGauge("darc", p, band[1]);
+    $("dLine").textContent = (r.full?"Full model, using your lab values. ":"Screening model, no blood test needed. Add an HbA1c or glucose result for a sharper estimate. ") + "The average in the data is 8.5%.";
+    $("dFactors").innerHTML = barRows(r.contrib.map(c=>[c.label,c.v]), "What the model is weighing", "Learned from 100,000 patients. Red raises the chance, green lowers it (log-odds). \"Don't know\" answers count as average.");
+  }
+  const {bad,warn}=diabAlert(d,p);
+  $("dAlert").innerHTML = bad.length ? `<div class="alert bad"><strong>Act now</strong><ul>${bad.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : warn.length ? `<div class="alert warn"><strong>Follow up soon</strong><ul>${warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="alert ok"><strong>No urgent warning signs</strong><span>Recheck yearly, or sooner if symptoms appear.</span></div>`;
+  $("dTips").innerHTML = diabTips(d,p).map(x=>`<li>${x}</li>`).join("");
+  renderDiabHistory();
+  return {d,p};
+}
+
+function renderDiabCard(){
+  const pc=v=>(v*100).toFixed(0)+"%", s=DIAB_MODEL.screen.metrics, f=DIAB_MODEL.full.metrics;
+  $("dStats").innerHTML = [
+    [(s.nTrain+s.nTest).toLocaleString(),"patients"],[s.auc.toFixed(2),"screening model AUC (no labs)"],[f.auc.toFixed(2),"full model AUC (with HbA1c + glucose)"],
+    [pc(s.atScreen.sensitivity),"of diabetics flagged by screening at 15%+"],[pc(f.atScreen.sensitivity),"of diabetics flagged by full model at 15%+"],[pc(f.atScreen.specificity),"of non-diabetics cleared by full model"],
+  ].map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("");
+  const w=m=>m.cols.map(c=>[DIAB.LABEL[c.f],c.w]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $("dLearnedScreen").innerHTML = barRows(w(DIAB_MODEL.screen), "Screening model weights");
+  $("dLearnedFull").innerHTML = barRows(w(DIAB_MODEL.full), "Full model weights", "Per one standard deviation. Age has a curve term because risk rises with age, then levels off.");
+}
+
+function renderDiabHistory(){
+  const rows=diabHist.slice(-10).reverse(), pc=v=>isNum(v)?(v*100).toFixed(v<0.01?1:0)+"%":"–";
+  $("dHistNote").textContent = diabHist.length ? `${diabHist.length} saved` : "No saved checks yet";
+  $("dHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Weight</th><th>BMI</th><th>HbA1c</th><th>Glucose</th><th>Chance</th><th>Model</th></tr>` +
+    rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.weight)}</td><td>${isNum(h.bmi)?h.bmi.toFixed(1):"–"}</td><td>${show(h.hba1c)}</td><td>${show(h.glucose)}</td><td>${pc(h.p)}</td><td>${h.model||"–"}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check to start tracking weight, labs and your result over time.</td></tr>`;
+}
+
+$("dSymChks").innerHTML = DSYMPTOMS.map(([k,l])=>`<label class="chk"><input type="checkbox" id="ds_${k}"> ${l}</label>`).join("");
+$("dform").addEventListener("input",renderDiab);
+$("dform").addEventListener("change",renderDiab);
+$("dform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const {d,p}=renderDiab();
+  const rec=clean({date:fmtDate(new Date()), weight:d.weight, bmi:d.bmi, hba1c:d.hba1c, glucose:d.glucose, p, model: d.diag?"diagnosed":(isFinite(d.hba1c)||isFinite(d.glucose))?"full":"screening"});
+  diabHist.push(rec);
+  $("d_saveMsg").textContent = saveList(DIAB_KEY, diabHist) ? `Saved diabetes check for ${rec.date}.` : "Saved for this visit only. This browser is blocking storage.";
+  renderDiabHistory();
+});
+$("d_clear").addEventListener("click",()=>{ diabHist=[]; saveList(DIAB_KEY, diabHist); $("d_saveMsg").textContent="Diabetes history cleared."; renderDiabHistory(); });
+
+/* ================= Router: home picker / heart / diabetes ================= */
+const VIEWS = ["home","heart","diabetes"];
+let diabStarted = false;
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
+  $("tabs").hidden = v==="home";
+  document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if(v==="heart") startHeart();
+  if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
