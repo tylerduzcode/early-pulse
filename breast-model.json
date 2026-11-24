@@ -1,0 +1,149 @@
+{
+ "source": "Wisconsin Diagnostic Breast Cancer (WDBC), 569 fine-needle aspirate biopsies",
+ "n": 569,
+ "nCancer": 212,
+ "nTrain": 456,
+ "nTest": 113,
+ "cvAccuracy": 0.9736842105263158,
+ "test": {
+  "acc": 0.9911504424778761,
+  "sens": 1,
+  "spec": 0.9859154929577465,
+  "tp": 42,
+  "tn": 70,
+  "fp": 1,
+  "fn": 0
+ },
+ "topWeights": [
+  [
+   "worst texture",
+   0.7683939331828047
+  ],
+  [
+   "area (std error)",
+   0.6449937412933986
+  ],
+  [
+   "mean texture",
+   0.5958435865708129
+  ],
+  [
+   "worst area",
+   0.5828475802561632
+  ],
+  [
+   "worst radius",
+   0.5488488127723393
+  ],
+  [
+   "mean concave points",
+   0.5361521528901685
+  ],
+  [
+   "worst symmetry",
+   0.5341678927119833
+  ],
+  [
+   "radius (std error)",
+   0.5164721542839358
+  ]
+ ],
+ "demo": [
+  {
+   "id": "926125",
+   "truth": "Cancer (malignant)",
+   "p": 1,
+   "show": {
+    "mean radius": 20.92,
+    "mean texture": 25.09,
+    "worst area": 1819,
+    "worst concave points": 0.2542,
+    "worst smoothness": 0.1407
+   }
+  },
+  {
+   "id": "85922302",
+   "truth": "Cancer (malignant)",
+   "p": 0.9825,
+   "show": {
+    "mean radius": 12.68,
+    "mean texture": 23.84,
+    "worst area": 888.3,
+    "worst concave points": 0.1716,
+    "worst smoothness": 0.1851
+   }
+  },
+  {
+   "id": "854002",
+   "truth": "Cancer (malignant)",
+   "p": 0.9999,
+   "show": {
+    "mean radius": 19.27,
+    "mean texture": 26.47,
+    "worst area": 1813,
+    "worst concave points": 0.1785,
+    "worst smoothness": 0.1509
+   }
+  },
+  {
+   "id": "894618",
+   "truth": "Cancer (malignant)",
+   "p": 0.9932,
+   "show": {
+    "mean radius": 20.16,
+    "mean texture": 19.66,
+    "worst area": 1657,
+    "worst concave points": 0.1425,
+    "worst smoothness": 0.1054
+   }
+  },
+  {
+   "id": "925236",
+   "truth": "Benign",
+   "p": 0,
+   "show": {
+    "mean radius": 9.423,
+    "mean texture": 27.88,
+    "worst area": 330.6,
+    "worst concave points": 0,
+    "worst smoothness": 0.1073
+   }
+  },
+  {
+   "id": "892604",
+   "truth": "Benign",
+   "p": 0.0105,
+   "show": {
+    "mean radius": 12.46,
+    "mean texture": 19.89,
+    "worst area": 551.3,
+    "worst concave points": 0.07625,
+    "worst smoothness": 0.105
+   }
+  },
+  {
+   "id": "859464",
+   "truth": "Benign",
+   "p": 0.001,
+   "show": {
+    "mean radius": 9.465,
+    "mean texture": 21.01,
+    "worst area": 330.7,
+    "worst concave points": 0.06517,
+    "worst smoothness": 0.1548
+   }
+  },
+  {
+   "id": "89511501",
+   "truth": "Benign",
+   "p": 0.0031,
+   "show": {
+    "mean radius": 12.2,
+    "mean texture": 15.21,
+    "worst area": 583.1,
+    "worst concave points": 0.05556,
+    "worst smoothness": 0.1256
+   }
+  }
+ ]
+}

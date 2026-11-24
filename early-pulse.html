@@ -130,6 +130,39 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
 .tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
 .pick.heart .ico{background:var(--accent-soft)}
+.pick.lungs .ico{background:var(--ok-soft)} .pick.lungs .ico svg path{stroke:var(--ok)}
+.pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
+.pick.park .ico{background:var(--peach)} .pick.park .ico svg path{stroke:#526281}
+.pick.xray .ico{background:var(--accent-soft)} .pick.xray .ico svg *{stroke:var(--accent-2)}
+.purpose{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--accent-3)}
+.purpose strong{font-family:var(--display);font-size:1.05rem}
+.purpose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.disclaim{font-size:.82rem;color:var(--muted);border-left:3px solid var(--accent-3);padding-left:10px;margin:0}
+.disclaim a{color:var(--accent);font-weight:600}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:2px dashed var(--accent-3);border-radius:12px;padding:28px 16px;cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.samples{display:flex;flex-wrap:wrap;gap:8px}
+.samples button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font-size:.74rem;font-weight:500;width:92px}
+.samples img{width:76px;height:76px;object-fit:cover;border-radius:6px;background:#000}
+#xResult{display:flex;flex-direction:column;gap:14px}
+.xview{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.xview figure{margin:0;display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--muted);min-width:0}
+.xview img{max-width:240px;max-height:240px;border-radius:8px;background:#000}
+.xview canvas{width:128px;height:128px;image-rendering:pixelated;border-radius:6px;background:#000}
+.cm{border-collapse:collapse;font-size:.78rem}
+.cm th,.cm td{padding:5px 7px;text-align:center;border:1px solid var(--line)}
+.cm td.diag{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.level{border-radius:12px;padding:14px 16px;border:1px solid;display:flex;flex-direction:column;gap:6px}
+.level ul{margin:0;padding-left:18px;font-size:.88rem;display:flex;flex-direction:column;gap:2px}
+.level.l1{background:var(--bad-soft);border-color:var(--bad)} .level.l1 h3{color:var(--bad)}
+.level.l2{background:var(--warn-soft);border-color:var(--warn)} .level.l2 h3{color:var(--warn)}
+.level.l3{background:var(--accent-soft);border-color:var(--accent-3)} .level.l3 h3{color:var(--accent)}
+.level.l4{background:var(--ok-soft);border-color:var(--ok)} .level.l4 h3{color:var(--ok)}
+.prose{display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.prose p{margin:0} .prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .tabs a:focus-visible,.pick:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .back{font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:none}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -156,18 +189,27 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
     <nav class="tabs" id="tabs" aria-label="Checks" hidden>
       <a href="#heart" data-view="heart">Heart</a>
       <a href="#diabetes" data-view="diabetes">Diabetes</a>
+      <a href="#lungs" data-view="lungs">Lungs</a>
+      <a href="#xray" data-view="xray">X-ray</a>
+      <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
+      <a href="#breast" data-view="breast">Breast</a>
+      <a href="#about" data-view="about">When to see a doctor</a>
     </nav>
   </header>
 
   <!-- ============ HOME: choose a check ============ -->
   <section id="view-home" class="wrap" style="gap:16px">
+    <a class="purpose" href="#about">
+      <strong>Early Pulse helps you know when to see a doctor. It does not diagnose you.</strong>
+      <span>Each check explains your numbers and symptoms, flags warning signs, and tells you how soon to get care. Only a clinician can tell you what you have. <u>Read what this app is for →</u></span>
+    </a>
     <h2>Which check would you like to run?</h2>
     <div class="picker">
       <a class="pick heart" href="#heart">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
         <h2>Heart check</h2>
         <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
-        <ul><li>Model trained on 920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
+        <ul><li>Model trained on 1,920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
         <span class="go">Start heart check →</span>
       </a>
       <a class="pick diab" href="#diabetes">
@@ -176,6 +218,34 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
         <p>Age, weight, blood pressure and smoking. Add an HbA1c or glucose result if you have one.</p>
         <ul><li>Model trained on 100,000 patients</li><li>Works without a blood test</li><li>Explains lab results in plain words</li></ul>
         <span class="go">Start diabetes check →</span>
+      </a>
+      <a class="pick lungs" href="#lungs">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Lung disease check</h2>
+        <p>Cough, fever, breathing, oxygen level and exposures. Flags emergencies and ranks lung conditions that fit.</p>
+        <ul><li>Covers pneumonia, COVID-19, TB, asthma and COPD</li><li>Research guide for each condition</li><li>No X-ray needed</li></ul>
+        <span class="go">Start lung check →</span>
+      </a>
+      <a class="pick xray" href="#xray">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h2>Lung X-ray check</h2>
+        <p>Upload a chest X-ray image. A neural network trained on 10,000 X-rays shows which pattern it resembles.</p>
+        <ul><li>Normal, TB, bacterial or viral pneumonia, COVID-19</li><li>Runs on your device; the image is never uploaded</li><li>Learning demo, not a radiologist</li></ul>
+        <span class="go">Start X-ray check →</span>
+      </a>
+      <a class="pick park" href="#parkinsons">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Parkinson's check</h2>
+        <p>Tremor, slowness, stiffness and the early signs that can come years before. Tells you when to ask a doctor.</p>
+        <ul><li>Based on the signs neurologists look for</li><li>Separates Parkinson's from common look-alikes</li><li>Shows what voice-based AI can and can't do</li></ul>
+        <span class="go">Start Parkinson's check →</span>
+      </a>
+      <a class="pick breast" href="#breast">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-1.2-3.2-4.2-6.2C5 12 6 7.5 9.2 7.5c1.5 0 2.4 1 2.8 2 .4-1 1.3-2 2.8-2C18 7.5 19 12 16.2 14.8 13.2 17.8 12 21 12 21z" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 3.5c1 1.2 1.6 2.4 2.5 4M14.5 3.5c-1 1.2-1.6 2.4-2.5 4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h2>Breast health check</h2>
+        <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
+        <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>
+        <span class="go">Start breast check →</span>
       </a>
     </div>
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
@@ -275,7 +345,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
           <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
             <h3>Heart disease model</h3>
             <div class="big" id="riskNum">…</div>
-            <span class="pill" id="riskPill">Training on 920 patients…</span>
+            <span class="pill" id="riskPill">Training on 1,920 patients…</span>
             <span class="note" id="sevLine"></span>
           </div>
         </div>
@@ -283,7 +353,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
         <div style="display:flex;flex-direction:column;gap:8px">
           <h3>15 most similar patients in the data</h3>
           <div class="dots" id="dots"></div>
-          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4)</span></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4), or severity not recorded</span></div>
           <span class="note" id="dotsNote"></span>
         </div>
         <div class="factors" id="life"></div>
@@ -311,7 +381,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
     <section class="panel">
       <div class="panel-head">
         <h2>About the heart model</h2>
-        <span class="note">UCI Heart Disease data: Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich</span>
+        <span class="note">UCI Heart Disease data (Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich) plus 1,000 patients from a multispecialty hospital in India (Mendeley Cardiovascular Disease Dataset)</span>
       </div>
       <div class="stats" id="stats"></div>
       <div class="two">
@@ -329,7 +399,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
           <div id="explore" class="explore"></div>
         </div>
       </div>
-      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Missing values (common outside Cleveland) are filled with the training average, so anything you leave as Unknown counts as neutral. Everyone in this dataset was referred for heart testing, so 55% have disease. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
+      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Some hospitals did not record every test (no thallium scans or severity levels in the India data, for example). Missing values are filled with the training average, so anything you leave as Unknown counts as neutral. Adding the India hospital raised test accuracy from 81% to 88%. Everyone in this data was a hospital patient being checked for heart disease, so about 56% have it. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
     </section>
 
     <section class="panel">
@@ -402,6 +472,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
           </div>
         </div>
         <div id="dLabs"></div>
+        <div class="factors" id="dSym"></div>
         <div class="factors" id="dFactors"></div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <h3>What you can do</h3>
@@ -438,6 +509,260 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
       <div class="tablewrap"><table id="dHistTable"></table></div>
     </section>
   </section>
+  <!-- ============ LUNG DISEASE CHECK (symptoms) ============ -->
+  <section id="view-lungs" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><a class="back" href="#xray">Have a chest X-ray? Try the X-ray check →</a></div>
+    <div class="grid">
+      <form class="panel" id="lform" novalidate>
+        <h2>Lung disease check</h2>
+        <fieldset>
+          <h3>Readings (leave blank if you don't have them)</h3>
+          <div class="fields">
+            <label class="f">Blood oxygen <span class="u">SpO₂ %</span><input id="l_spo2" type="number" min="70" max="100" value="94"></label>
+            <label class="f">Temperature <span class="u">°F</span><input id="l_temp" type="number" step="0.1" min="90" max="110" value="101.2"></label>
+            <label class="f">Resting heart rate <span class="u">bpm</span><input id="l_hr" type="number" min="25" max="220" value="96"></label>
+            <label class="f">Breaths per minute <span class="u">count for 30 s, ×2</span><input id="l_rr" type="number" min="4" max="70"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="l_age" type="number" min="1" max="110" value="67"></label>
+            <label class="f">Smoking<select id="l_smoking"><option value="">Prefer not to say</option><option value="never">Never</option><option value="former" selected>Former</option><option value="current">Current (or vapes)</option></select></label>
+            <label class="f">Cough<select id="l_cough"><option value="none">No cough</option><option value="short" selected>Cough, less than 3 weeks</option><option value="long">Cough, 3 weeks or longer</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Symptoms</h3>
+          <div class="chks" id="lSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Health history &amp; exposures</h3>
+          <div class="chks" id="lRiskChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save lung check</button></div>
+        <p class="note" id="l_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="lAlert"></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3>Conditions that fit what you entered</h3>
+          <div class="conds" id="lConds"></div>
+          <p class="note">Naive Bayes ranking from symptom patterns described in medical references, adjusted for your readings and exposures. It shows what fits best among these conditions, not what you have.</p>
+        </div>
+        <p class="disclaim">This check doesn't diagnose you. It helps you decide how soon to get care. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel"><article class="research" id="lResearch" style="border:0;padding:0"></article></section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your lung checks</h2><span class="note" id="lHistNote"></span></div>
+      <div class="tablewrap"><table id="lHistTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ LUNG X-RAY CHECK (image model) ============ -->
+  <section id="view-xray" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><a class="back" href="#lungs">No X-ray? Use the lung disease check →</a></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Lung X-ray check</h2>
+        <label class="drop" id="xDrop">
+          <input id="xFile" type="file" accept="image/*">
+          <strong>Choose a chest X-ray image</strong>
+          <span class="note">or drag one here. JPEG or PNG of a front (PA/AP) chest X-ray. The image stays on your device.</span>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>Or try a sample from the test set</h3>
+          <div class="samples" id="xSamples"></div>
+          <p class="note">These five X-rays were held out from training, so the model has never seen them.</p>
+        </div>
+        <div class="xview" id="xView" hidden>
+          <figure><img id="xImg" alt="The chest X-ray you chose"><figcaption>Your image</figcaption></figure>
+          <figure><canvas id="xSmall" width="64" height="64" aria-label="The 64 by 64 grayscale version the model looks at"></canvas><figcaption>What the model sees (64×64)</figcaption></figure>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div id="xResult"><p class="note" id="xStatus">Loading the X-ray model…</p></div>
+        <p class="disclaim">A learning demo, not a radiologist. It only knows five patterns and can't see cancer, collapsed lung, fractures, heart problems or anything else. Never use it to rule something out. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the X-ray model</h2><span class="note">Lung Disease Dataset: 10,095 chest X-rays in 5 classes</span></div>
+      <div class="stats" id="xStats"></div>
+      <div class="two">
+        <div class="factors" id="xPerClass"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h3>Confusion matrix on test X-rays</h3><div class="tablewrap" id="xConf"></div><p class="note">Rows are the true diagnosis, columns are what the model said. The green diagonal is correct.</p></div>
+      </div>
+      <p class="note" id="xNotes">A convolutional neural network written from scratch in JavaScript (no libraries) and trained on 20 CPU cores. It looks at a 64×64 grayscale copy of the X-ray through three layers of 3×3 filters that learn edges, textures and cloudy patches, then two dense layers that combine them into a decision. It trained on about 6,000 X-rays, the best version was picked on 2,000 validation X-rays, and the scores above come from 2,000 test X-rays it never saw. Caution: the images in public datasets like this one come from different hospitals and collections, so part of what the model learns may be differences between the sources rather than the disease itself. Results on X-rays from other hospitals would likely be worse.</p>
+    </section>
+  </section>
+
+  <!-- ============ WHEN TO SEE A DOCTOR (purpose) ============ -->
+  <section id="view-about" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <section class="panel">
+      <h2>What Early Pulse is for</h2>
+      <div class="prose">
+        <p>My grandmother ignored early heart attack symptoms, and the nearest hospital was hours away. Early Pulse exists for people in her situation: to help you <strong>understand your numbers and symptoms, notice warning signs early, and know when it's time to see a doctor</strong>.</p>
+        <p><strong>Early Pulse does not diagnose you.</strong> Only a clinician who can examine you, order tests and know your history can tell you what you have. Every percentage in this app comes from a model trained on a limited set of patients, and every model is wrong some of the time, in both directions.</p>
+        <ul>
+          <li>Never delay care because a check says your risk is low. If you feel something is wrong, get help.</li>
+          <li>Never start, stop or change a medicine because of this app.</li>
+          <li>A "high" result is a reason to get checked, not proof that you are sick.</li>
+          <li>Your entries and images stay on your device. Nothing is sent anywhere.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>How soon should I get care?</h2>
+      <div class="levels">
+        <div class="level l1"><h3>Call 911 now</h3><ul>
+          <li>Chest pain or pressure, especially with sweating, nausea, or pain in the arm, jaw or back</li>
+          <li>Face drooping, arm weakness, slurred speech (stroke)</li>
+          <li>Severe trouble breathing, blue lips, or oxygen below 90%</li>
+          <li>Confusion, fainting, or coughing up more than a little blood</li>
+          <li>Blood sugar below 54 with confusion, or above 300 with vomiting</li>
+        </ul><p class="note">Don't drive yourself. If you live far from a hospital, call sooner, not later.</p></div>
+        <div class="level l2"><h3>See a clinician today</h3><ul>
+          <li>Shortness of breath that is new or getting worse</li>
+          <li>Oxygen 90–93%, or fever of 102°F or more with cough</li>
+          <li>Racing or irregular heartbeat, fainting spells</li>
+          <li>Blood pressure 180/120 or higher without other symptoms</li>
+          <li>Fatigue with sweating or nausea that isn't explained (a quiet heart attack sign)</li>
+        </ul></div>
+        <div class="level l3"><h3>Make an appointment soon</h3><ul>
+          <li>Cough lasting 3 weeks or more, night sweats, or weight loss without trying (ask about TB)</li>
+          <li>A check showing elevated or high risk</li>
+          <li>Lab results in the prediabetes or diabetes range</li>
+          <li>Thirst, frequent peeing and blurry vision</li>
+          <li>Blood pressure regularly above 130/80</li>
+        </ul></div>
+        <div class="level l4"><h3>Keep monitoring</h3><ul>
+          <li>No warning signs and low risk</li>
+          <li>Keep logging readings so changes from your normal stand out</li>
+          <li>Get yearly check-ups and screening tests for your age</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Getting the most from a visit</h2>
+      <div class="prose"><ul>
+        <li>Bring your saved readings from each check, with dates.</li>
+        <li>Write down when each symptom started and what makes it better or worse.</li>
+        <li>Bring a list of your medicines and supplements.</li>
+        <li>If the drive is long, ask whether a telehealth visit, nurse line or local clinic can start your care.</li>
+        <li>Ask: "What could this be? What test would tell us? What should make me come back sooner?"</li>
+      </ul></div>
+    </section>
+  </section>
+  <!-- ============ PARKINSON'S CHECK (early signs) ============ -->
+  <section id="view-parkinsons" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="pform" novalidate>
+        <h2>Parkinson's early-signs check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="p_age" type="number" min="18" max="110" value="63"></label>
+            <label class="f">Shaking or tremor<select id="p_tremor"><option value="none">No shaking</option><option value="rest" selected>When my hand is resting in my lap</option><option value="action">When I use my hands (writing, holding a cup)</option><option value="both">Both</option></select></label>
+            <label class="f">How did changes start?<select id="p_onset"><option value="gradual" selected>Slowly, over months</option><option value="sudden">Suddenly, over minutes to days</option><option value="none">No changes</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Movement signs</h3>
+          <div class="chks" id="pMotorChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Other early signs (can start years before movement changes)</h3>
+          <div class="chks" id="pEarlyChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Things that can look like Parkinson's</h3>
+          <div class="chks" id="pMimicChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save Parkinson's check</button></div>
+        <p class="note" id="p_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="pAlert"></div>
+        <div class="factors" id="pFound"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What to do</h3><ul class="tips" id="pTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=parkinson%27s%20disease" target="_blank" rel="noopener">Parkinson's disease (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=essential%20tremor" target="_blank" rel="noopener">Essential tremor (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=prodromal%20parkinson%27s%20disease%20REM%20sleep%20behavior%20disorder" target="_blank" rel="noopener">Early signs research (PubMed)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=parkinson%27s%20voice%20dysphonia%20machine%20learning" target="_blank" rel="noopener">Voice and machine learning</a>
+          <a href="https://clinicaltrials.gov/search?cond=Parkinson%20Disease" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Parkinson's can only be diagnosed by a clinician, usually a neurologist, from an exam over time. This check helps you decide whether to ask about it. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>Can your voice detect Parkinson's?</h2><span class="note">Oxford Parkinson's Disease Detection Dataset: 195 voice recordings from 32 people</span></div>
+      <div class="stats" id="pStats"></div>
+      <div class="prose">
+        <p>Parkinson's often makes the voice softer, breathier and less steady, so researchers measure tiny wobbles in pitch (jitter) and loudness (shimmer) while someone holds an "ahhh". I trained a model on this data and tested it the strict way: every test left out a whole person, so the model never heard that voice before.</p>
+        <p>The result wasn't good enough to put in this app. Most recordings come from people with Parkinson's, so always answering "Parkinson's" already scores 75%. The model cleared only about half of healthy people, and a phone microphone can't reproduce the lab's measurements exactly. A voice test like this would worry many healthy people. Larger studies with thousands of voices are working on it.</p>
+        <p class="note">The lesson: a high accuracy number can hide a model that doesn't work. Always check who it was tested on, and how it does on each group.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your Parkinson's checks</h2><span class="note" id="pHistNote"></span></div>
+      <div class="tablewrap"><table id="pHistTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ BREAST HEALTH CHECK ============ -->
+  <section id="view-breast" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="bform" novalidate>
+        <h2>Breast health check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="b_age" type="number" min="15" max="110" value="47"></label>
+            <label class="f">Sex at birth<select id="b_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+            <label class="f">Last mammogram<select id="b_mammo"><option value="never">Never</option><option value="recent" selected>Within the last 2 years</option><option value="old">More than 2 years ago</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Changes you've noticed (in either breast, chest or armpit)</h3>
+          <div class="chks" id="bSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Risk factors</h3>
+          <div class="chks" id="bRiskChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save breast check</button></div>
+        <p class="note" id="b_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="bAlert"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Screening for you</h3><ul class="tips" id="bScreen"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Good to know</h3><ul class="tips" id="bTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=breast%20cancer%20screening" target="_blank" rel="noopener">Screening (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=breast%20lumps" target="_blank" rel="noopener">Breast lumps (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=breast%20cancer%20fine%20needle%20aspiration%20machine%20learning" target="_blank" rel="noopener">AI and biopsies (PubMed)</a>
+          <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Most breast lumps are not cancer, but every new lump should be checked by a clinician. This check helps you decide how soon. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>How labs use AI on biopsies</h2><span class="note">Wisconsin Diagnostic Breast Cancer data: 569 needle biopsies</span></div>
+      <div class="prose"><p>If a lump needs checking, a doctor may take a few cells with a thin needle. A computer then measures each cell nucleus in the microscope image: its size, texture, smoothness and shape. Cancer cells tend to have larger, rougher, more irregular nuclei. I trained a model on those 30 measurements. You can't measure these at home, so this part is a demo of how such tools help pathologists, not a test for you.</p></div>
+      <div class="stats" id="bStats"></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h3>Real biopsies the model never saw</h3><div class="tablewrap" id="bDemo"></div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your breast checks</h2><span class="note" id="bHistNote"></span></div>
+      <div class="tablewrap"><table id="bHistTable"></table></div>
+    </section>
+  </section>
+
 </div>
 
 <script>
@@ -470,7 +795,7 @@ const ML = (() => {
     const o={};
     NUM.forEach(k=>{ const v=parseFloat(r[k]); o[k]= (r[k]===""||!isFinite(v)||((k==="chol"||k==="trestbps")&&v===0)) ? null : v; });
     Object.keys(CAT).forEach(k=>{ o[k]= CAT[k].includes(r[k]) ? r[k] : null; });
-    o.num = parseInt(r.num,10); o.dataset=r.dataset;
+    o.num = parseInt(r.num,10); o.dataset=r.dataset; o.sevKnown = r.dataset!=="India";
     return o;
   }
 
@@ -541,18 +866,24 @@ const ML = (() => {
     const ybin=r=>r.num>0?1:0, ysev=r=>r.num===0?0:(r.num===1?1:2);
 
     const Wb=trainSoftmax(Xtr, tr.map(ybin), 2);
-    const Ws=trainSoftmax(Xtr, tr.map(ysev), 3);
+    // Severity (levels 0-4) is only recorded in the UCI hospitals, so the severity model learns from those rows
+    const trS=tr.map((r,i)=>[r,Xtr[i]]).filter(([r])=>r.sevKnown);
+    const Ws=trainSoftmax(trS.map(a=>a[1]), trS.map(a=>ysev(a[0])), 3);
 
     // Evaluate on held-out patients
     const pb=Xte.map(x=>predictRow(Wb,x)[1]), yb=te.map(ybin);
     let tp=0,tn=0,fp=0,fn=0; pb.forEach((p,i)=>{ const h=p>=0.5; if(h&&yb[i])tp++; else if(h)fp++; else if(yb[i])fn++; else tn++; });
-    const sevPred=Xte.map(x=>{ const p=predictRow(Ws,x); return p.indexOf(Math.max(...p)); });
-    const sevAcc=sevPred.filter((p,i)=>p===ysev(te[i])).length/te.length;
+    const teS=te.map((r,i)=>[r,Xte[i]]).filter(([r])=>r.sevKnown);
+    const sevAcc=teS.filter(([r,x])=>{ const p=predictRow(Ws,x); return p.indexOf(Math.max(...p))===ysev(r); }).length/teS.length;
+    const sevBase=Math.max(...[0,1,2].map(k=>teS.filter(([r])=>ysev(r)===k).length))/teS.length;
     const baseRate=yb.filter(Boolean).length/yb.length;
+    // Accuracy separately for each source, to check the model works on both populations
+    const bySource={}; te.forEach((r,i)=>{ const s=r.dataset==="India"?"India":"UCI"; (bySource[s]=bySource[s]||{n:0,ok:0}); bySource[s].n++; if((pb[i]>=0.5)===!!yb[i]) bySource[s].ok++; });
 
-    const metrics={ nTrain:tr.length, nTest:te.length, nAll:rows.length,
+    const metrics={ nTrain:tr.length, nTest:te.length, nAll:rows.length, nSources:new Set(rows.map(r=>r.dataset)).size,
       accuracy:(tp+tn)/te.length, auc:auc(pb,yb), sensitivity:tp/(tp+fn), specificity:tn/(tn+fp), tp,tn,fp,fn,
-      sevAccuracy:sevAcc, majorityBaseline:Math.max(baseRate,1-baseRate) };
+      sevAccuracy:sevAcc, majorityBaseline:sevBase, baseRate,
+      bySource:Object.fromEntries(Object.entries(bySource).map(([k,v])=>[k,{n:v.n,accuracy:v.ok/v.n}])) };
 
     const d=enc.cols.length;
     const weights=enc.cols.map((c,j)=>({label:c.label, w:Wb[1][j]-Wb[0][j]})).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w));
@@ -617,6 +948,183 @@ const DIAB = (() => {
 })();
 
 const DIAB_MODEL={"screen":{"kind":"screen","cols":[{"f":"age","mean":41.866103500000094,"sd":22.513391124113046,"w":2.1025935131396345},{"f":"age2","mean":22.596234021800473,"sd":19.262483785994494,"w":-0.8234753774000402},{"f":"bmi","mean":27.316013750003354,"sd":6.655019100635231,"w":0.5966841337493127},{"f":"female","mean":0.5880580594346582,"sd":0.4921846992426631,"w":-0.13619177996037837},{"f":"hypertension","mean":0.0748875,"sd":0.2632097307160351,"w":0.20480640162121558},{"f":"heart_disease","mean":0.039975,"sd":0.19590048334573065,"w":0.14709635132604038},{"f":"smoke_never","mean":0.5464894527905347,"sd":0.49783403939387105,"w":-0.0342059644251842},{"f":"smoke_former","mean":0.30871020471705457,"sd":0.46196126917821306,"w":0.002369594946236306},{"f":"smoke_current","mean":0.14480034249241067,"sd":0.35189942214559417,"w":0.04528064370000616}],"b":-3.302468350953732,"metrics":{"nTrain":80000,"nTest":20000,"auc":0.8264125361620058,"baseRate":0.085,"majorityAccuracy":0.915,"at50":{"threshold":0.5,"accuracy":0.9146,"sensitivity":0.05647058823529412,"specificity":0.9943169398907103,"precision":0.48},"atScreen":{"threshold":0.15,"accuracy":0.82295,"sensitivity":0.5652941176470588,"specificity":0.8468852459016394,"precision":0.2553813446718044}}},"full":{"kind":"full","cols":[{"f":"age","mean":41.866103500000094,"sd":22.513391124113046,"w":1.4726179159259076},{"f":"age2","mean":22.596234021800473,"sd":19.262483785994494,"w":-0.3715008532051338},{"f":"bmi","mean":27.316013750003354,"sd":6.655019100635231,"w":0.5981211119656233},{"f":"female","mean":0.5880580594346582,"sd":0.4921846992426631,"w":-0.12798404570098887},{"f":"hypertension","mean":0.0748875,"sd":0.2632097307160351,"w":0.2037663584881474},{"f":"heart_disease","mean":0.039975,"sd":0.19590048334573065,"w":0.149415104421918},{"f":"smoke_never","mean":0.5464894527905347,"sd":0.49783403939387105,"w":-0.031068411666471868},{"f":"smoke_former","mean":0.30871020471705457,"sd":0.46196126917821306,"w":0.011801854751523613},{"f":"smoke_current","mean":0.14480034249241067,"sd":0.35189942214559417,"w":0.02845958943834986},{"f":"hba1c","mean":5.529547499998763,"sd":1.0697055413727203,"w":2.455553403214973},{"f":"glucose","mean":137.98395,"sd":40.70361768192721,"w":1.3600762894116025}],"b":-5.263200670125099,"metrics":{"nTrain":80000,"nTest":20000,"auc":0.9584561234329797,"baseRate":0.085,"majorityAccuracy":0.915,"at50":{"threshold":0.5,"accuracy":0.9599,"sensitivity":0.6217647058823529,"specificity":0.9913114754098361,"precision":0.8692434210526315},"atScreen":{"threshold":0.15,"accuracy":0.92085,"sensitivity":0.7976470588235294,"specificity":0.9322950819672131,"precision":0.522543352601156}}}};
+/* LungNet: a small convolutional neural network written from scratch (no libraries).
+   The same file trains in Node (train/train_lung.js) and runs in the app, so preprocessing and
+   prediction are identical in both places.
+
+   Input: chest X-ray resized to 64x64 grayscale
+   conv 3x3 x8  -> ReLU -> maxpool 2x2   (32x32x8)
+   conv 3x3 x16 -> ReLU -> maxpool 2x2   (16x16x16)
+   conv 3x3 x32 -> ReLU -> maxpool 2x2   (8x8x32 = 2048)
+   dense 64 -> ReLU (dropout while training)
+   dense 5  -> softmax                    */
+const LUNG = (() => {
+  const S = 64;
+  const CLASSES = ["Bacterial Pneumonia", "COVID-19", "Normal", "Tuberculosis", "Viral Pneumonia"];
+  const FOLDERS = ["Bacterial Pneumonia", "Corona Virus Disease", "Normal", "Tuberculosis", "Viral Pneumonia"];
+  const LAYERS = [
+    { type: "conv", C: 1, O: 8, N: 64 }, { type: "pool", C: 8, N: 64 },
+    { type: "conv", C: 8, O: 16, N: 32 }, { type: "pool", C: 16, N: 32 },
+    { type: "conv", C: 16, O: 32, N: 16 }, { type: "pool", C: 32, N: 16 },
+    { type: "dense", I: 2048, O: 64, relu: true },
+    { type: "dense", I: 64, O: 5, relu: false },
+  ];
+  // Parameter layout: every weight and bias lives in one Float32Array
+  let nParams = 0;
+  for (const L of LAYERS) {
+    if (L.type === "conv") { L.w = nParams; nParams += L.O * L.C * 9; L.b = nParams; nParams += L.O; L.fanIn = L.C * 9; }
+    if (L.type === "dense") { L.w = nParams; nParams += L.O * L.I; L.b = nParams; nParams += L.O; L.fanIn = L.I; }
+  }
+
+  function initParams(rand) {
+    const P = new Float32Array(nParams);
+    const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    for (const L of LAYERS) if (L.type !== "pool") {
+      const std = Math.sqrt(2 / L.fanIn), n = L.b - L.w;
+      for (let i = 0; i < n; i++) P[L.w + i] = gauss() * std;
+    }
+    return P;
+  }
+
+  // ---- Preprocessing: any size RGBA/RGB/gray pixels -> 64x64 grayscale bytes ----
+  // Crops the centre square first. Without this, square and wide images get stretched differently, and in this
+  // dataset every TB image is square, so a model could learn "square = TB" instead of looking at the lungs.
+  function toGray64(px, w, h, channels) {
+    const side = Math.min(w, h), x0 = Math.floor((w - side) / 2), y0 = Math.floor((h - side) / 2);
+    const sum = new Float64Array(S * S), cnt = new Float64Array(S * S);
+    for (let y = 0; y < side; y++) {
+      const oy = Math.min(S - 1, Math.floor(y * S / side));
+      for (let x = 0; x < side; x++) {
+        const ox = Math.min(S - 1, Math.floor(x * S / side)), i = ((y + y0) * w + x + x0) * channels;
+        const g = channels >= 3 ? (px[i] + px[i + 1] + px[i + 2]) / 3 : px[i];
+        sum[oy * S + ox] += g; cnt[oy * S + ox]++;
+      }
+    }
+    const out = new Uint8Array(S * S);
+    for (let i = 0; i < S * S; i++) {
+      if (cnt[i]) out[i] = Math.round(sum[i] / cnt[i]);
+      else { const y = Math.floor(i / S), x = i % S; const sy = y0 + Math.min(side - 1, Math.floor((y + .5) * side / S)), sx = x0 + Math.min(side - 1, Math.floor((x + .5) * side / S)); const j = (sy * w + sx) * channels; out[i] = channels >= 3 ? Math.round((px[j] + px[j + 1] + px[j + 2]) / 3) : px[j]; }
+    }
+    return out;
+  }
+  // 64x64 bytes -> network input. Optional shift / contrast jitter for training. Each image is standardized
+  // (mean 0, std 1) so differences in exposure between hospitals matter less.
+  function toInput(bytes, out, aug) {
+    const dx = aug ? aug.dx : 0, dy = aug ? aug.dy : 0, gain = aug ? aug.gain : 1;
+    let m = 0;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const sy = Math.min(S - 1, Math.max(0, y - dy)), sx = Math.min(S - 1, Math.max(0, x - dx));
+      const v = (bytes[sy * S + sx] / 255) * gain; out[y * S + x] = v; m += v;
+    }
+    m /= S * S; let s = 0;
+    for (let i = 0; i < S * S; i++) { out[i] -= m; s += out[i] * out[i]; }
+    s = Math.sqrt(s / (S * S)) + 1e-3;
+    for (let i = 0; i < S * S; i++) out[i] /= s;
+    return out;
+  }
+
+  // ---- Layer math ----
+  function convF(inp, C, O, N, P, wo, bo, out) {
+    const NN = N * N;
+    for (let o = 0; o < O; o++) {
+      const base = o * NN, bias = P[bo + o];
+      for (let i = 0; i < NN; i++) out[base + i] = bias;
+      for (let c = 0; c < C; c++) for (let ky = 0; ky < 3; ky++) for (let kx = 0; kx < 3; kx++) {
+        const wv = P[wo + ((o * C + c) * 3 + ky) * 3 + kx], dy = ky - 1, dx = kx - 1;
+        const y0 = Math.max(0, -dy), y1 = Math.min(N, N - dy), x0 = Math.max(0, -dx), x1 = Math.min(N, N - dx);
+        for (let y = y0; y < y1; y++) {
+          const oi = base + y * N, ii = c * NN + (y + dy) * N + dx;
+          for (let x = x0; x < x1; x++) out[oi + x] += wv * inp[ii + x];
+        }
+      }
+    }
+    for (let i = 0; i < O * NN; i++) if (out[i] < 0) out[i] = 0;
+  }
+  function convB(inp, C, O, N, P, wo, act, dOut, G, dIn) {
+    const NN = N * N;
+    for (let i = 0; i < O * NN; i++) if (act[i] <= 0) dOut[i] = 0;          // ReLU gradient
+    if (dIn) dIn.fill(0, 0, C * NN);
+    for (let o = 0; o < O; o++) {
+      const base = o * NN; let sb = 0;
+      for (let i = 0; i < NN; i++) sb += dOut[base + i];
+      G[P.bOff(o)] += sb;
+      for (let c = 0; c < C; c++) for (let ky = 0; ky < 3; ky++) for (let kx = 0; kx < 3; kx++) {
+        const wi = wo + ((o * C + c) * 3 + ky) * 3 + kx, wv = P.v[wi], dy = ky - 1, dx = kx - 1;
+        const y0 = Math.max(0, -dy), y1 = Math.min(N, N - dy), x0 = Math.max(0, -dx), x1 = Math.min(N, N - dx);
+        let s = 0;
+        for (let y = y0; y < y1; y++) {
+          const oi = base + y * N, ii = c * NN + (y + dy) * N + dx;
+          for (let x = x0; x < x1; x++) { const d = dOut[oi + x]; s += d * inp[ii + x]; if (dIn) dIn[ii + x] += wv * d; }
+        }
+        G[wi] += s;
+      }
+    }
+  }
+  function poolF(inp, C, N, out, arg) {
+    const M = N / 2;
+    for (let c = 0; c < C; c++) for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+      const i0 = c * N * N + 2 * y * N + 2 * x; let bi = i0, bv = inp[i0];
+      for (const j of [i0 + 1, i0 + N, i0 + N + 1]) if (inp[j] > bv) { bv = inp[j]; bi = j; }
+      const o = c * M * M + y * M + x; out[o] = bv; arg[o] = bi;
+    }
+  }
+  function poolB(dOut, n, arg, dIn, nIn) { dIn.fill(0, 0, nIn); for (let i = 0; i < n; i++) dIn[arg[i]] += dOut[i]; }
+  function denseF(x, I, O, P, wo, bo, relu, out) {
+    for (let o = 0; o < O; o++) { let s = P[bo + o]; const r = wo + o * I; for (let i = 0; i < I; i++) s += P[r + i] * x[i]; out[o] = relu && s < 0 ? 0 : s; }
+  }
+
+  // A network instance with its own scratch buffers (one per worker / per app)
+  function makeNet(P) {
+    const A = LAYERS.map(L => L.type === "conv" ? new Float32Array(L.O * L.N * L.N) : L.type === "pool" ? new Float32Array(L.C * L.N * L.N / 4) : new Float32Array(L.O));
+    const ARG = LAYERS.map(L => L.type === "pool" ? new Int32Array(L.C * L.N * L.N / 4) : null);
+    const D = A.map(a => new Float32Array(a.length));
+    const x0 = new Float32Array(S * S), mask = new Float32Array(64), probs = new Float32Array(5);
+    const view = { v: P, bOff: null };
+
+    function forward(input, train, rand) {
+      let cur = input;
+      LAYERS.forEach((L, k) => {
+        if (L.type === "conv") convF(cur, L.C, L.O, L.N, P, L.w, L.b, A[k]);
+        else if (L.type === "pool") poolF(cur, L.C, L.N, A[k], ARG[k]);
+        else {
+          denseF(cur, L.I, L.O, P, L.w, L.b, L.relu, A[k]);
+          if (L.relu) for (let i = 0; i < L.O; i++) { mask[i] = train ? (rand() < 0.35 ? 0 : 1 / 0.65) : 1; A[k][i] *= mask[i]; }
+        }
+        cur = A[k];
+      });
+      const z = A[A.length - 1], m = Math.max(...z); let t = 0;
+      for (let i = 0; i < 5; i++) { probs[i] = Math.exp(z[i] - m); t += probs[i]; }
+      for (let i = 0; i < 5; i++) probs[i] /= t;
+      return probs;
+    }
+    // Backpropagation: adds this image's gradients into G (same layout as P). Returns the loss.
+    function backward(input, label, G) {
+      const last = D.length - 1;
+      for (let i = 0; i < 5; i++) D[last][i] = probs[i] - (i === label ? 1 : 0);
+      for (let k = last; k >= 0; k--) {
+        const L = LAYERS[k], inp = k === 0 ? input : A[k - 1], dIn = k === 0 ? null : D[k - 1];
+        if (L.type === "dense") {
+          const d = D[k];
+          if (L.relu) for (let o = 0; o < L.O; o++) if (A[k][o] <= 0) d[o] = 0; else d[o] *= mask[o];
+          if (dIn) dIn.fill(0, 0, L.I);
+          for (let o = 0; o < L.O; o++) {
+            const g = d[o]; if (!g) continue; G[L.b + o] += g; const r = L.w + o * L.I;
+            for (let i = 0; i < L.I; i++) { G[r + i] += g * inp[i]; dIn[i] += P[r + i] * g; }
+          }
+        } else if (L.type === "pool") poolB(D[k], D[k].length, ARG[k], dIn, L.C * L.N * L.N);
+        else { view.bOff = o => L.b + o; convB(inp, L.C, L.O, L.N, view, L.w, A[k], D[k], G, dIn); }
+      }
+      return -Math.log(Math.max(probs[label], 1e-7));
+    }
+    function predictBytes(bytes) { return Array.from(forward(toInput(bytes, x0), false)); }
+    return { forward, backward, predictBytes, x0 };
+  }
+
+  return { S, CLASSES, FOLDERS, LAYERS, nParams, initParams, toGray64, toInput, makeNet };
+})();
+
+const EARLY_DIAB={"metrics":{"n":520,"nPos":320,"nTrain":416,"nTest":104,"cvAccuracy":0.8485576923076923,"accuracy":0.875,"sensitivity":0.875,"specificity":0.875},"symptoms":[["urine","Peeing much more than usual"],["thirst","Very thirsty"],["weight","Sudden weight loss"],["weak","Weakness"],["hunger","Very hungry even after eating"],["thrush","Genital yeast infection"],["vision","Blurry vision"],["itch","Itching"],["irritable","Irritable"],["sores","Cuts or sores heal slowly"],["paresis","Weakness in part of the body (e.g. legs)"],["stiff","Muscle stiffness"],["hairloss","Hair loss"],["obese","Obese (BMI 30+)"]],"cols":[{"f":"age","mean":48.19951923076923,"sd":12.166161290156056,"w":-0.20417312634915938},{"f":"urine","mean":0.5024038461538461,"sd":0.49999422149027567,"w":1.237612253430011},{"f":"thirst","mean":0.4423076923076923,"sd":0.496660445005575,"w":1.0541241322812318},{"f":"weight","mean":0.4254807692307692,"sd":0.49441569983725575,"w":0.42662922496283745},{"f":"weak","mean":0.5985576923076923,"sd":0.49019014809253747,"w":0.15791269318650053},{"f":"hunger","mean":0.45913461538461536,"sd":0.49832722215451714,"w":0.3227094025184289},{"f":"thrush","mean":0.2283653846153846,"sd":0.41977927024193507,"w":0.41632926539173615},{"f":"vision","mean":0.45913461538461536,"sd":0.4983272221545172,"w":0.39739430063696646},{"f":"itch","mean":0.5072115384615384,"sd":0.4999479910080836,"w":-0.5259994220377933},{"f":"irritable","mean":0.25,"sd":0.4330127018922193,"w":0.4663520340498197},{"f":"sores","mean":0.4543269230769231,"sd":0.49790960027336184,"w":-0.27137356659794526},{"f":"paresis","mean":0.43028846153846156,"sd":0.4951164523678513,"w":0.5431398135842824},{"f":"stiff","mean":0.3870192307692308,"sd":0.4870681120582871,"w":-0.19169030782468557},{"f":"hairloss","mean":0.3485576923076923,"sd":0.47651361726694347,"w":-0.3463392026306526},{"f":"obese","mean":0.17067307692307693,"sd":0.3762230425381832,"w":-0.25237880751680125}],"b":1.3998055393179707};
+const BREAST_META={"n":569,"nTest":113,"cvAccuracy":0.9736842105263158,"test":{"acc":0.9911504424778761,"sens":1,"spec":0.9859154929577465,"tp":42,"tn":70,"fp":1,"fn":0},"demo":[{"id":"926125","truth":"Cancer (malignant)","p":1,"show":{"mean radius":20.92,"mean texture":25.09,"worst area":1819,"worst concave points":0.2542,"worst smoothness":0.1407}},{"id":"85922302","truth":"Cancer (malignant)","p":0.9825,"show":{"mean radius":12.68,"mean texture":23.84,"worst area":888.3,"worst concave points":0.1716,"worst smoothness":0.1851}},{"id":"854002","truth":"Cancer (malignant)","p":0.9999,"show":{"mean radius":19.27,"mean texture":26.47,"worst area":1813,"worst concave points":0.1785,"worst smoothness":0.1509}},{"id":"894618","truth":"Cancer (malignant)","p":0.9932,"show":{"mean radius":20.16,"mean texture":19.66,"worst area":1657,"worst concave points":0.1425,"worst smoothness":0.1054}},{"id":"925236","truth":"Benign","p":0,"show":{"mean radius":9.423,"mean texture":27.88,"worst area":330.6,"worst concave points":0,"worst smoothness":0.1073}},{"id":"892604","truth":"Benign","p":0.0105,"show":{"mean radius":12.46,"mean texture":19.89,"worst area":551.3,"worst concave points":0.07625,"worst smoothness":0.105}},{"id":"859464","truth":"Benign","p":0.001,"show":{"mean radius":9.465,"mean texture":21.01,"worst area":330.7,"worst concave points":0.06517,"worst smoothness":0.1548}},{"id":"89511501","truth":"Benign","p":0.0031,"show":{"mean radius":12.2,"mean texture":15.21,"worst area":583.1,"worst concave points":0.05556,"worst smoothness":0.1256}}]};const PARK_META={"appFeatures":{"recAcc":0.6307692307692307,"sens":0.6802721088435374,"spec":0.4791666666666667,"personAcc":0.625,"nPeople":32},"allFeatures":{"recAcc":0.6974358974358974,"sens":0.7482993197278912,"spec":0.5416666666666666,"personAcc":0.75,"nPeople":32}};
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -848,7 +1356,8 @@ function setGauge(id, frac, tone){
   arc.setAttribute("stroke", tone==="ok"?"var(--ok)":tone==="warn"?"var(--warn)":tone==="bad"?"var(--bad)":"var(--accent)");
 }
 
-const SEVCOL = n => n===0?"var(--ok)":n===1?"var(--warn)":"var(--bad)";
+const SEVCOL = n => n.num===0?"var(--ok)":(n.num===1 && n.sevKnown)?"var(--warn)":"var(--bad)";
+const SEVTXT = n => n.num===0?"no disease":n.sevKnown?`disease level ${n.num}`:"disease (severity not recorded)";
 
 function render(){
   const r = readForm();
@@ -872,7 +1381,7 @@ function render(){
     $("sevLine").textContent = `Predicted level: none ${(pr.sev[0]*100).toFixed(0)}% · mild ${(pr.sev[1]*100).toFixed(0)}% · moderate–severe ${(pr.sev[2]*100).toFixed(0)}%`;
     $("factors").innerHTML = barRows(pr.contrib.map(c=>[c.label,c.v]), "What the trained model is weighing", "Learned from the data. Red pushes toward heart disease, green away (log-odds). Unknown fields count as average.");
     const nb=pr.neighbours, sick=nb.filter(n=>n.num>0).length;
-    $("dots").innerHTML = nb.map(n=>`<span style="background:${SEVCOL(n.num)}" title="${n.age} y ${n.sex}, ${n.dataset}, level ${n.num}"></span>`).join("");
+    $("dots").innerHTML = nb.map(n=>`<span style="background:${SEVCOL(n)}" title="${n.age} y ${n.sex}, ${n.dataset}: ${SEVTXT(n)}"></span>`).join("");
     $("dotsNote").textContent = `${sick} of 15 patients most like you had heart disease on angiography (k-nearest neighbours).`;
   }
   $("life").innerHTML = barRows(lifestyle(r), "Habits & genetics (not in the dataset)", "These factors aren't in the UCI data, so their weights are set by hand from published risk research rather than learned.");
@@ -915,7 +1424,7 @@ function renderResearch(id, sym){
       <div><h3>How it's diagnosed</h3><ul>${C.tests.map(x=>`<li>${x}</li>`).join("")}</ul></div>
       <div><h3>If you live far from care</h3><p>${C.rural}</p></div>
     </div>
-    ${C.data && MODEL ? `<p class="note">This is the condition the heart model was trained on. See "Explore the data" below for how each factor relates to it in the 920 patients.</p>`:""}
+    ${C.data && MODEL ? `<p class="note">This is the condition the heart model was trained on. See "Explore the data" below for how each factor relates to it in the 1,920 patients.</p>`:""}
     <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3>
       <div class="sources">
         <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${enc(C.q)}" target="_blank" rel="noopener">MedlinePlus (patient guide)</a>
@@ -930,7 +1439,7 @@ function renderResearch(id, sym){
 function renderModelCard(){
   const m=MODEL.metrics, pc=v=>(v*100).toFixed(0)+"%";
   $("stats").innerHTML = [
-    [m.nAll,"patients from 4 hospitals"],[pc(m.accuracy),`accuracy on ${m.nTest} held-out patients`],[m.auc.toFixed(2),"ROC AUC (1.0 = perfect)"],
+    [m.nAll.toLocaleString(),"patients from 5 hospitals in 4 countries"],[pc(m.accuracy),`accuracy on ${m.nTest} held-out patients`],[m.auc.toFixed(2),"ROC AUC (1.0 = perfect)"],
     [pc(m.sensitivity),"of sick patients caught (sensitivity)"],[pc(m.specificity),"of healthy patients cleared (specificity)"],[pc(m.sevAccuracy),`severity level accuracy (guessing: ${pc(m.majorityBaseline)})`],
   ].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
   $("learned").innerHTML = barRows(MODEL.weights.slice(0,10).map(w=>[w.label,w.w]), "Strongest learned weights", "Per one standard deviation of each input. These are what the model learned on its own from the training patients.");
@@ -1007,7 +1516,7 @@ function startHeart(){
   if(heartStarted) return; heartStarted = true;
   if(!heartHist.length){ heartHist=sample(); isExample=true; }
   render();
-  fetch("data/heart.csv").then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(text=>{
+  fetch("data/heart-combined.csv").then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(text=>{
     setTimeout(()=>{
       MODEL = ML.train(text);
       if(isExample) heartHist=sample();
@@ -1016,7 +1525,7 @@ function startHeart(){
   }).catch(()=>{
     $("riskNum").textContent="–"; $("riskPill").textContent="Training data didn't load"; $("riskPill").className="pill warn";
     $("sevLine").textContent="Reload to try again. Emergency alerts and the symptom matcher still work.";
-    $("stats").innerHTML=`<p class="note">The dataset file (data/heart.csv) could not be loaded, so the model is not trained.</p>`;
+    $("stats").innerHTML=`<p class="note">The dataset file (data/heart-combined.csv) could not be loaded, so the model is not trained.</p>`;
   });
 }
 
@@ -1045,8 +1554,15 @@ $("clearAll").addEventListener("click",()=>{ heartHist=[]; isExample=false; save
 /* ================= DIABETES CHECK (separate from the heart check) ================= */
 const DIAB_KEY = "earlypulse.diabetes.v1";
 let diabHist = loadList(DIAB_KEY);
-const DSYMPTOMS = [["thirst","Very thirsty"],["urine","Peeing more often"],["hunger","Hungry even after eating"],["vision","Blurry vision"],
-  ["sores","Cuts or sores that heal slowly"],["weight","Losing weight without trying"],["tingle","Tingling or numb hands or feet"],["tired","Very tired"]];
+// Symptoms from the Early Stage Diabetes Risk Prediction dataset; a model trained on it scores them (see EARLY_DIAB)
+const DSYMPTOMS = EARLY_DIAB.symptoms.filter(([k])=>k!=="obese");
+const CLASSIC = ["urine","thirst","weight","hunger","vision","sores"];
+// Symptom model: probability that this symptom pattern belongs to someone with diabetes (obesity comes from BMI)
+function symptomModel(d){
+  const r={ age:isFinite(d.age)?d.age:null, obese: d.bmi>=30?1:0, ...Object.fromEntries(DSYMPTOMS.map(([k])=>[k, d["s_"+k]?1:0])) };
+  let z=EARLY_DIAB.b; EARLY_DIAB.cols.forEach(c=>{ const v=r[c.f]; z+=c.w*((v==null?c.mean:v)-c.mean)/c.sd; });
+  return 1/(1+Math.exp(-z));
+}
 
 function readDiab(){
   const d={}; ["age","height","weight","hba1c","glucose"].forEach(k=>d[k]=num("d_"+k));
@@ -1081,7 +1597,7 @@ function labVerdict(d){
 
 function diabAlert(d, p){
   const bad=[], warn=[];
-  const nSym = DSYMPTOMS.filter(([k])=>d["s_"+k]).length;
+  const nSym = CLASSIC.filter(k=>d["s_"+k]).length;
   if(d.glucose<54) bad.push(`Glucose ${d.glucose} mg/dL is dangerously low. Take 15 g of fast sugar (juice, glucose tablets) now and recheck in 15 minutes. If confused or unable to swallow, call 911.`);
   else if(d.glucose<70) warn.push(`Glucose ${d.glucose} mg/dL is low. Take 15 g of fast sugar and recheck in 15 minutes.`);
   if(d.glucose>=300) bad.push(`Glucose ${d.glucose} mg/dL is very high. Vomiting, confusion or deep, fast breathing can mean diabetic ketoacidosis: call 911.`);
@@ -1130,6 +1646,11 @@ function renderDiab(){
   $("dAlert").innerHTML = bad.length ? `<div class="alert bad"><strong>Act now</strong><ul>${bad.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : warn.length ? `<div class="alert warn"><strong>Follow up soon</strong><ul>${warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : `<div class="alert ok"><strong>No urgent warning signs</strong><span>Recheck yearly, or sooner if symptoms appear.</span></div>`;
+  const anySym = DSYMPTOMS.some(([k])=>d["s_"+k]);
+  if(anySym){
+    const sp=symptomModel(d), m=EARLY_DIAB.metrics;
+    $("dSym").innerHTML = `<h3>Symptom model</h3><div class="erow"><span>Symptoms match diabetes</span><span class="bar"><i style="width:${(sp*100).toFixed(1)}%;background:${sp>=.5?"var(--bad)":"var(--accent-3)"}"></i></span><span class="v">${(sp*100).toFixed(0)}%</span></div><span class="note">A second model, trained on ${m.n} people at a diabetes hospital, scores only your symptoms. It was right for ${(m.accuracy*100).toFixed(0)}% of people it hadn't seen. Most people in that study had diabetes, so this number runs high; treat it as "do my symptoms look like diabetes", not your real chance.</span>`;
+  } else $("dSym").innerHTML = "";
   $("dTips").innerHTML = diabTips(d,p).map(x=>`<li>${x}</li>`).join("");
   renderDiabHistory();
   return {d,p};
@@ -1167,9 +1688,408 @@ $("dform").addEventListener("submit",e=>{
 });
 $("d_clear").addEventListener("click",()=>{ diabHist=[]; saveList(DIAB_KEY, diabHist); $("d_saveMsg").textContent="Diabetes history cleared."; renderDiabHistory(); });
 
-/* ================= Router: home picker / heart / diabetes ================= */
-const VIEWS = ["home","heart","diabetes"];
-let diabStarted = false;
+/* ================= LUNG DISEASE CHECK (symptoms; separate from the X-ray check) ================= */
+const LUNG_KEY = "earlypulse.lungs.v1";
+let lungHist = loadList(LUNG_KEY);
+let lungSelected = null;
+const LSYM = [["fever","Fever or feeling feverish"],["chills","Chills or shaking"],["sob","Short of breath"],["pleur","Sharp chest pain when breathing in"],
+  ["wheeze","Wheezing"],["sputum","Coughing up yellow or green mucus"],["blood","Coughing up blood"],["nightsweats","Drenching night sweats"],
+  ["weightloss","Losing weight without trying"],["fatigue","Very tired"],["aches","Body or muscle aches"],["taste","Lost taste or smell"],
+  ["throat","Sore throat or runny nose"],["headache","Headache"],["confusion","New confusion"],["bluelips","Bluish lips or face"]];
+const LRISK = [["tbContact","Close contact with someone who has TB"],["tbRegion","Lived in or traveled to a place where TB is common"],
+  ["immuno","Weakened immune system (HIV, chemo, steroids, transplant)"],["diabetes","Diabetes"],["copdAsthma","Have asthma or COPD"],
+  ["covidContact","Exposed to COVID-19 in the last 2 weeks"],["hospital","Recent hospital or nursing-home stay"],["unvax","Not up to date on flu, COVID or pneumonia vaccines"]];
+const LSIGNS = { coughShort:"Cough under 3 weeks", coughLong:"Cough 3+ weeks", feverRead:"Temperature ≥ 100.4°F", loO2:"SpO₂ below 92%", midO2:"SpO₂ 92–94%", tachy:"Heart rate ≥ 100", fastBreath:"Breathing ≥ 22 per minute" };
+
+const LCOND = {
+  bact:{ name:"Bacterial pneumonia", urgency:"warn", urgencyText:"See a doctor today", prior:.04,
+    p:{fever:.8,feverRead:.7,chills:.6,sob:.65,pleur:.5,sputum:.7,coughShort:.8,coughLong:.1,fatigue:.6,aches:.3,confusion:.15,loO2:.35,midO2:.3,tachy:.5,fastBreath:.45,blood:.08,headache:.2,throat:.2},
+    summary:"An infection of the air sacs in the lungs, most often by Streptococcus pneumoniae. The sacs fill with fluid or pus, which causes cough with mucus, fever and trouble breathing. Antibiotics treat it, and starting them early matters.",
+    warn:["Oxygen below 92%, breathing fast or hard, blue lips","New confusion, especially in older adults","Fever that returns after improving"],
+    risk:["Age 65 or older, or under 2","Smoking, COPD, asthma, heart failure, diabetes","Recent hospital stay or nursing home","Not vaccinated against pneumococcus or flu"],
+    tests:["Listening to the lungs and pulse oximetry","Chest X-ray","Blood tests and sometimes a sputum culture"],
+    rural:"A home pulse oximeter catches silent drops in oxygen. A telehealth visit can often start antibiotics the same day, so you only travel if you need oxygen or IV treatment.",
+    q:"bacterial pneumonia", plus:"community acquired" },
+  viral:{ name:"Viral pneumonia", urgency:"warn", urgencyText:"See a doctor today", prior:.04,
+    p:{fever:.7,feverRead:.6,chills:.4,sob:.55,pleur:.3,sputum:.3,coughShort:.85,coughLong:.1,fatigue:.75,aches:.6,throat:.45,headache:.45,loO2:.25,midO2:.3,tachy:.35,fastBreath:.35,wheeze:.2,confusion:.08},
+    summary:"Pneumonia caused by viruses such as flu, RSV or adenovirus. It often starts like a cold or flu and then spreads into the lungs. Antibiotics don't help, but antiviral medicines can for flu, and rest, fluids and oxygen if needed are the main treatment.",
+    warn:["Oxygen below 92% or breathing getting harder","Symptoms that improve and then get worse (a bacterial infection can follow)"],
+    risk:["Age 65+, young children, pregnancy","Chronic heart or lung disease, weakened immune system","Not vaccinated against flu or RSV"],
+    tests:["Viral swab (flu, RSV, COVID-19)","Chest X-ray","Pulse oximetry"],
+    rural:"Flu antivirals work best within 48 hours of symptoms, so call early. Many clinics can prescribe by phone or video.",
+    q:"viral pneumonia", plus:"influenza RSV" },
+  covid:{ name:"COVID-19", urgency:"warn", urgencyText:"Test and watch oxygen", prior:.05,
+    p:{fever:.65,feverRead:.55,chills:.4,sob:.45,pleur:.2,sputum:.2,coughShort:.7,coughLong:.1,fatigue:.8,aches:.6,taste:.45,throat:.5,headache:.55,loO2:.2,midO2:.25,tachy:.3,fastBreath:.25,confusion:.06},
+    summary:"An infection with the SARS-CoV-2 virus. Most people recover at home, but it can cause pneumonia and low oxygen, especially in older adults and people with other conditions. Antiviral pills can lower the risk of severe illness if started within 5 days.",
+    warn:["Trouble breathing, oxygen below 92%","Chest pain or pressure, confusion, bluish lips"],
+    risk:["Age 65+","Heart or lung disease, diabetes, obesity, weakened immune system","Not up to date on vaccines"],
+    tests:["Home antigen test (repeat in 48 hours if negative)","PCR test","Pulse oximetry"],
+    rural:"Test early. If you're high risk, ask about antiviral treatment by telehealth within 5 days of symptoms.",
+    q:"COVID-19", plus:"treatment outpatient" },
+  tb:{ name:"Tuberculosis (TB)", urgency:"warn", urgencyText:"Get tested within days", prior:.005,
+    p:{coughLong:.85,coughShort:.1,blood:.3,nightsweats:.55,weightloss:.6,fever:.5,feverRead:.35,fatigue:.7,sob:.3,pleur:.3,sputum:.5,chills:.3,loO2:.08,midO2:.15},
+    summary:"A bacterial infection, usually of the lungs, that spreads through the air when someone with active TB coughs. It develops slowly over weeks to months. TB is curable with several months of antibiotics, and public health departments often provide testing and treatment for free.",
+    warn:["Coughing up blood","Cough lasting 3 weeks or more with night sweats, fever or weight loss"],
+    risk:["Close contact with someone who has TB","Living in or travel to places where TB is common","HIV or other weakened immunity, diabetes","Living in crowded settings (shelters, prisons)"],
+    tests:["TB skin test or blood test (IGRA)","Chest X-ray","Sputum tests for TB bacteria"],
+    rural:"Your county or state health department can test and treat TB, often at no cost. Until you're tested, cover coughs and wear a mask around others.",
+    q:"tuberculosis", plus:"diagnosis treatment" },
+  copd:{ name:"Asthma or COPD flare", urgency:"warn", urgencyText:"Use your action plan", prior:.04,
+    p:{wheeze:.8,sob:.9,coughShort:.5,coughLong:.4,sputum:.5,pleur:.15,fatigue:.4,loO2:.35,midO2:.4,tachy:.4,fastBreath:.6,fever:.15,feverRead:.1},
+    summary:"A sudden worsening of narrowed airways. Asthma flares are often set off by allergens, cold air or infections. COPD (usually from smoking) flares bring more breathlessness, cough and mucus. Inhalers, steroids and sometimes antibiotics treat them.",
+    warn:["Rescue inhaler not helping, or needed more than every 4 hours","Too breathless to speak in full sentences","Oxygen below 90%, blue lips"],
+    risk:["Diagnosed asthma or COPD","Smoking (current or former)","Colds, flu, smoke, pollen or cold air"],
+    tests:["Peak flow or spirometry","Pulse oximetry","Chest X-ray to rule out pneumonia"],
+    rural:"Keep a written action plan and spare rescue inhaler. A home peak-flow meter and oximeter help you and your clinician decide when to come in.",
+    q:"COPD exacerbation", plus:"asthma attack" },
+  cold:{ name:"Cold, flu or bronchitis", urgency:"ok", urgencyText:"Usually home care", prior:.25,
+    p:{coughShort:.8,coughLong:.05,throat:.75,headache:.45,fever:.4,feverRead:.3,aches:.45,fatigue:.6,sputum:.35,chills:.25,sob:.1,wheeze:.1,taste:.1},
+    summary:"Viral infections of the nose, throat or main airways. Most get better in 1 to 3 weeks with rest and fluids. A cough from bronchitis can linger for a few weeks.",
+    warn:["Trouble breathing, oxygen below 94%","Fever above 102°F or lasting more than 3 days","Symptoms that improve and then get worse"],
+    risk:["Close contact with sick people","Winter months"],
+    tests:["Usually none needed","Flu or COVID-19 test if high risk"],
+    rural:"Home care is usually enough. Call a nurse line if breathing gets harder or the fever won't break.",
+    q:"acute bronchitis", plus:"common cold" },
+  well:{ name:"No serious lung condition", urgency:"ok", urgencyText:"Keep monitoring", prior:.58,
+    p:{fatigue:.15,coughShort:.05,throat:.05,headache:.1},
+    summary:"Nothing you entered points strongly to a lung illness. If symptoms appear or change, run the check again.",
+    warn:["New shortness of breath, coughing blood, or a cough that lasts 3 weeks"],
+    risk:["Smoking is the biggest preventable cause of lung disease"],
+    tests:["Ask about lung cancer screening if you're 50–80 and have a heavy smoking history"],
+    rural:"Keep vaccines up to date: flu, COVID-19 and pneumococcal.",
+    q:"lung health", plus:"prevention" },
+};
+
+function readLung(){
+  const r={}; ["spo2","temp","hr","rr","age"].forEach(k=>r[k]=num("l_"+k));
+  r.smoking=$("l_smoking").value; r.cough=$("l_cough").value;
+  LSYM.forEach(([k])=>r[k]=on("ls_"+k)); LRISK.forEach(([k])=>r[k]=on("lr_"+k));
+  return r;
+}
+function lungSigns(r){
+  return { ...Object.fromEntries(LSYM.map(([k])=>[k,r[k]])),
+    coughShort:r.cough==="short", coughLong:r.cough==="long", feverRead:r.temp>=100.4,
+    loO2:r.spo2<92, midO2:r.spo2>=92&&r.spo2<95, tachy:r.hr>=100, fastBreath:r.rr>=22 };
+}
+function matchLung(r){
+  const s=lungSigns(r);
+  const mult = {
+    tb:(r.tbContact?20:1)*(r.tbRegion?5:1)*(r.immuno?5:1)*(r.diabetes?2:1),
+    bact:(r.immuno?2:1)*(r.diabetes?1.5:1)*(r.copdAsthma?1.5:1)*(r.hospital?3:1)*(r.unvax?1.5:1)*(r.age>=65?2:1)*(r.smoking==="current"?1.5:1),
+    viral:(r.immuno?2:1)*(r.unvax?1.5:1)*(r.age>=65?1.5:1),
+    covid:(r.covidContact?8:1)*(r.unvax?1.5:1)*(r.age>=65?1.5:1),
+    copd:(r.copdAsthma?10:1)*(r.smoking==="current"?3:r.smoking==="former"?1.5:1)*(r.age<40&&!r.copdAsthma?.3:1),
+  };
+  const sc=Object.entries(LCOND).map(([id,c])=>{
+    let ll=Math.log(c.prior*(mult[id]||1));
+    Object.keys(s).forEach(k=>{ const p=c.p[k]??.03; ll+=Math.log(s[k]?p:1-p); });
+    return {id,ll};
+  });
+  const m=Math.max(...sc.map(x=>x.ll)), t=sc.reduce((a,x)=>a+Math.exp(x.ll-m),0);
+  return { signs:s, any:Object.values(s).some(Boolean), list:sc.map(x=>({...x,p:Math.exp(x.ll-m)/t})).sort((a,b)=>b.p-a.p) };
+}
+function lungTriage(r){
+  const now=[], today=[], soon=[];
+  if(r.spo2<90) now.push(`Blood oxygen ${r.spo2}% is dangerously low.`);
+  if(r.bluelips) now.push("Bluish lips or face can mean not enough oxygen.");
+  if(r.confusion && (r.fever||r.temp>=100.4||r.spo2<94)) now.push("New confusion with fever or low oxygen can mean a severe infection.");
+  if(r.rr>=30) now.push(`Breathing ${r.rr} times a minute is very fast.`);
+  if(r.spo2>=90 && r.spo2<94) today.push(`Blood oxygen ${r.spo2}% is below normal.`);
+  if(r.temp>=102 && r.cough!=="none") today.push(`A fever of ${r.temp}°F with a cough should be checked today.`);
+  if(r.sob && (r.fever||r.temp>=100.4)) today.push("Shortness of breath with fever can be pneumonia.");
+  if(r.rr>=22 && r.rr<30) today.push(`Breathing ${r.rr} times a minute is faster than normal.`);
+  if(r.blood) today.push("Coughing up blood should be checked today. Call 911 if it's more than a teaspoon or you feel faint.");
+  if((r.fever||r.temp>=100.4) && r.cough!=="none" && (r.age>=65||r.immuno)) today.push("Fever and cough are riskier at your age or with a weakened immune system.");
+  if(r.wheeze && r.sob && r.copdAsthma) today.push("Breathlessness with wheezing: follow your asthma or COPD action plan, and get help if your rescue inhaler isn't working.");
+  if(r.cough==="long") soon.push(`A cough lasting 3 weeks or more should be checked${(r.nightsweats||r.weightloss||r.tbContact||r.tbRegion)?", including a TB test. Cover coughs and wear a mask around others until then":""}.`);
+  if(r.taste || r.covidContact) soon.push("Take a COVID-19 test. If you're high risk and it's positive, ask about antiviral treatment within 5 days.");
+  return {now, today, soon};
+}
+function renderLung(){
+  const r=readLung(), {now,today,soon}=lungTriage(r), res=matchLung(r);
+  $("lAlert").innerHTML = now.length ? `<div class="alert bad"><strong>Call 911 now</strong><span>Don't drive yourself.</span><ul>${now.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : today.length ? `<div class="alert warn"><strong>See a clinician today</strong><ul>${[...today,...soon].map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : soon.length ? `<div class="alert warn"><strong>Make an appointment soon</strong><ul>${soon.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="alert ok"><strong>No warning signs</strong><span>Run the check again if symptoms start or change.</span></div>`;
+  const top=res.list.filter(c=>c.p>=0.01).slice(0,6);
+  if(!lungSelected || !top.find(c=>c.id===lungSelected)) lungSelected=top[0].id;
+  const readings=Object.entries(LSIGNS).filter(([k])=>res.signs[k] && !["coughShort","coughLong"].includes(k)).map(([,v])=>v);
+  $("lConds").innerHTML = (res.any?"":`<p class="note">Nothing selected yet. Tick your symptoms to rank conditions.</p>`)
+    + (readings.length?`<p class="note">Also using your readings: ${readings.join(", ")}.</p>`:"")
+    + top.map(c=>{ const C=LCOND[c.id]; return `<button type="button" class="cond" data-id="${c.id}" aria-pressed="${c.id===lungSelected}"><span class="nm">${C.name}</span><span class="pct">${(c.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(c.p*100).toFixed(1)}%"></i></span><span><span class="pill ${C.urgency}">${C.urgencyText}</span></span></button>`; }).join("");
+  renderLungResearch(lungSelected, res.signs);
+  renderLungHistory();
+  return {r, res};
+}
+function renderLungResearch(id, signs){
+  const C=LCOND[id], enc=encodeURIComponent;
+  const label=k=>(LSYM.find(s=>s[0]===k)||[k,LSIGNS[k]])[1];
+  const matched=Object.keys(C.p).filter(k=>signs&&signs[k]).map(label);
+  $("lResearch").innerHTML = `
+    <div class="panel-head"><h2>${C.name}</h2><span class="pill ${C.urgency}">${C.urgencyText}</span></div>
+    <p>${C.summary}</p>
+    ${matched.length?`<p class="note">Matches what you entered: ${matched.join(", ")}.</p>`:""}
+    <div class="rgrid">
+      <div><h3>Warning signs</h3><ul>${C.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>Risk factors</h3><ul>${C.risk.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>How it's diagnosed</h3><ul>${C.tests.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>If you live far from care</h3><p>${C.rural}</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+      <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${enc(C.q)}" target="_blank" rel="noopener">MedlinePlus (patient guide)</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${enc(C.q+" "+C.plus)}" target="_blank" rel="noopener">PubMed studies</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${enc(C.q+" chest x-ray deep learning")}" target="_blank" rel="noopener">AI and X-ray research</a>
+      <a href="https://clinicaltrials.gov/search?cond=${enc(C.q)}" target="_blank" rel="noopener">Clinical trials</a>
+    </div></div>`;
+}
+function renderLungHistory(){
+  const rows=lungHist.slice(-10).reverse();
+  $("lHistNote").textContent = lungHist.length ? `${lungHist.length} saved` : "No saved checks yet";
+  $("lHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>SpO₂</th><th>Temp</th><th>Cough</th><th>Best match</th></tr>` +
+    rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.spo2)}</td><td>${show(h.temp)}</td><td>${{none:"No",short:"< 3 wk",long:"3+ wk"}[h.cough]||"–"}</td><td style="font-family:var(--body)">${LCOND[h.top]?LCOND[h.top].name:"–"}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check to track oxygen, temperature and symptoms over time.</td></tr>`;
+}
+
+$("lSymChks").innerHTML = LSYM.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="ls_${k}"${["fever","sob","sputum","fatigue"].includes(k)?" checked":""}> ${l}</label>`).join("");
+$("lRiskChks").innerHTML = LRISK.map(([k,l])=>`<label class="chk"><input type="checkbox" id="lr_${k}"> ${l}</label>`).join("");
+$("lform").addEventListener("input",renderLung);
+$("lform").addEventListener("change",renderLung);
+$("lform").addEventListener("submit",e=>{
+  e.preventDefault(); const {r,res}=renderLung();
+  const rec=clean({date:fmtDate(new Date()), spo2:r.spo2, temp:r.temp, cough:r.cough, top:res.list[0].id});
+  lungHist.push(rec);
+  $("l_saveMsg").textContent = saveList(LUNG_KEY, lungHist) ? `Saved lung check for ${rec.date}.` : "Saved for this visit only. This browser is blocking storage.";
+  renderLungHistory();
+});
+$("lConds").addEventListener("click",e=>{
+  const b=e.target.closest(".cond"); if(!b) return; lungSelected=b.dataset.id;
+  document.querySelectorAll("#lConds .cond").forEach(x=>x.setAttribute("aria-pressed", x.dataset.id===lungSelected));
+  renderLungResearch(lungSelected, lungSigns(readLung()));
+});
+
+/* ================= LUNG X-RAY CHECK (neural network) ================= */
+let XNET = null, XMETA = null, xStarted = false;
+const XSAMPLES = [["samples/xray-normal.jpg","Normal"],["samples/xray-tb.jpg","Tuberculosis"],["samples/xray-bacterial.jpg","Bacterial Pneumonia"],["samples/xray-viral.jpg","Viral Pneumonia"],["samples/xray-covid.jpg","COVID-19"]];
+const XADVICE = {
+  "Normal":["ok","The model doesn't see the patterns it learned for TB, pneumonia or COVID-19.","That doesn't mean your lungs are healthy. This model can't see many problems, and symptoms matter more than this result. If you're breathless or have a lasting cough, see a clinician."],
+  "Tuberculosis":["warn","The X-ray resembles the TB X-rays the model learned from.","See a clinician within a few days and ask about a TB skin or blood test and sputum test. Cover coughs and wear a mask around others until you're tested. TB is curable, and health departments often treat it for free."],
+  "Bacterial Pneumonia":["warn","The X-ray resembles bacterial pneumonia X-rays.","See a clinician today, especially with fever, cough or shortness of breath. Bacterial pneumonia is treated with antibiotics. Call 911 if oxygen is below 90%, lips look blue or breathing is very hard."],
+  "Viral Pneumonia":["warn","The X-ray resembles viral pneumonia X-rays.","See a clinician today if you have fever, cough or shortness of breath, and ask about flu or RSV testing. Watch your oxygen level."],
+  "COVID-19":["warn","The X-ray resembles COVID-19 pneumonia X-rays.","Take a COVID-19 test and contact a clinician, especially if you're over 65 or have other conditions. Antiviral treatment works best within 5 days of symptoms. Call 911 if oxygen is below 90% or breathing is very hard."],
+};
+function startXray(){
+  if(xStarted) return; xStarted=true;
+  $("xSamples").innerHTML = XSAMPLES.map(([src,lab],i)=>`<button type="button" data-i="${i}"><img src="${src}" alt="Sample chest X-ray labeled ${lab}">${lab}</button>`).join("");
+  Promise.all([fetch("lung-model.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }), fetch("lung-weights.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const bin=atob(j.float32_base64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; })])
+    .then(([meta,buf])=>{
+      if(buf.byteLength!==LUNG.nParams*4) throw new Error("size");
+      XMETA=meta; XNET=LUNG.makeNet(new Float32Array(buf));
+      $("xStatus").textContent="Model ready. Choose an X-ray or try a sample.";
+      renderXCard();
+    }).catch(()=>{ $("xStatus").textContent="The X-ray model didn't load. Reload to try again."; });
+}
+function renderXCard(){
+  const m=XMETA, pc=v=>(v*100).toFixed(0)+"%";
+  $("xStats").innerHTML = [[(m.nTrain+m.nVal+m.nTest).toLocaleString(),"chest X-rays used"],[pc(m.testAccuracy),`accuracy on ${m.nTest.toLocaleString()} unseen test X-rays`],["20%","accuracy from random guessing (5 classes)"],[m.params.toLocaleString(),"learned weights"]]
+    .map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("");
+  $("xPerClass").innerHTML = `<h3>How often each condition was caught (test set)</h3>` + m.perClass.map(p=>`<div class="erow"><span>${p.cls}</span><span class="bar"><i style="width:${(p.recall*100).toFixed(1)}%;background:var(--accent-2)"></i></span><span class="v">${pc(p.recall)} of ${p.n}</span></div>`).join("");
+  const short=c=>({"Bacterial Pneumonia":"Bact.","COVID-19":"COVID","Normal":"Normal","Tuberculosis":"TB","Viral Pneumonia":"Viral"})[c];
+  $("xConf").innerHTML = `<table class="cm"><tr><th>True ↓ / Said →</th>${m.classes.map(c=>`<th>${short(c)}</th>`).join("")}</tr>` +
+    m.confusion.map((row,i)=>`<tr><th>${short(m.classes[i])}</th>${row.map((v,j)=>`<td class="${i===j?"diag":""}">${v}</td>`).join("")}</tr>`).join("") + `</table>`;
+}
+function analyzeImage(img, trueLabel){
+  if(!XNET){ $("xStatus").textContent="The model is still loading. Try again in a moment."; return; }
+  const maxD=1024, k=Math.min(1, maxD/Math.max(img.naturalWidth, img.naturalHeight));
+  const w=Math.max(1,Math.round(img.naturalWidth*k)), h=Math.max(1,Math.round(img.naturalHeight*k));
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const ctx=c.getContext("2d"); ctx.drawImage(img,0,0,w,h);
+  const bytes=LUNG.toGray64(ctx.getImageData(0,0,w,h).data, w, h, 4);
+  const sm=$("xSmall").getContext("2d"), id=sm.createImageData(64,64);
+  for(let i=0;i<4096;i++){ id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=bytes[i]; id.data[i*4+3]=255; }
+  sm.putImageData(id,0,0);
+  $("xView").hidden=false;
+  const probs=XNET.predictBytes(bytes), order=probs.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]);
+  const [pTop,iTop]=order[0], cls=LUNG.CLASSES[iTop], adv=XADVICE[cls], unsure=pTop<0.55;
+  $("xResult").innerHTML = `
+    <div class="alert ${unsure?"warn":adv[0]}"><strong>${unsure?"The model isn't sure":`Most like: ${cls} (${(pTop*100).toFixed(0)}%)`}</strong>
+      <span>${unsure?`Its best guess is ${cls} at ${(pTop*100).toFixed(0)}%, which is too low to lean on. Image quality, angle or a condition it wasn't trained on can cause this.`:adv[1]}</span></div>
+    ${trueLabel?`<p class="note">This sample's real label: <strong>${trueLabel}</strong>. The model was ${trueLabel===cls?"right":"wrong"}.</p>`:""}
+    <div class="factors"><h3>How closely it matches each pattern</h3>${order.map(([p,i])=>`<div class="erow"><span>${LUNG.CLASSES[i]}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%;background:${i===iTop?"var(--accent)":"var(--accent-3)"}"></i></span><span class="v">${(p*100).toFixed(1)}%</span></div>`).join("")}</div>
+    <div style="display:flex;flex-direction:column;gap:6px"><h3>What to do</h3><p style="margin:0">${adv[2]}</p></div>`;
+}
+function loadXFile(file){
+  if(!file || !/^image\//.test(file.type)){ $("xResult").innerHTML=`<p class="note">That file isn't an image. Choose a JPEG or PNG chest X-ray.</p>`; return; }
+  const url=URL.createObjectURL(file), img=$("xImg");
+  img.onload=()=>analyzeImage(img,null);
+  img.onerror=()=>{ $("xResult").innerHTML=`<p class="note">This image couldn't be opened. Try a JPEG or PNG.</p>`; };
+  img.src=url;
+}
+$("xFile").addEventListener("change",e=>loadXFile(e.target.files[0]));
+const xd=$("xDrop");
+["dragenter","dragover"].forEach(t=>xd.addEventListener(t,e=>{ e.preventDefault(); xd.classList.add("over"); }));
+["dragleave","drop"].forEach(t=>xd.addEventListener(t,e=>{ e.preventDefault(); xd.classList.remove("over"); }));
+xd.addEventListener("drop",e=>loadXFile(e.dataTransfer && e.dataTransfer.files[0]));
+$("xSamples").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const [src,lab]=XSAMPLES[+b.dataset.i], img=$("xImg");
+  img.onload=()=>analyzeImage(img,lab); img.src=src;
+});
+
+/* ================= PARKINSON'S EARLY-SIGNS CHECK ================= */
+const PARK_KEY = "earlypulse.parkinsons.v1";
+let parkHist = loadList(PARK_KEY);
+// Movement (motor) signs: a clinician looks for slowness plus tremor at rest or stiffness
+const PMOTOR = [["slow","Moving more slowly, or everyday tasks take longer"],["stiff","Stiff arms, legs or neck"],["shuffle","Shorter, shuffling steps"],
+  ["armswing","One arm swings less when walking"],["writing","Handwriting has become smaller or cramped"],["face","Others say my face looks serious or blank"],
+  ["voice","My voice has become softer or hoarse"],["balance","Trouble with balance or falls"],["stoop","Stooping or hunching over"]];
+// Non-motor signs that can appear years earlier (prodromal)
+const PEARLY = [["rbd","Acting out dreams in sleep (punching, kicking, shouting)"],["smell","Losing my sense of smell"],["constip","Constipation most days"],
+  ["dizzy","Dizzy or faint when standing up"],["mood","New low mood, worry or loss of interest"],["family","A parent, brother or sister has Parkinson's"]];
+const PMIMIC = [["meds","Take antipsychotic or anti-nausea medicine (e.g. haloperidol, metoclopramide)"],["thyroid","Overactive thyroid, lots of caffeine, or anxiety"],["alcohol","Shaking gets better after a drink of alcohol"]];
+const PLABEL = Object.fromEntries([...PMOTOR, ...PEARLY, ...PMIMIC]);
+
+function readPark(){
+  const p={ age:num("p_age"), tremor:$("p_tremor").value, onset:$("p_onset").value };
+  [...PMOTOR,...PEARLY,...PMIMIC].forEach(([k])=>p[k]=on("p_"+k));
+  return p;
+}
+function assessPark(p){
+  const restTremor = p.tremor==="rest"||p.tremor==="both", actionTremor = p.tremor==="action"||p.tremor==="both";
+  const motor = PMOTOR.filter(([k])=>p[k]).map(([k])=>k), early = PEARLY.filter(([k])=>p[k] && k!=="family").map(([k])=>k);
+  // The core pattern clinicians look for: slowness plus rest tremor or stiffness
+  const core = p.slow && (restTremor || p.stiff);
+  const motorCount = motor.length + (restTremor?1:0);
+  let level, title, text;
+  if(p.onset==="sudden" && (motorCount>0 || p.tremor!=="none")){
+    level="bad"; title="Sudden changes need care now";
+    text="Parkinson's develops slowly. Weakness, trouble speaking or walking, or a new tremor that came on suddenly can be a stroke or another urgent problem. Call 911 if it started in the last few hours or is getting worse.";
+  } else if(core || motorCount>=3){
+    level="warn"; title="Ask a doctor about these signs";
+    text="You described the movement pattern doctors look for in Parkinson's. Many other things cause it too, and only an exam can tell. Make an appointment and ask whether you should see a neurologist.";
+  } else if(motorCount>=1 || (early.length>=2 && p.age>=50) || p.rbd){
+    level="warn"; title="Mention these at your next visit";
+    text=p.rbd&&motorCount===0?"Acting out dreams (REM sleep behavior disorder) is worth telling a doctor about. It can have several causes, and a sleep specialist can confirm it.":"Some of what you described can be early signs, but they're also common for many other reasons. Bring them up at your next check-up, sooner if they get worse.";
+  } else { level="ok"; title="No early signs found"; text="Nothing you entered points toward Parkinson's. Run the check again if anything changes."; }
+  return {level,title,text,restTremor,actionTremor,motor,early,core};
+}
+function renderPark(){
+  const p=readPark(), a=assessPark(p);
+  $("pAlert").innerHTML=`<div class="alert ${a.level}"><strong>${a.title}</strong><span>${a.text}</span></div>`;
+  const found=[];
+  if(a.restTremor) found.push(["Tremor at rest","Typical of Parkinson's: shaking while the hand is relaxed that eases when you use it."]);
+  if(a.actionTremor) found.push(["Tremor when using your hands","More typical of essential tremor, which is about 8 times more common than Parkinson's."]);
+  a.motor.forEach(k=>found.push([PLABEL[k],"Movement sign"]));
+  a.early.forEach(k=>found.push([PLABEL[k],"Possible early (non-movement) sign"]));
+  if(p.family) found.push([PLABEL.family,"Raises risk a little; most people with a relative never get it"]);
+  $("pFound").innerHTML = found.length ? `<h3>What you described</h3>${found.map(([t,d])=>`<span><strong>${t}</strong>. <span class="note">${d}</span></span>`).join("")}` : "";
+  const tips=[];
+  if(a.level!=="ok" && a.level!=="bad"){
+    tips.push("Write down when each sign started and whether it's on one side of the body. Parkinson's usually starts on one side.");
+    tips.push("If you can, take a short video of the tremor or your walking to show the doctor.");
+  }
+  if(p.meds) tips.push("Some medicines cause Parkinson-like symptoms that go away when the medicine is changed. Ask the prescriber; don't stop it on your own.");
+  if(p.thyroid || p.alcohol || (a.actionTremor && !a.restTremor)) tips.push("Shaking with action, shaking that eases after alcohol, caffeine, anxiety or thyroid problems point toward other causes, such as essential tremor. A doctor can sort these out.");
+  if(p.dizzy) tips.push("Stand up slowly and drink enough fluids. Tell a doctor if you nearly faint.");
+  if(p.mood) tips.push("Low mood is treatable whatever the cause. You can call or text 988 any time if you're struggling.");
+  tips.push("Regular exercise such as walking, cycling or dancing is good for movement and balance.");
+  if(a.level!=="ok") tips.push("No neurologist nearby? Many offer telehealth visits, and your primary care clinician can do the first exam.");
+  $("pTips").innerHTML=tips.map(t=>`<li>${t}</li>`).join("");
+  renderParkHistory();
+  return {p,a};
+}
+function renderParkStats(){
+  const m=PARK_META, pc=v=>(v*100).toFixed(0)+"%";
+  $("pStats").innerHTML=[["75%","scored by always guessing \"Parkinson's\""],[pc(m.allFeatures.personAcc),"of people classified right, 22 lab features"],[pc(m.appFeatures.personAcc),"with the 12 features a phone could measure"],[pc(m.allFeatures.spec),"of healthy recordings cleared (lab features)"]]
+    .map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("");
+}
+function renderParkHistory(){
+  const rows=parkHist.slice(-10).reverse();
+  $("pHistNote").textContent = parkHist.length ? `${parkHist.length} saved` : "No saved checks yet";
+  $("pHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Tremor</th><th>Movement signs</th><th>Early signs</th><th>Result</th></tr>` +
+    rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${{none:"None",rest:"At rest",action:"With use",both:"Both"}[h.tremor]||"–"}</td><td>${show(h.motor)}</td><td>${show(h.early)}</td><td style="font-family:var(--body)">${h.title||"–"}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check to see whether signs change over months.</td></tr>`;
+}
+$("pMotorChks").innerHTML = PMOTOR.map(([k,l])=>`<label class="chk"><input type="checkbox" id="p_${k}"${["slow","writing"].includes(k)?" checked":""}> ${l}</label>`).join("");
+$("pEarlyChks").innerHTML = PEARLY.map(([k,l])=>`<label class="chk"><input type="checkbox" id="p_${k}"${k==="smell"?" checked":""}> ${l}</label>`).join("");
+$("pMimicChks").innerHTML = PMIMIC.map(([k,l])=>`<label class="chk"><input type="checkbox" id="p_${k}"> ${l}</label>`).join("");
+$("pform").addEventListener("input",renderPark);
+$("pform").addEventListener("change",renderPark);
+$("pform").addEventListener("submit",e=>{
+  e.preventDefault(); const {p,a}=renderPark();
+  const rec={date:fmtDate(new Date()), tremor:p.tremor, motor:a.motor.length, early:a.early.length, title:a.title};
+  parkHist.push(rec);
+  $("p_saveMsg").textContent = saveList(PARK_KEY, parkHist) ? `Saved Parkinson's check for ${rec.date}.` : "Saved for this visit only. This browser is blocking storage.";
+  renderParkHistory();
+});
+
+/* ================= BREAST HEALTH CHECK ================= */
+const BREAST_KEY = "earlypulse.breast.v1";
+let breastHist = loadList(BREAST_KEY);
+const BSYM = [["lump","A new lump or thick area"],["armpit","A lump in the armpit"],["dimple","Skin dimpling or puckering"],["inverted","Nipple newly turned inward"],
+  ["discharge","Nipple discharge without squeezing, or bloody"],["redness","Redness, warmth or swelling; skin like orange peel"],["shape","Change in size or shape of one breast"],["pain","Pain in one spot that won't go away"]];
+const BRISK = [["family","Mother, sister or daughter with breast or ovarian cancer"],["gene","Known BRCA1, BRCA2 or other high-risk gene"],["radiation","Chest radiation before age 30"],
+  ["prior","Had breast cancer, or a biopsy showing atypical cells"],["dense","Told I have dense breasts"]];
+const BLABEL = Object.fromEntries([...BSYM, ...BRISK]);
+
+function readBreast(){
+  const b={ age:num("b_age"), sex:$("b_sex").value, mammo:$("b_mammo").value };
+  [...BSYM,...BRISK].forEach(([k])=>b[k]=on("b_"+k));
+  return b;
+}
+function renderBreast(){
+  const b=readBreast();
+  const signs=BSYM.filter(([k])=>b[k] && k!=="pain").map(([k])=>k);
+  const highRisk = b.gene || b.radiation || b.prior;
+  let alert;
+  if(b.redness) alert=["warn","See a clinician within a few days","Redness, warmth and swelling are usually an infection, which needs treatment. Rarely, they're a sign of inflammatory breast cancer, which grows quickly, so don't wait.",signs];
+  else if(signs.length) alert=["warn","Make an appointment in the next 1–2 weeks","Most breast changes turn out not to be cancer, but each new one should be examined. The clinician may order an ultrasound or mammogram.",signs];
+  else if(b.pain) alert=["ok","Pain alone is rarely cancer","Breast pain on its own is very common and usually linked to hormones. Get it checked if it stays in one spot for more than a few weeks.",[]];
+  else alert=["ok","No warning signs","Keep up with screening and get to know how your breasts normally look and feel.",[]];
+  $("bAlert").innerHTML=`<div class="alert ${alert[0]}"><strong>${alert[1]}</strong><span>${alert[2]}</span>${alert[3].length?`<ul>${alert[3].map(k=>`<li>${BLABEL[k]}</li>`).join("")}</ul>`:""}</div>`;
+  const scr=[];
+  if(b.sex==="M"){ scr.push("Routine mammograms aren't recommended for men, but men do get breast cancer. Any lump, nipple change or discharge should be checked."); if(b.gene) scr.push("With a BRCA2 gene, ask about yearly breast exams and prostate screening."); }
+  else {
+    if(highRisk) scr.push("Your history puts you at higher risk. Ask about starting screening earlier and adding a yearly breast MRI.");
+    else if(b.family) scr.push("A close relative with breast or ovarian cancer can raise your risk. Ask your clinician whether genetic counseling or earlier screening makes sense.");
+    if(b.age>=40 && b.age<75){ scr.push(b.mammo==="recent"?"You're up to date. US guidelines recommend a mammogram every 2 years from age 40 to 74.":"US guidelines recommend a mammogram every 2 years from age 40 to 74. You're due, so ask your clinic to schedule one."); }
+    else if(b.age<40) scr.push(highRisk||b.family?"Under 40, screening depends on your risk. Ask your clinician.":"Routine mammograms usually start at 40.");
+    else if(b.age>=75) scr.push("After 75, whether to keep screening depends on your health. Talk it over with your clinician.");
+    if(b.dense) scr.push("Dense breasts make mammograms harder to read. Ask whether an ultrasound or MRI would help.");
+  }
+  if(b.mammo!=="recent" && b.sex==="F" && b.age>=40) scr.push("Far from a hospital? Mobile mammography vans visit many rural areas, and programs exist for people without insurance.");
+  $("bScreen").innerHTML=scr.map(x=>`<li>${x}</li>`).join("");
+  $("bTips").innerHTML=["About 4 in 5 breast lumps that are biopsied turn out not to be cancer.","Know your normal: notice how your breasts usually look and feel so changes stand out.","Limiting alcohol, staying active and keeping a healthy weight lower breast cancer risk."].map(x=>`<li>${x}</li>`).join("");
+  renderBreastHistory();
+  return {b, alert};
+}
+function renderBreastCard(){
+  const m=BREAST_META, pc=v=>(v*100).toFixed(0)+"%";
+  $("bStats").innerHTML=[[m.n,"biopsies (212 cancer, 357 benign)"],[pc(m.cvAccuracy),"accuracy in 10-fold cross-validation"],[pc(m.test.acc),`accuracy on ${m.nTest} held-out biopsies`],[`${m.test.fn} / ${m.test.fp}`,"cancers missed / false alarms on the test set"]]
+    .map(([v,t])=>`<div class="stat"><b>${v}</b><small>${t}</small></div>`).join("");
+  const keys=Object.keys(m.demo[0].show);
+  $("bDemo").innerHTML=`<table><tr><th>Biopsy</th>${keys.map(k=>`<th>${k}</th>`).join("")}<th>Model</th><th>Real result</th></tr>`+
+    m.demo.map(c=>{ const said=c.p>=.5?"Cancer":"Benign", right=(c.p>=.5)===c.truth.startsWith("Cancer");
+      return `<tr><td>#${c.id}</td>${keys.map(k=>`<td>${(+c.show[k]).toFixed(k.includes("area")?0:3)}</td>`).join("")}<td>${said} ${(Math.max(c.p,1-c.p)*100).toFixed(0)}%</td><td style="font-family:var(--body)">${c.truth} ${right?"✓":"✗"}</td></tr>`; }).join("")+`</table>`;
+}
+function renderBreastHistory(){
+  const rows=breastHist.slice(-10).reverse();
+  $("bHistNote").textContent = breastHist.length ? `${breastHist.length} saved` : "No saved checks yet";
+  $("bHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Changes noticed</th><th>Result</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${h.signs||"None"}</td><td style="font-family:var(--body)">${h.title}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save a check to keep a dated record of any changes to show your clinician.</td></tr>`;
+}
+$("bSymChks").innerHTML = BSYM.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="b_${k}"> ${l}</label>`).join("");
+$("bRiskChks").innerHTML = BRISK.map(([k,l])=>`<label class="chk"><input type="checkbox" id="b_${k}"${k==="family"?" checked":""}> ${l}</label>`).join("");
+$("bform").addEventListener("input",renderBreast);
+$("bform").addEventListener("change",renderBreast);
+$("bform").addEventListener("submit",e=>{
+  e.preventDefault(); const {b,alert}=renderBreast();
+  const rec={date:fmtDate(new Date()), signs:BSYM.filter(([k])=>b[k]).map(([,l])=>l).join("; "), title:alert[1]};
+  breastHist.push(rec);
+  $("b_saveMsg").textContent = saveList(BREAST_KEY, breastHist) ? `Saved breast check for ${rec.date}.` : "Saved for this visit only. This browser is blocking storage.";
+  renderBreastHistory();
+});
+
+/* ================= Router: home picker and the separate checks ================= */
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -1177,6 +2097,10 @@ function route(){
   document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="heart") startHeart();
   if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
+  if(v==="lungs" && !lungStarted){ lungStarted=true; renderLung(); }
+  if(v==="xray") startXray();
+  if(v==="breast" && !breastStarted){ breastStarted=true; renderBreastCard(); renderBreast(); }
+  if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);

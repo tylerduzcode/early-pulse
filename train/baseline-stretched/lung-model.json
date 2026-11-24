@@ -1,0 +1,88 @@
+{
+ "arch": "LungNet 64x64 gray: conv8-pool-conv16-pool-conv32-pool-dense64-dense5",
+ "S": 64,
+ "classes": [
+  "Bacterial Pneumonia",
+  "COVID-19",
+  "Normal",
+  "Tuberculosis",
+  "Viral Pneumonia"
+ ],
+ "params": 137349,
+ "trained": "2026-11-24",
+ "bestEpoch": 23,
+ "nTrain": 6045,
+ "nVal": 2012,
+ "nTest": 2022,
+ "valAccuracy": 0.7997017892644135,
+ "testAccuracy": 0.7977250247279921,
+ "perClass": [
+  {
+   "cls": "Bacterial Pneumonia",
+   "recall": 0.7196029776674938,
+   "precision": 0.654627539503386,
+   "n": 403
+  },
+  {
+   "cls": "COVID-19",
+   "recall": 0.8985148514851485,
+   "precision": 0.9029850746268657,
+   "n": 404
+  },
+  {
+   "cls": "Normal",
+   "recall": 0.9034653465346535,
+   "precision": 0.8628841607565012,
+   "n": 404
+  },
+  {
+   "cls": "Tuberculosis",
+   "recall": 0.9313725490196079,
+   "precision": 0.9223300970873787,
+   "n": 408
+  },
+  {
+   "cls": "Viral Pneumonia",
+   "recall": 0.533498759305211,
+   "precision": 0.6286549707602339,
+   "n": 403
+  }
+ ],
+ "confusion": [
+  [
+   290,
+   4,
+   15,
+   2,
+   92
+  ],
+  [
+   2,
+   363,
+   8,
+   24,
+   7
+  ],
+  [
+   3,
+   5,
+   365,
+   5,
+   26
+  ],
+  [
+   1,
+   24,
+   1,
+   380,
+   2
+  ],
+  [
+   147,
+   6,
+   34,
+   1,
+   215
+  ]
+ ]
+}

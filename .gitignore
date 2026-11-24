@@ -17,3 +17,14 @@ data/diabetes_raw/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Lung X-ray images (2.2 GB) and the preprocessed cache: the trained weights are in lung-model.bin
+data/lung_raw/
+data/lung_cache/
+# Original download of the India cardiovascular dataset (merged into data/heart-combined.csv)
+data/cardio_raw/
+train/baseline-stretched/*.bin
+# Other raw downloads (Parkinson's, breast cancer, extra UCI datasets); models are trained from these
+data/parkinsons_raw/
+data/breast_raw/
+data/more_raw/

@@ -8,6 +8,39 @@
 .tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
 .pick.heart .ico{background:var(--accent-soft)}
+.pick.lungs .ico{background:var(--ok-soft)} .pick.lungs .ico svg path{stroke:var(--ok)}
+.pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
+.pick.park .ico{background:var(--peach)} .pick.park .ico svg path{stroke:#526281}
+.pick.xray .ico{background:var(--accent-soft)} .pick.xray .ico svg *{stroke:var(--accent-2)}
+.purpose{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--accent-3)}
+.purpose strong{font-family:var(--display);font-size:1.05rem}
+.purpose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.disclaim{font-size:.82rem;color:var(--muted);border-left:3px solid var(--accent-3);padding-left:10px;margin:0}
+.disclaim a{color:var(--accent);font-weight:600}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:2px dashed var(--accent-3);border-radius:12px;padding:28px 16px;cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.samples{display:flex;flex-wrap:wrap;gap:8px}
+.samples button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font-size:.74rem;font-weight:500;width:92px}
+.samples img{width:76px;height:76px;object-fit:cover;border-radius:6px;background:#000}
+#xResult{display:flex;flex-direction:column;gap:14px}
+.xview{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.xview figure{margin:0;display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--muted);min-width:0}
+.xview img{max-width:240px;max-height:240px;border-radius:8px;background:#000}
+.xview canvas{width:128px;height:128px;image-rendering:pixelated;border-radius:6px;background:#000}
+.cm{border-collapse:collapse;font-size:.78rem}
+.cm th,.cm td{padding:5px 7px;text-align:center;border:1px solid var(--line)}
+.cm td.diag{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.level{border-radius:12px;padding:14px 16px;border:1px solid;display:flex;flex-direction:column;gap:6px}
+.level ul{margin:0;padding-left:18px;font-size:.88rem;display:flex;flex-direction:column;gap:2px}
+.level.l1{background:var(--bad-soft);border-color:var(--bad)} .level.l1 h3{color:var(--bad)}
+.level.l2{background:var(--warn-soft);border-color:var(--warn)} .level.l2 h3{color:var(--warn)}
+.level.l3{background:var(--accent-soft);border-color:var(--accent-3)} .level.l3 h3{color:var(--accent)}
+.level.l4{background:var(--ok-soft);border-color:var(--ok)} .level.l4 h3{color:var(--ok)}
+.prose{display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.prose p{margin:0} .prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .tabs a:focus-visible,.pick:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .back{font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:none}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -34,18 +67,27 @@
     <nav class="tabs" id="tabs" aria-label="Checks" hidden>
       <a href="#heart" data-view="heart">Heart</a>
       <a href="#diabetes" data-view="diabetes">Diabetes</a>
+      <a href="#lungs" data-view="lungs">Lungs</a>
+      <a href="#xray" data-view="xray">X-ray</a>
+      <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
+      <a href="#breast" data-view="breast">Breast</a>
+      <a href="#about" data-view="about">When to see a doctor</a>
     </nav>
   </header>
 
   <!-- ============ HOME: choose a check ============ -->
   <section id="view-home" class="wrap" style="gap:16px">
+    <a class="purpose" href="#about">
+      <strong>Early Pulse helps you know when to see a doctor. It does not diagnose you.</strong>
+      <span>Each check explains your numbers and symptoms, flags warning signs, and tells you how soon to get care. Only a clinician can tell you what you have. <u>Read what this app is for →</u></span>
+    </a>
     <h2>Which check would you like to run?</h2>
     <div class="picker">
       <a class="pick heart" href="#heart">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
         <h2>Heart check</h2>
         <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
-        <ul><li>Model trained on 920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
+        <ul><li>Model trained on 1,920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
         <span class="go">Start heart check →</span>
       </a>
       <a class="pick diab" href="#diabetes">
@@ -54,6 +96,34 @@
         <p>Age, weight, blood pressure and smoking. Add an HbA1c or glucose result if you have one.</p>
         <ul><li>Model trained on 100,000 patients</li><li>Works without a blood test</li><li>Explains lab results in plain words</li></ul>
         <span class="go">Start diabetes check →</span>
+      </a>
+      <a class="pick lungs" href="#lungs">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Lung disease check</h2>
+        <p>Cough, fever, breathing, oxygen level and exposures. Flags emergencies and ranks lung conditions that fit.</p>
+        <ul><li>Covers pneumonia, COVID-19, TB, asthma and COPD</li><li>Research guide for each condition</li><li>No X-ray needed</li></ul>
+        <span class="go">Start lung check →</span>
+      </a>
+      <a class="pick xray" href="#xray">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h2>Lung X-ray check</h2>
+        <p>Upload a chest X-ray image. A neural network trained on 10,000 X-rays shows which pattern it resembles.</p>
+        <ul><li>Normal, TB, bacterial or viral pneumonia, COVID-19</li><li>Runs on your device; the image is never uploaded</li><li>Learning demo, not a radiologist</li></ul>
+        <span class="go">Start X-ray check →</span>
+      </a>
+      <a class="pick park" href="#parkinsons">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Parkinson's check</h2>
+        <p>Tremor, slowness, stiffness and the early signs that can come years before. Tells you when to ask a doctor.</p>
+        <ul><li>Based on the signs neurologists look for</li><li>Separates Parkinson's from common look-alikes</li><li>Shows what voice-based AI can and can't do</li></ul>
+        <span class="go">Start Parkinson's check →</span>
+      </a>
+      <a class="pick breast" href="#breast">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-1.2-3.2-4.2-6.2C5 12 6 7.5 9.2 7.5c1.5 0 2.4 1 2.8 2 .4-1 1.3-2 2.8-2C18 7.5 19 12 16.2 14.8 13.2 17.8 12 21 12 21z" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 3.5c1 1.2 1.6 2.4 2.5 4M14.5 3.5c-1 1.2-1.6 2.4-2.5 4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h2>Breast health check</h2>
+        <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
+        <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>
+        <span class="go">Start breast check →</span>
       </a>
     </div>
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
@@ -153,7 +223,7 @@
           <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
             <h3>Heart disease model</h3>
             <div class="big" id="riskNum">…</div>
-            <span class="pill" id="riskPill">Training on 920 patients…</span>
+            <span class="pill" id="riskPill">Training on 1,920 patients…</span>
             <span class="note" id="sevLine"></span>
           </div>
         </div>
@@ -161,7 +231,7 @@
         <div style="display:flex;flex-direction:column;gap:8px">
           <h3>15 most similar patients in the data</h3>
           <div class="dots" id="dots"></div>
-          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4)</span></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>No disease</span><span><i style="background:var(--warn)"></i>Mild (level 1)</span><span><i style="background:var(--bad)"></i>Moderate to severe (2–4), or severity not recorded</span></div>
           <span class="note" id="dotsNote"></span>
         </div>
         <div class="factors" id="life"></div>
@@ -189,7 +259,7 @@
     <section class="panel">
       <div class="panel-head">
         <h2>About the heart model</h2>
-        <span class="note">UCI Heart Disease data: Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich</span>
+        <span class="note">UCI Heart Disease data (Cleveland Clinic, Hungarian Institute of Cardiology, VA Long Beach, University Hospital Zürich) plus 1,000 patients from a multispecialty hospital in India (Mendeley Cardiovascular Disease Dataset)</span>
       </div>
       <div class="stats" id="stats"></div>
       <div class="two">
@@ -207,7 +277,7 @@
           <div id="explore" class="explore"></div>
         </div>
       </div>
-      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Missing values (common outside Cleveland) are filled with the training average, so anything you leave as Unknown counts as neutral. Everyone in this dataset was referred for heart testing, so 55% have disease. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
+      <p class="note">Trained with softmax (logistic) regression written from scratch in JavaScript, on a stratified 80/20 split with a fixed seed. Some hospitals did not record every test (no thallium scans or severity levels in the India data, for example). Missing values are filled with the training average, so anything you leave as Unknown counts as neutral. Adding the India hospital raised test accuracy from 81% to 88%. Everyone in this data was a hospital patient being checked for heart disease, so about 56% have it. Read the percentage as "among patients sent for testing who look like you", which is higher than the risk for the general public. If you think you are having a heart attack or stroke, call 911.</p>
     </section>
 
     <section class="panel">
@@ -280,6 +350,7 @@
           </div>
         </div>
         <div id="dLabs"></div>
+        <div class="factors" id="dSym"></div>
         <div class="factors" id="dFactors"></div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <h3>What you can do</h3>

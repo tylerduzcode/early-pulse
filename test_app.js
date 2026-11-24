@@ -3,7 +3,7 @@
 // Usage: node test_app.js [seed]
 const fs = require("fs"), vm = require("vm");
 const html = fs.readFileSync(__dirname + "/early-pulse.html", "utf8");
-const csv = fs.readFileSync(__dirname + "/data/heart.csv", "utf8");
+const csv = fs.readFileSync(__dirname + "/data/heart-combined.csv", "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
 // Minimal fake browser so the page script can load outside a browser

@@ -87,7 +87,8 @@ function setGauge(id, frac, tone){
   arc.setAttribute("stroke", tone==="ok"?"var(--ok)":tone==="warn"?"var(--warn)":tone==="bad"?"var(--bad)":"var(--accent)");
 }
 
-const SEVCOL = n => n===0?"var(--ok)":n===1?"var(--warn)":"var(--bad)";
+const SEVCOL = n => n.num===0?"var(--ok)":(n.num===1 && n.sevKnown)?"var(--warn)":"var(--bad)";
+const SEVTXT = n => n.num===0?"no disease":n.sevKnown?`disease level ${n.num}`:"disease (severity not recorded)";
 
 function render(){
   const r = readForm();
@@ -111,7 +112,7 @@ function render(){
     $("sevLine").textContent = `Predicted level: none ${(pr.sev[0]*100).toFixed(0)}% · mild ${(pr.sev[1]*100).toFixed(0)}% · moderate–severe ${(pr.sev[2]*100).toFixed(0)}%`;
     $("factors").innerHTML = barRows(pr.contrib.map(c=>[c.label,c.v]), "What the trained model is weighing", "Learned from the data. Red pushes toward heart disease, green away (log-odds). Unknown fields count as average.");
     const nb=pr.neighbours, sick=nb.filter(n=>n.num>0).length;
-    $("dots").innerHTML = nb.map(n=>`<span style="background:${SEVCOL(n.num)}" title="${n.age} y ${n.sex}, ${n.dataset}, level ${n.num}"></span>`).join("");
+    $("dots").innerHTML = nb.map(n=>`<span style="background:${SEVCOL(n)}" title="${n.age} y ${n.sex}, ${n.dataset}: ${SEVTXT(n)}"></span>`).join("");
     $("dotsNote").textContent = `${sick} of 15 patients most like you had heart disease on angiography (k-nearest neighbours).`;
   }
   $("life").innerHTML = barRows(lifestyle(r), "Habits & genetics (not in the dataset)", "These factors aren't in the UCI data, so their weights are set by hand from published risk research rather than learned.");
@@ -154,7 +155,7 @@ function renderResearch(id, sym){
       <div><h3>How it's diagnosed</h3><ul>${C.tests.map(x=>`<li>${x}</li>`).join("")}</ul></div>
       <div><h3>If you live far from care</h3><p>${C.rural}</p></div>
     </div>
-    ${C.data && MODEL ? `<p class="note">This is the condition the heart model was trained on. See "Explore the data" below for how each factor relates to it in the 920 patients.</p>`:""}
+    ${C.data && MODEL ? `<p class="note">This is the condition the heart model was trained on. See "Explore the data" below for how each factor relates to it in the 1,920 patients.</p>`:""}
     <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3>
       <div class="sources">
         <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${enc(C.q)}" target="_blank" rel="noopener">MedlinePlus (patient guide)</a>
@@ -169,7 +170,7 @@ function renderResearch(id, sym){
 function renderModelCard(){
   const m=MODEL.metrics, pc=v=>(v*100).toFixed(0)+"%";
   $("stats").innerHTML = [
-    [m.nAll,"patients from 4 hospitals"],[pc(m.accuracy),`accuracy on ${m.nTest} held-out patients`],[m.auc.toFixed(2),"ROC AUC (1.0 = perfect)"],
+    [m.nAll.toLocaleString(),"patients from 5 hospitals in 4 countries"],[pc(m.accuracy),`accuracy on ${m.nTest} held-out patients`],[m.auc.toFixed(2),"ROC AUC (1.0 = perfect)"],
     [pc(m.sensitivity),"of sick patients caught (sensitivity)"],[pc(m.specificity),"of healthy patients cleared (specificity)"],[pc(m.sevAccuracy),`severity level accuracy (guessing: ${pc(m.majorityBaseline)})`],
   ].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
   $("learned").innerHTML = barRows(MODEL.weights.slice(0,10).map(w=>[w.label,w.w]), "Strongest learned weights", "Per one standard deviation of each input. These are what the model learned on its own from the training patients.");
@@ -246,7 +247,7 @@ function startHeart(){
   if(heartStarted) return; heartStarted = true;
   if(!heartHist.length){ heartHist=sample(); isExample=true; }
   render();
-  fetch("data/heart.csv").then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(text=>{
+  fetch("data/heart-combined.csv").then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(text=>{
     setTimeout(()=>{
       MODEL = ML.train(text);
       if(isExample) heartHist=sample();
@@ -255,7 +256,7 @@ function startHeart(){
   }).catch(()=>{
     $("riskNum").textContent="–"; $("riskPill").textContent="Training data didn't load"; $("riskPill").className="pill warn";
     $("sevLine").textContent="Reload to try again. Emergency alerts and the symptom matcher still work.";
-    $("stats").innerHTML=`<p class="note">The dataset file (data/heart.csv) could not be loaded, so the model is not trained.</p>`;
+    $("stats").innerHTML=`<p class="note">The dataset file (data/heart-combined.csv) could not be loaded, so the model is not trained.</p>`;
   });
 }
 

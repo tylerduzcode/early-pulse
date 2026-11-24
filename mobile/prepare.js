@@ -18,7 +18,12 @@ ${body}
 </body>
 </html>
 `;
-fs.mkdirSync(path.join(__dirname, "www", "data"), { recursive: true });
-fs.writeFileSync(path.join(__dirname, "www", "index.html"), page);
-fs.copyFileSync(path.join(root, "data", "heart.csv"), path.join(__dirname, "www", "data", "heart.csv"));
-console.log("www/ updated");
+const www = path.join(__dirname, "www");
+fs.rmSync(path.join(www, "data", "heart.csv"), { force: true });            // replaced by heart-combined.csv
+fs.mkdirSync(path.join(www, "data"), { recursive: true });
+fs.mkdirSync(path.join(www, "samples"), { recursive: true });
+fs.writeFileSync(path.join(www, "index.html"), page);
+// Files the app loads at runtime, so every check works offline
+const assets = ["data/heart-combined.csv", "lung-model.json", "lung-weights.json", ...fs.readdirSync(path.join(root, "samples")).map(f => "samples/" + f)];
+for (const a of assets) fs.copyFileSync(path.join(root, a), path.join(www, a));
+console.log(`www/ updated (${assets.length} data files)`);

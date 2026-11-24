@@ -1,0 +1,58 @@
+  <!-- ============ PARKINSON'S CHECK (early signs) ============ -->
+  <section id="view-parkinsons" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="pform" novalidate>
+        <h2>Parkinson's early-signs check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="p_age" type="number" min="18" max="110" value="63"></label>
+            <label class="f">Shaking or tremor<select id="p_tremor"><option value="none">No shaking</option><option value="rest" selected>When my hand is resting in my lap</option><option value="action">When I use my hands (writing, holding a cup)</option><option value="both">Both</option></select></label>
+            <label class="f">How did changes start?<select id="p_onset"><option value="gradual" selected>Slowly, over months</option><option value="sudden">Suddenly, over minutes to days</option><option value="none">No changes</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Movement signs</h3>
+          <div class="chks" id="pMotorChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Other early signs (can start years before movement changes)</h3>
+          <div class="chks" id="pEarlyChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Things that can look like Parkinson's</h3>
+          <div class="chks" id="pMimicChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save Parkinson's check</button></div>
+        <p class="note" id="p_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="pAlert"></div>
+        <div class="factors" id="pFound"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What to do</h3><ul class="tips" id="pTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=parkinson%27s%20disease" target="_blank" rel="noopener">Parkinson's disease (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=essential%20tremor" target="_blank" rel="noopener">Essential tremor (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=prodromal%20parkinson%27s%20disease%20REM%20sleep%20behavior%20disorder" target="_blank" rel="noopener">Early signs research (PubMed)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=parkinson%27s%20voice%20dysphonia%20machine%20learning" target="_blank" rel="noopener">Voice and machine learning</a>
+          <a href="https://clinicaltrials.gov/search?cond=Parkinson%20Disease" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Parkinson's can only be diagnosed by a clinician, usually a neurologist, from an exam over time. This check helps you decide whether to ask about it. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>Can your voice detect Parkinson's?</h2><span class="note">Oxford Parkinson's Disease Detection Dataset: 195 voice recordings from 32 people</span></div>
+      <div class="stats" id="pStats"></div>
+      <div class="prose">
+        <p>Parkinson's often makes the voice softer, breathier and less steady, so researchers measure tiny wobbles in pitch (jitter) and loudness (shimmer) while someone holds an "ahhh". I trained a model on this data and tested it the strict way: every test left out a whole person, so the model never heard that voice before.</p>
+        <p>The result wasn't good enough to put in this app. Most recordings come from people with Parkinson's, so always answering "Parkinson's" already scores 75%. The model cleared only about half of healthy people, and a phone microphone can't reproduce the lab's measurements exactly. A voice test like this would worry many healthy people. Larger studies with thousands of voices are working on it.</p>
+        <p class="note">The lesson: a high accuracy number can hide a model that doesn't work. Always check who it was tested on, and how it does on each group.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your Parkinson's checks</h2><span class="note" id="pHistNote"></span></div>
+      <div class="tablewrap"><table id="pHistTable"></table></div>
+    </section>
+  </section>
+

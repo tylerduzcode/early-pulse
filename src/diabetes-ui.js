@@ -1,8 +1,15 @@
 /* ================= DIABETES CHECK (separate from the heart check) ================= */
 const DIAB_KEY = "earlypulse.diabetes.v1";
 let diabHist = loadList(DIAB_KEY);
-const DSYMPTOMS = [["thirst","Very thirsty"],["urine","Peeing more often"],["hunger","Hungry even after eating"],["vision","Blurry vision"],
-  ["sores","Cuts or sores that heal slowly"],["weight","Losing weight without trying"],["tingle","Tingling or numb hands or feet"],["tired","Very tired"]];
+// Symptoms from the Early Stage Diabetes Risk Prediction dataset; a model trained on it scores them (see EARLY_DIAB)
+const DSYMPTOMS = EARLY_DIAB.symptoms.filter(([k])=>k!=="obese");
+const CLASSIC = ["urine","thirst","weight","hunger","vision","sores"];
+// Symptom model: probability that this symptom pattern belongs to someone with diabetes (obesity comes from BMI)
+function symptomModel(d){
+  const r={ age:isFinite(d.age)?d.age:null, obese: d.bmi>=30?1:0, ...Object.fromEntries(DSYMPTOMS.map(([k])=>[k, d["s_"+k]?1:0])) };
+  let z=EARLY_DIAB.b; EARLY_DIAB.cols.forEach(c=>{ const v=r[c.f]; z+=c.w*((v==null?c.mean:v)-c.mean)/c.sd; });
+  return 1/(1+Math.exp(-z));
+}
 
 function readDiab(){
   const d={}; ["age","height","weight","hba1c","glucose"].forEach(k=>d[k]=num("d_"+k));
@@ -37,7 +44,7 @@ function labVerdict(d){
 
 function diabAlert(d, p){
   const bad=[], warn=[];
-  const nSym = DSYMPTOMS.filter(([k])=>d["s_"+k]).length;
+  const nSym = CLASSIC.filter(k=>d["s_"+k]).length;
   if(d.glucose<54) bad.push(`Glucose ${d.glucose} mg/dL is dangerously low. Take 15 g of fast sugar (juice, glucose tablets) now and recheck in 15 minutes. If confused or unable to swallow, call 911.`);
   else if(d.glucose<70) warn.push(`Glucose ${d.glucose} mg/dL is low. Take 15 g of fast sugar and recheck in 15 minutes.`);
   if(d.glucose>=300) bad.push(`Glucose ${d.glucose} mg/dL is very high. Vomiting, confusion or deep, fast breathing can mean diabetic ketoacidosis: call 911.`);
@@ -86,6 +93,11 @@ function renderDiab(){
   $("dAlert").innerHTML = bad.length ? `<div class="alert bad"><strong>Act now</strong><ul>${bad.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : warn.length ? `<div class="alert warn"><strong>Follow up soon</strong><ul>${warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : `<div class="alert ok"><strong>No urgent warning signs</strong><span>Recheck yearly, or sooner if symptoms appear.</span></div>`;
+  const anySym = DSYMPTOMS.some(([k])=>d["s_"+k]);
+  if(anySym){
+    const sp=symptomModel(d), m=EARLY_DIAB.metrics;
+    $("dSym").innerHTML = `<h3>Symptom model</h3><div class="erow"><span>Symptoms match diabetes</span><span class="bar"><i style="width:${(sp*100).toFixed(1)}%;background:${sp>=.5?"var(--bad)":"var(--accent-3)"}"></i></span><span class="v">${(sp*100).toFixed(0)}%</span></div><span class="note">A second model, trained on ${m.n} people at a diabetes hospital, scores only your symptoms. It was right for ${(m.accuracy*100).toFixed(0)}% of people it hadn't seen. Most people in that study had diabetes, so this number runs high; treat it as "do my symptoms look like diabetes", not your real chance.</span>`;
+  } else $("dSym").innerHTML = "";
   $("dTips").innerHTML = diabTips(d,p).map(x=>`<li>${x}</li>`).join("");
   renderDiabHistory();
   return {d,p};

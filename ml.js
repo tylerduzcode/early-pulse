@@ -27,7 +27,7 @@ const ML = (() => {
     const o={};
     NUM.forEach(k=>{ const v=parseFloat(r[k]); o[k]= (r[k]===""||!isFinite(v)||((k==="chol"||k==="trestbps")&&v===0)) ? null : v; });
     Object.keys(CAT).forEach(k=>{ o[k]= CAT[k].includes(r[k]) ? r[k] : null; });
-    o.num = parseInt(r.num,10); o.dataset=r.dataset;
+    o.num = parseInt(r.num,10); o.dataset=r.dataset; o.sevKnown = r.dataset!=="India";
     return o;
   }
 
@@ -98,18 +98,24 @@ const ML = (() => {
     const ybin=r=>r.num>0?1:0, ysev=r=>r.num===0?0:(r.num===1?1:2);
 
     const Wb=trainSoftmax(Xtr, tr.map(ybin), 2);
-    const Ws=trainSoftmax(Xtr, tr.map(ysev), 3);
+    // Severity (levels 0-4) is only recorded in the UCI hospitals, so the severity model learns from those rows
+    const trS=tr.map((r,i)=>[r,Xtr[i]]).filter(([r])=>r.sevKnown);
+    const Ws=trainSoftmax(trS.map(a=>a[1]), trS.map(a=>ysev(a[0])), 3);
 
     // Evaluate on held-out patients
     const pb=Xte.map(x=>predictRow(Wb,x)[1]), yb=te.map(ybin);
     let tp=0,tn=0,fp=0,fn=0; pb.forEach((p,i)=>{ const h=p>=0.5; if(h&&yb[i])tp++; else if(h)fp++; else if(yb[i])fn++; else tn++; });
-    const sevPred=Xte.map(x=>{ const p=predictRow(Ws,x); return p.indexOf(Math.max(...p)); });
-    const sevAcc=sevPred.filter((p,i)=>p===ysev(te[i])).length/te.length;
+    const teS=te.map((r,i)=>[r,Xte[i]]).filter(([r])=>r.sevKnown);
+    const sevAcc=teS.filter(([r,x])=>{ const p=predictRow(Ws,x); return p.indexOf(Math.max(...p))===ysev(r); }).length/teS.length;
+    const sevBase=Math.max(...[0,1,2].map(k=>teS.filter(([r])=>ysev(r)===k).length))/teS.length;
     const baseRate=yb.filter(Boolean).length/yb.length;
+    // Accuracy separately for each source, to check the model works on both populations
+    const bySource={}; te.forEach((r,i)=>{ const s=r.dataset==="India"?"India":"UCI"; (bySource[s]=bySource[s]||{n:0,ok:0}); bySource[s].n++; if((pb[i]>=0.5)===!!yb[i]) bySource[s].ok++; });
 
-    const metrics={ nTrain:tr.length, nTest:te.length, nAll:rows.length,
+    const metrics={ nTrain:tr.length, nTest:te.length, nAll:rows.length, nSources:new Set(rows.map(r=>r.dataset)).size,
       accuracy:(tp+tn)/te.length, auc:auc(pb,yb), sensitivity:tp/(tp+fn), specificity:tn/(tn+fp), tp,tn,fp,fn,
-      sevAccuracy:sevAcc, majorityBaseline:Math.max(baseRate,1-baseRate) };
+      sevAccuracy:sevAcc, majorityBaseline:sevBase, baseRate,
+      bySource:Object.fromEntries(Object.entries(bySource).map(([k,v])=>[k,{n:v.n,accuracy:v.ok/v.n}])) };
 
     const d=enc.cols.length;
     const weights=enc.cols.map((c,j)=>({label:c.label, w:Wb[1][j]-Wb[0][j]})).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w));

@@ -1,0 +1,9 @@
+{
+  "name": "early-pulse-training",
+  "private": true,
+  "description": "Training tools for the lung X-ray model",
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0"
+  }
+}

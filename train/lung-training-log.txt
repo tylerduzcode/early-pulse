@@ -1,0 +1,45 @@
+Training LungNet (137,349 weights) on 6045 images with 16 workers, batch 64
+epoch  1  train loss 1.547 acc 42.1%  |  val loss 1.030 acc 63.1%  (16s) *best
+epoch  2  train loss 1.127 acc 55.0%  |  val loss 0.864 acc 67.8%  (16s) *best
+epoch  3  train loss 0.985 acc 58.7%  |  val loss 0.766 acc 71.6%  (16s) *best
+epoch  4  train loss 0.877 acc 61.8%  |  val loss 0.700 acc 71.9%  (16s) *best
+epoch  5  train loss 0.821 acc 64.8%  |  val loss 0.665 acc 73.5%  (16s) *best
+epoch  6  train loss 0.757 acc 67.6%  |  val loss 0.624 acc 74.8%  (16s) *best
+epoch  7  train loss 0.700 acc 69.4%  |  val loss 0.586 acc 76.4%  (16s) *best
+epoch  8  train loss 0.693 acc 69.3%  |  val loss 0.569 acc 77.0%  (16s) *best
+epoch  9  train loss 0.671 acc 71.3%  |  val loss 0.552 acc 77.2%  (16s) *best
+epoch 10  train loss 0.645 acc 71.7%  |  val loss 0.545 acc 77.6%  (16s) *best
+epoch 11  train loss 0.606 acc 74.4%  |  val loss 0.533 acc 77.1%  (16s)
+epoch 12  train loss 0.603 acc 73.3%  |  val loss 0.544 acc 77.6%  (16s)
+epoch 13  train loss 0.575 acc 75.2%  |  val loss 0.506 acc 78.7%  (16s) *best
+epoch 14  train loss 0.587 acc 74.5%  |  val loss 0.504 acc 78.5%  (16s)
+epoch 15  train loss 0.573 acc 75.7%  |  val loss 0.506 acc 78.8%  (16s) *best
+epoch 16  train loss 0.561 acc 75.9%  |  val loss 0.495 acc 79.4%  (16s) *best
+epoch 17  train loss 0.556 acc 76.1%  |  val loss 0.501 acc 78.7%  (16s)
+epoch 18  train loss 0.543 acc 76.6%  |  val loss 0.489 acc 78.9%  (16s)
+epoch 19  train loss 0.534 acc 76.9%  |  val loss 0.487 acc 79.6%  (16s) *best
+epoch 20  train loss 0.528 acc 77.2%  |  val loss 0.489 acc 79.9%  (30s) *best
+epoch 21  train loss 0.526 acc 76.8%  |  val loss 0.485 acc 79.3%  (17s)
+epoch 22  train loss 0.518 acc 77.0%  |  val loss 0.486 acc 79.4%  (37s)
+epoch 23  train loss 0.514 acc 78.1%  |  val loss 0.480 acc 79.3%  (49s)
+epoch 24  train loss 0.512 acc 77.1%  |  val loss 0.477 acc 80.1%  (45s) *best
+epoch 25  train loss 0.513 acc 77.8%  |  val loss 0.482 acc 79.5%  (54s)
+epoch 26  train loss 0.508 acc 77.2%  |  val loss 0.482 acc 79.7%  (38s)
+epoch 27  train loss 0.499 acc 77.7%  |  val loss 0.478 acc 79.8%  (22s)
+epoch 28  train loss 0.497 acc 78.4%  |  val loss 0.473 acc 79.9%  (16s)
+epoch 29  train loss 0.512 acc 77.7%  |  val loss 0.475 acc 79.8%  (16s)
+epoch 30  train loss 0.500 acc 78.1%  |  val loss 0.478 acc 79.7%  (16s)
+Validation accuracy stopped improving; stopping early.
+
+Best epoch 24: validation 80.1%  |  TEST accuracy 81.0% on 2022 unseen X-rays
+  Bacterial Pneumonia  caught 67.7%  precision 68.9%  (n=403)
+  COVID-19             caught 88.4%  precision 91.8%  (n=404)
+  Normal               caught 89.1%  precision 86.3%  (n=404)
+  Tuberculosis         caught 96.1%  precision 93.3%  (n=408)
+  Viral Pneumonia      caught 63.3%  precision 63.7%  (n=403)
+Confusion matrix (rows = true, columns = predicted):
+  Bacterial Pn   273    5   18    1  106
+  COVID-19         3  357    8   24   12
+  Normal           6    9  360    3   26
+  Tuberculosis     0   10    5  392    1
+  Viral Pneumo   114    8   26    0  255

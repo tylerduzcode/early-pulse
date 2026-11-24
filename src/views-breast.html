@@ -1,0 +1,50 @@
+  <!-- ============ BREAST HEALTH CHECK ============ -->
+  <section id="view-breast" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="bform" novalidate>
+        <h2>Breast health check</h2>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="b_age" type="number" min="15" max="110" value="47"></label>
+            <label class="f">Sex at birth<select id="b_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+            <label class="f">Last mammogram<select id="b_mammo"><option value="never">Never</option><option value="recent" selected>Within the last 2 years</option><option value="old">More than 2 years ago</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Changes you've noticed (in either breast, chest or armpit)</h3>
+          <div class="chks" id="bSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Risk factors</h3>
+          <div class="chks" id="bRiskChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save breast check</button></div>
+        <p class="note" id="b_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="bAlert"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Screening for you</h3><ul class="tips" id="bScreen"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Good to know</h3><ul class="tips" id="bTips"></ul></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=breast%20cancer%20screening" target="_blank" rel="noopener">Screening (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=breast%20lumps" target="_blank" rel="noopener">Breast lumps (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=breast%20cancer%20fine%20needle%20aspiration%20machine%20learning" target="_blank" rel="noopener">AI and biopsies (PubMed)</a>
+          <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">Most breast lumps are not cancer, but every new lump should be checked by a clinician. This check helps you decide how soon. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>How labs use AI on biopsies</h2><span class="note">Wisconsin Diagnostic Breast Cancer data: 569 needle biopsies</span></div>
+      <div class="prose"><p>If a lump needs checking, a doctor may take a few cells with a thin needle. A computer then measures each cell nucleus in the microscope image: its size, texture, smoothness and shape. Cancer cells tend to have larger, rougher, more irregular nuclei. I trained a model on those 30 measurements. You can't measure these at home, so this part is a demo of how such tools help pathologists, not a test for you.</p></div>
+      <div class="stats" id="bStats"></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h3>Real biopsies the model never saw</h3><div class="tablewrap" id="bDemo"></div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your breast checks</h2><span class="note" id="bHistNote"></span></div>
+      <div class="tablewrap"><table id="bHistTable"></table></div>
+    </section>
+  </section>
+

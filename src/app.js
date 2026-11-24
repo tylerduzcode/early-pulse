@@ -1,6 +1,6 @@
-/* ================= Router: home picker / heart / diabetes ================= */
-const VIEWS = ["home","heart","diabetes"];
-let diabStarted = false;
+/* ================= Router: home picker and the separate checks ================= */
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -8,6 +8,10 @@ function route(){
   document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="heart") startHeart();
   if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
+  if(v==="lungs" && !lungStarted){ lungStarted=true; renderLung(); }
+  if(v==="xray") startXray();
+  if(v==="breast" && !breastStarted){ breastStarted=true; renderBreastCard(); renderBreast(); }
+  if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);

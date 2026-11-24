@@ -1,0 +1,146 @@
+  <!-- ============ LUNG DISEASE CHECK (symptoms) ============ -->
+  <section id="view-lungs" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><a class="back" href="#xray">Have a chest X-ray? Try the X-ray check →</a></div>
+    <div class="grid">
+      <form class="panel" id="lform" novalidate>
+        <h2>Lung disease check</h2>
+        <fieldset>
+          <h3>Readings (leave blank if you don't have them)</h3>
+          <div class="fields">
+            <label class="f">Blood oxygen <span class="u">SpO₂ %</span><input id="l_spo2" type="number" min="70" max="100" value="94"></label>
+            <label class="f">Temperature <span class="u">°F</span><input id="l_temp" type="number" step="0.1" min="90" max="110" value="101.2"></label>
+            <label class="f">Resting heart rate <span class="u">bpm</span><input id="l_hr" type="number" min="25" max="220" value="96"></label>
+            <label class="f">Breaths per minute <span class="u">count for 30 s, ×2</span><input id="l_rr" type="number" min="4" max="70"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="l_age" type="number" min="1" max="110" value="67"></label>
+            <label class="f">Smoking<select id="l_smoking"><option value="">Prefer not to say</option><option value="never">Never</option><option value="former" selected>Former</option><option value="current">Current (or vapes)</option></select></label>
+            <label class="f">Cough<select id="l_cough"><option value="none">No cough</option><option value="short" selected>Cough, less than 3 weeks</option><option value="long">Cough, 3 weeks or longer</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <h3>Symptoms</h3>
+          <div class="chks" id="lSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>Health history &amp; exposures</h3>
+          <div class="chks" id="lRiskChks"></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save lung check</button></div>
+        <p class="note" id="l_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="lAlert"></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3>Conditions that fit what you entered</h3>
+          <div class="conds" id="lConds"></div>
+          <p class="note">Naive Bayes ranking from symptom patterns described in medical references, adjusted for your readings and exposures. It shows what fits best among these conditions, not what you have.</p>
+        </div>
+        <p class="disclaim">This check doesn't diagnose you. It helps you decide how soon to get care. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel"><article class="research" id="lResearch" style="border:0;padding:0"></article></section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your lung checks</h2><span class="note" id="lHistNote"></span></div>
+      <div class="tablewrap"><table id="lHistTable"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ LUNG X-RAY CHECK (image model) ============ -->
+  <section id="view-xray" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><a class="back" href="#lungs">No X-ray? Use the lung disease check →</a></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Lung X-ray check</h2>
+        <label class="drop" id="xDrop">
+          <input id="xFile" type="file" accept="image/*">
+          <strong>Choose a chest X-ray image</strong>
+          <span class="note">or drag one here. JPEG or PNG of a front (PA/AP) chest X-ray. The image stays on your device.</span>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>Or try a sample from the test set</h3>
+          <div class="samples" id="xSamples"></div>
+          <p class="note">These five X-rays were held out from training, so the model has never seen them.</p>
+        </div>
+        <div class="xview" id="xView" hidden>
+          <figure><img id="xImg" alt="The chest X-ray you chose"><figcaption>Your image</figcaption></figure>
+          <figure><canvas id="xSmall" width="64" height="64" aria-label="The 64 by 64 grayscale version the model looks at"></canvas><figcaption>What the model sees (64×64)</figcaption></figure>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div id="xResult"><p class="note" id="xStatus">Loading the X-ray model…</p></div>
+        <p class="disclaim">A learning demo, not a radiologist. It only knows five patterns and can't see cancer, collapsed lung, fractures, heart problems or anything else. Never use it to rule something out. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the X-ray model</h2><span class="note">Lung Disease Dataset: 10,095 chest X-rays in 5 classes</span></div>
+      <div class="stats" id="xStats"></div>
+      <div class="two">
+        <div class="factors" id="xPerClass"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h3>Confusion matrix on test X-rays</h3><div class="tablewrap" id="xConf"></div><p class="note">Rows are the true diagnosis, columns are what the model said. The green diagonal is correct.</p></div>
+      </div>
+      <p class="note" id="xNotes">A convolutional neural network written from scratch in JavaScript (no libraries) and trained on 20 CPU cores. It looks at a 64×64 grayscale copy of the X-ray through three layers of 3×3 filters that learn edges, textures and cloudy patches, then two dense layers that combine them into a decision. It trained on about 6,000 X-rays, the best version was picked on 2,000 validation X-rays, and the scores above come from 2,000 test X-rays it never saw. Caution: the images in public datasets like this one come from different hospitals and collections, so part of what the model learns may be differences between the sources rather than the disease itself. Results on X-rays from other hospitals would likely be worse.</p>
+    </section>
+  </section>
+
+  <!-- ============ WHEN TO SEE A DOCTOR (purpose) ============ -->
+  <section id="view-about" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <section class="panel">
+      <h2>What Early Pulse is for</h2>
+      <div class="prose">
+        <p>My grandmother ignored early heart attack symptoms, and the nearest hospital was hours away. Early Pulse exists for people in her situation: to help you <strong>understand your numbers and symptoms, notice warning signs early, and know when it's time to see a doctor</strong>.</p>
+        <p><strong>Early Pulse does not diagnose you.</strong> Only a clinician who can examine you, order tests and know your history can tell you what you have. Every percentage in this app comes from a model trained on a limited set of patients, and every model is wrong some of the time, in both directions.</p>
+        <ul>
+          <li>Never delay care because a check says your risk is low. If you feel something is wrong, get help.</li>
+          <li>Never start, stop or change a medicine because of this app.</li>
+          <li>A "high" result is a reason to get checked, not proof that you are sick.</li>
+          <li>Your entries and images stay on your device. Nothing is sent anywhere.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>How soon should I get care?</h2>
+      <div class="levels">
+        <div class="level l1"><h3>Call 911 now</h3><ul>
+          <li>Chest pain or pressure, especially with sweating, nausea, or pain in the arm, jaw or back</li>
+          <li>Face drooping, arm weakness, slurred speech (stroke)</li>
+          <li>Severe trouble breathing, blue lips, or oxygen below 90%</li>
+          <li>Confusion, fainting, or coughing up more than a little blood</li>
+          <li>Blood sugar below 54 with confusion, or above 300 with vomiting</li>
+        </ul><p class="note">Don't drive yourself. If you live far from a hospital, call sooner, not later.</p></div>
+        <div class="level l2"><h3>See a clinician today</h3><ul>
+          <li>Shortness of breath that is new or getting worse</li>
+          <li>Oxygen 90–93%, or fever of 102°F or more with cough</li>
+          <li>Racing or irregular heartbeat, fainting spells</li>
+          <li>Blood pressure 180/120 or higher without other symptoms</li>
+          <li>Fatigue with sweating or nausea that isn't explained (a quiet heart attack sign)</li>
+        </ul></div>
+        <div class="level l3"><h3>Make an appointment soon</h3><ul>
+          <li>Cough lasting 3 weeks or more, night sweats, or weight loss without trying (ask about TB)</li>
+          <li>A check showing elevated or high risk</li>
+          <li>Lab results in the prediabetes or diabetes range</li>
+          <li>Thirst, frequent peeing and blurry vision</li>
+          <li>Blood pressure regularly above 130/80</li>
+        </ul></div>
+        <div class="level l4"><h3>Keep monitoring</h3><ul>
+          <li>No warning signs and low risk</li>
+          <li>Keep logging readings so changes from your normal stand out</li>
+          <li>Get yearly check-ups and screening tests for your age</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Getting the most from a visit</h2>
+      <div class="prose"><ul>
+        <li>Bring your saved readings from each check, with dates.</li>
+        <li>Write down when each symptom started and what makes it better or worse.</li>
+        <li>Bring a list of your medicines and supplements.</li>
+        <li>If the drive is long, ask whether a telehealth visit, nurse line or local clinic can start your care.</li>
+        <li>Ask: "What could this be? What test would tell us? What should make me come back sooner?"</li>
+      </ul></div>
+    </section>
+  </section>

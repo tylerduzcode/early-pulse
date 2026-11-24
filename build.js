@@ -1,14 +1,24 @@
-// Builds early-pulse.html from the files in src/ plus ml.js, diabetes.js and the trained diabetes weights.
-//   src/head.html       title, fonts, styles
-//   src/views.html      markup: home picker, heart check, diabetes check
-//   src/prelude.js      shared helpers
-//   src/conditions.js   symptom knowledge base (heart check)
-//   src/heart.js        heart check logic
-//   src/diabetes-ui.js  diabetes check logic
-//   src/app.js          switches between the checks
+// Builds early-pulse.html from the files in src/ plus the model code and trained weights.
+//   src/head.html        title, fonts, styles
+//   src/views.html       home picker, heart check, diabetes check
+//   src/views-lungs.html lung disease check, lung X-ray check, "when to see a doctor"
+//   src/prelude.js       shared helpers
+//   src/conditions.js    symptom knowledge base (heart check)
+//   src/heart.js, src/diabetes-ui.js, src/lung-ui.js   logic for each check
+//   src/views-parkinsons.html, src/parkinsons-ui.js   Parkinson's early-signs check
+//   src/app.js           switches between the checks
+// Files the page loads at runtime (publish them next to the page): data/heart-combined.csv,
+// lung-model.json, lung-weights.json (generated from lung-model.bin), samples/*.jpg
 const fs=require("fs"), p=f=>fs.readFileSync(__dirname+"/"+f,"utf8");
+// The X-ray weights ship as base64 inside JSON (artifact hosting and fetch() handle JSON everywhere)
+fs.writeFileSync(__dirname+"/lung-weights.json", JSON.stringify({ note:"LungNet weights, little-endian float32, see lungnet.js", float32_base64: fs.readFileSync(__dirname+"/lung-model.bin").toString("base64") }));
 const strip=s=>s.replace(/if \(typeof module[^\n]*\n?/,"");
 const m=JSON.parse(p("diabetes-model.json"));
-const models = strip(p("ml.js")) + "\n" + strip(p("diabetes.js")) + "\nconst DIAB_MODEL=" + JSON.stringify({screen:m.screen,full:m.full}) + ";\n";
-const app = ["src/prelude.js","src/conditions.js","src/heart.js","src/diabetes-ui.js","src/app.js"].map(p).join("\n");
-fs.writeFileSync(__dirname+"/early-pulse.html", p("src/head.html") + "\n" + p("src/views.html") + "\n<script>\n" + models + "</script>\n<script>\n" + app + "</script>\n");
+const models = strip(p("ml.js")) + "\n" + strip(p("diabetes.js")) + "\nconst DIAB_MODEL=" + JSON.stringify({screen:m.screen,full:m.full}) + ";\n" + strip(p("lungnet.js")) + "\n";
+const pk=JSON.parse(p("parkinsons-model.json"));
+const ed=JSON.parse(p("early-diabetes-model.json"));
+const bm=JSON.parse(p("breast-model.json"));
+const parkMeta = "const EARLY_DIAB=" + JSON.stringify({metrics:ed.metrics, symptoms:ed.symptoms, cols:ed.cols, b:ed.b}) + ";\n" + "const BREAST_META=" + JSON.stringify({n:bm.n, nTest:bm.nTest, cvAccuracy:bm.cvAccuracy, test:bm.test, demo:bm.demo}) + ";" + "const PARK_META=" + JSON.stringify({appFeatures:pk.appFeatures, allFeatures:pk.allFeatures}) + ";\n";
+const views = p("src/views.html").replace(/<\/div>\s*$/, () => p("src/views-lungs.html") + p("src/views-parkinsons.html") + p("src/views-breast.html") + "</div>\n");
+const app = ["src/prelude.js","src/conditions.js","src/heart.js","src/diabetes-ui.js","src/lung-ui.js","src/parkinsons-ui.js","src/breast-ui.js","src/app.js"].map(p).join("\n");
+fs.writeFileSync(__dirname+"/early-pulse.html", p("src/head.html") + "\n" + views + "\n<script>\n" + models + parkMeta + "</script>\n<script>\n" + app + "</script>\n");
