@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 require(path.join(root, "build.js"));            // rebuild early-pulse.html from early-pulse.src.html + ml.js
-const body = fs.readFileSync(path.join(root, "early-pulse.html"), "utf8");
+const body = fs.readFileSync(path.join(root, "early-pulse.html"), "utf8").replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>', '<script src="leaflet.js"></script>');
 const page = `<!doctype html>
 <html lang="en">
 <head>
@@ -26,4 +26,5 @@ fs.writeFileSync(path.join(www, "index.html"), page);
 // Files the app loads at runtime, so every check works offline
 const assets = ["data/heart-combined.csv", "data/er-locations.json", "lung-model.json", "lung-weights.json", ...fs.readdirSync(path.join(root, "samples")).map(f => "samples/" + f)];
 for (const a of assets) fs.copyFileSync(path.join(root, a), path.join(www, a));
+fs.copyFileSync(path.join(__dirname, "node_modules", "leaflet", "dist", "leaflet.js"), path.join(www, "leaflet.js"));   // offline map library
 console.log(`www/ updated (${assets.length} data files)`);

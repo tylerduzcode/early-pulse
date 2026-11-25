@@ -221,6 +221,8 @@ function erShow(pt, label){
       <span class="note" style="grid-column:1/-1">${h[9]?'<strong style="color:var(--warn)">Emergency services not listed in federal data: call before going.</strong> ':''}${esc(ER.types[h[6]])} · ${esc(h[2])}, ${esc(h[3])} · about ${mins} min drive (estimate) · <span style="font-family:var(--mono)">${esc(h[5])}</span></span>
       <span style="grid-column:1/-1"><a class="back" href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">Directions →</a></span></div>`; }).join("")
     + `<p class="note">Distances are straight-line from the center of ${esc(label)} to the hospital's ZIP code, so they're approximate. Drive times assume roads about 30% longer than a straight line at 40 mph. Check directions for the real time. From the CMS hospital list (hospitals that report offering emergency services) and Census ZIP code data.</p>`;
+  top.forEach((x,i)=>x.rank=i+1);
+  erDrawMap(pt, label, list);
   const nearest=top[0], mins=Math.max(2,Math.round(nearest.d*ROAD_FACTOR/AVG_MPH*60));
   $("dt_min").value=mins; $("dt_miles").value=""; renderDistance();
   $("er_status").textContent=`Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.${unv?` ${unv.h[0]} is closer, but federal data doesn't list emergency services there: call ${unv.h[5]} to check, and if it does have an ER, enter its drive time above.`:""}`;
@@ -243,3 +245,67 @@ function erGeo(){
 $("er_find").addEventListener("click",erFind);
 $("er_zip").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); erFind(); } });
 $("er_geo").addEventListener("click",erGeo);
+
+/* ---------- Map of nearby emergency rooms (Leaflet). Offline by default; street tiles only if the person asks. ---------- */
+let erMap=null, erLayer=null, erBase=null, erStreet=null, erStreetOn=false, erGrid=null, erLast=null;
+const MILE=1609.34;
+const ERCOL = () => { const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  return { A:v("--bad"), C:v("--warn"), R:v("--accent-2"), K:v("--ribbon"), V:v("--accent-3"), U:v("--muted"), you:v("--accent"), dot:v("--muted"), ring:erStreetOn?"#344262":v("--accent") }; };   // dark rings on light street tiles
+// Offline base map: every Census ZIP code point drawn as a faint dot, so towns and cities show where people live
+function erDotLayer(){
+  if(!erGrid){ erGrid=new Map(); for(const [z,[a,b]] of ERZIP){ const k=Math.floor(a)+","+Math.floor(b); if(!erGrid.has(k)) erGrid.set(k,[]); erGrid.get(k).push([a,b]); } }
+  const Dots = L.GridLayer.extend({ createTile(coords){
+    const t=document.createElement("canvas"), size=this.getTileSize(); t.width=size.x; t.height=size.y;
+    const ctx=t.getContext("2d"), nw=this._map.unproject(coords.scaleBy(size),coords.z), se=this._map.unproject(coords.scaleBy(size).add(size),coords.z);
+    const c=ERCOL(); ctx.fillStyle=c.dot; ctx.globalAlpha=.45; const r=coords.z<7?1:coords.z<10?1.6:2.4;
+    for(let la=Math.floor(se.lat); la<=Math.floor(nw.lat); la++) for(let lo=Math.floor(nw.lng); lo<=Math.floor(se.lng); lo++){
+      const pts=erGrid.get(la+","+lo); if(!pts) continue;
+      for(const [a,b] of pts){ const p=this._map.project([a,b],coords.z).subtract(coords.scaleBy(size)); if(p.x<-3||p.y<-3||p.x>size.x+3||p.y>size.y+3) continue; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.283); ctx.fill(); }
+    }
+    return t; } });
+  return new Dots({ attribution:"ZIP code points: US Census Bureau" });
+}
+function erDrawMap(pt, label, list){
+  $("er_mapwrap").hidden=false;
+  if(typeof L==="undefined"){ $("er_map").innerHTML='<p class="note" style="padding:12px">The map library didn&#39;t load. The list below still works.</p>'; return; }
+  if(!erMap){
+    erMap=L.map("er_map",{ zoomControl:true, attributionControl:true, preferCanvas:true });
+    erBase=erDotLayer().addTo(erMap); erLayer=L.layerGroup().addTo(erMap);
+  }
+  erLast={pt,label,list};
+  setTimeout(()=>erMap.invalidateSize(),0);
+  const c=ERCOL(); erLayer.clearLayers();
+  // radius rings at 10, 25 and 50 miles
+  [10,25,50].forEach(mi=>{ L.circle(pt,{radius:mi*MILE, color:c.ring, weight:1.5, dashArray:"5 6", fill:mi===10, fillOpacity:.05, interactive:false}).addTo(erLayer);
+    L.tooltip({permanent:true, direction:"top", className:"ring-label"}).setLatLng([pt[0]+mi/69.05, pt[1]]).setContent(mi+" mi").addTo(erLayer); });
+  // hospitals within 75 miles, plus the nearest three wherever they are
+  const near=list.filter(x=>x.d<=75 || x.rank);
+  near.slice().reverse().forEach(x=>{ const h=x.h, col=h[9]?c.U:(c[h[6]]||c.A), mins=Math.max(2,Math.round(x.d*ROAD_FACTOR/AVG_MPH*60));
+    const dest=encodeURIComponent(h[0]+", "+h[1]+", "+h[2]+", "+h[3]+" "+h[4]);
+    const m=L.circleMarker([h[7],h[8]],{ radius:x.rank?9:5.5, color:"#ffffff", weight:x.rank?2.5:1.5, fillColor:col, fillOpacity:h[9]?.45:.95, dashArray:h[9]?"2 3":null })
+      .bindPopup("<strong>"+esc(h[0])+"</strong><br>"+esc(ER.types[h[6]])+(h[9]?"<br><em>Emergency services not listed in federal data: call first.</em>":"")+"<br>"+esc(h[2])+", "+esc(h[3])+" · "+(x.d<1?"under 1":x.d.toFixed(0))+" mi straight line · about "+mins+" min<br>"+esc(h[5])+'<br><a href="https://www.google.com/maps/dir/?api=1&destination='+dest+'" target="_blank" rel="noopener">Directions →</a>').addTo(erLayer);
+    if(x.rank) m.bindTooltip(String(x.rank),{permanent:true, direction:"right", className:"rank-label", offset:[8,0]});
+  });
+  // you
+  L.circleMarker(pt,{radius:8, color:"#ffffff", weight:3, fillColor:c.you, fillOpacity:1}).bindPopup(esc(label==="your location"?"You are here (approximate)":"Center of "+label)).addTo(erLayer);
+  // fit the view: at least the 25-mile ring, plus the nearest three
+  const b=L.latLng(pt).toBounds(50*MILE);
+  list.filter(x=>x.rank).forEach(x=>b.extend([x.h[7],x.h[8]]));
+  erMap.fitBounds(b,{padding:[18,18], maxZoom:11});
+  const cnt=mi=>list.filter(x=>x.d<=mi&&!x.h[9]).length;
+  $("er_legend").innerHTML=[["A","Hospital"],["C","Critical Access"],["R","Rural Emergency"],["K","Children's"],["V","VA"],["U","Not listed: call first"]].map(([k,t])=>'<span><i style="background:'+c[k]+'"></i>'+t+"</span>").join("")+'<span><i style="background:'+c.you+'"></i>You</span>';
+  $("er_mapnote").textContent="Confirmed emergency rooms within 10 miles: "+cnt(10)+" · 25 miles: "+cnt(25)+" · 50 miles: "+cnt(50)+". Numbers 1–3 mark the nearest. Tap a dot for details. Rings show straight-line distance; roads are longer."
+    + (erStreetOn?" Street map: © OpenStreetMap contributors.":" Offline map: each faint dot is a ZIP code area, so clusters are towns.");
+}
+function erToggleStreet(){
+  if(!erMap || typeof L==="undefined") return;
+  if(erStreetOn){ if(erStreet) erMap.removeLayer(erStreet); erStreetOn=false; $("er_street").textContent="Show street map"; if(erBase) erBase.addTo(erMap); $("er_map").classList.remove("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list); return; }
+  let errors=0;
+  erStreet=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{ maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
+  erStreet.on("tileerror",()=>{ if(++errors===3){ erMap.removeLayer(erStreet); erStreetOn=false; $("er_street").textContent="Show street map"; if(erBase) erBase.addTo(erMap); $("er_map").classList.remove("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
+    $("er_mapnote").textContent="Street map images couldn't load here (this page blocks outside images, or you're offline). The offline map is shown instead; the phone app can load street maps when online."; } });
+  erStreet.addTo(erMap); erStreet.bringToBack(); erStreetOn=true; $("er_street").textContent="Show offline map";
+  if(erBase) erMap.removeLayer(erBase); $("er_map").classList.add("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
+  $("er_mapnote").textContent="Street map loaded from OpenStreetMap: their servers see which map area you view (not your ZIP code or results). Tap a dot for details. © OpenStreetMap contributors.";
+}
+$("er_street").addEventListener("click",erToggleStreet);

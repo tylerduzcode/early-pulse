@@ -15,7 +15,7 @@ Two information pages:
 - **Distance to care**: how much earlier to act depending on drive time to an emergency room, plus an offline
   nearest-ER finder (ZIP code or device location) built from the CMS Hospital General Information list (4,420
   emergency departments; Critical Access Hospitals always included, unlisted ERs flagged) and Census 2025 ZIP
-  code points (`train/prepare_er_data.js`). The symptom checker uses the saved drive time in its advice.
+  code points (`train/prepare_er_data.js`). Results show on a map (Leaflet 1.9.4, BSD-2-Clause, license in `src/vendor/`) with 10/25/50-mile rings and color-coded hospitals. The default map is drawn offline from the Census ZIP points; an opt-in street map loads OpenStreetMap tiles, which lets OpenStreetMap see the map area viewed. The symptom checker uses the saved drive time in its advice.
 
 It also has ten separate checks:
 
