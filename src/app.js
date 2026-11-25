@@ -1,6 +1,6 @@
 /* ================= Router: home picker and the separate checks ================= */
-const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","about"];
-let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false;
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -14,6 +14,7 @@ function route(){
   if(v==="kidney" && !kidneyStarted){ kidneyStarted=true; renderKidneyCard(); renderKidney(); }
   if(v==="thyroid" && !thyStarted){ thyStarted=true; renderThyCard(); renderThy(); }
   if(v==="stroke" && !strokeStarted){ strokeStarted=true; renderStrokeCard(); renderStroke(); }
+  if(v==="bp" && !bpStarted){ bpStarted=true; renderBPCard(); renderBP(); }
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }

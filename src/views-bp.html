@@ -1,0 +1,72 @@
+  <!-- ============ BLOOD PRESSURE CHECK ============ -->
+  <section id="view-bp" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><button id="bp_clear" type="button">Clear BP history</button></div>
+    <div class="grid">
+      <form class="panel" id="bpform" novalidate>
+        <h2>Blood pressure check</h2>
+        <fieldset>
+          <h3>Your readings (take 2 or 3, a minute apart)</h3>
+          <div class="fields">
+            <label class="f">Reading 1 top <span class="u">systolic</span><input id="bp_s1" type="number" min="60" max="260" value="138"></label>
+            <label class="f">Reading 1 bottom <span class="u">diastolic</span><input id="bp_d1" type="number" min="30" max="160" value="88"></label>
+            <label class="f">Reading 2 top <span class="u">systolic</span><input id="bp_s2" type="number" min="60" max="260" value="134"></label>
+            <label class="f">Reading 2 bottom <span class="u">diastolic</span><input id="bp_d2" type="number" min="30" max="160" value="86"></label>
+            <label class="f">Reading 3 top <span class="u">optional</span><input id="bp_s3" type="number" min="60" max="260"></label>
+            <label class="f">Reading 3 bottom <span class="u">optional</span><input id="bp_d3" type="number" min="30" max="160"></label>
+          </div>
+          <p class="note">No cuff? Leave the readings blank and the model below estimates whether you're likely to have high blood pressure.</p>
+        </fieldset>
+        <fieldset>
+          <h3>Right now</h3>
+          <div class="chks" id="bpSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="bp_age" type="number" min="18" max="110" value="52"></label>
+            <label class="f">Sex at birth<select id="bp_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="bp_height" type="number" min="36" max="96" value="70"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="bp_weight" type="number" min="40" max="700" value="215"></label>
+            <label class="f">Resting heart rate <span class="u">bpm, optional</span><input id="bp_hr" type="number" min="30" max="200" value="82"></label>
+            <label class="f">Cigarettes per day <span class="u">0 if you don't smoke</span><input id="bp_cigs" type="number" min="0" max="100" value="0"></label>
+            <label class="f">Total cholesterol <span class="u">mg/dL, optional</span><input id="bp_chol" type="number" min="80" max="600"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, optional</span><input id="bp_gluc" type="number" min="40" max="500"></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="bp_diab"> Diabetes</label><label class="chk"><input type="checkbox" id="bp_meds"> Already take blood pressure medicine</label></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save these readings</button></div>
+        <p class="note" id="bp_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="bpAlert"></div>
+        <div id="bpCat"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" id="bparc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h3>Chance of high blood pressure (no reading needed)</h3><div class="big" id="bpNum">–</div><span class="pill" id="bpPill">–</span><span class="note" id="bpLine"></span></div>
+        </div>
+        <div class="factors" id="bpFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What lowers blood pressure (typical drop in the top number)</h3><div class="factors" id="bpLife"></div></div>
+        <details class="clin"><summary>How to measure accurately</summary><ul class="tips">
+          <li>Sit quietly for 5 minutes first, back supported, feet flat, legs uncrossed.</li>
+          <li>Rest your arm on a table at heart level. Put the cuff on bare skin.</li>
+          <li>No caffeine, exercise or smoking for 30 minutes before. Empty your bladder.</li>
+          <li>Don't talk. Take 2–3 readings a minute apart and use the average (this check does that for you).</li>
+          <li>Pharmacy machines are often free. Many libraries lend home cuffs.</li>
+        </ul></details>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=high%20blood%20pressure" target="_blank" rel="noopener">High blood pressure (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=DASH%20eating%20plan" target="_blank" rel="noopener">DASH eating plan (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=hypertension%20rural%20self-measured%20blood%20pressure" target="_blank" rel="noopener">Home monitoring research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Hypertension" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">High blood pressure is diagnosed from several readings on different days. This check helps you know when to act. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the blood pressure model</h2><span class="note">Framingham Heart Study data: 4,240 people</span></div>
+      <div class="stats" id="bpStats"></div>
+      <p class="note">The data's "high blood pressure" label is essentially a reading of 140/90 or higher, so a model that saw the readings would just relearn that rule. This model leaves the readings out and estimates high blood pressure from age, sex, BMI, smoking, diabetes, cholesterol, heart rate and glucose, so it can tell people who have never been measured whether to get checked. BMI and resting heart rate add real information beyond age. A second dataset you sent (hypertension_dataset.csv, 175,000 rows) was tested and left out: its labels are random, unrelated even to blood pressure itself.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your readings over time</h2><span class="note" id="bpHistNote"></span></div><div class="tablewrap"><table id="bpHistTable"></table></div></section>
+  </section>
+

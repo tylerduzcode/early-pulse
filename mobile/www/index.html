@@ -149,6 +149,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
 .pick.kidney .ico{background:var(--warn-soft)} .pick.kidney .ico svg path{stroke:var(--warn)}
 .pick.thyroid .ico{background:var(--accent-soft)} .pick.thyroid .ico svg path{stroke:var(--accent-2)}
 .pick.stroke .ico{background:var(--bad-soft)} .pick.stroke .ico svg path{stroke:var(--bad)}
+.pick.bp .ico{background:var(--peach)} .pick.bp .ico svg *{stroke:#9c4f26}
 .pick.park .ico{background:var(--peach)} .pick.park .ico svg path{stroke:#526281}
 .pick.xray .ico{background:var(--accent-soft)} .pick.xray .ico svg *{stroke:var(--accent-2)}
 .purpose{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;border:1px solid var(--accent-3)}
@@ -205,6 +206,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
     </div>
     <nav class="tabs" id="tabs" aria-label="Checks" hidden>
       <a href="#heart" data-view="heart">Heart</a>
+      <a href="#bp" data-view="bp">Blood pressure</a>
       <a href="#diabetes" data-view="diabetes">Diabetes</a>
       <a href="#lungs" data-view="lungs">Lungs</a>
       <a href="#xray" data-view="xray">X-ray</a>
@@ -231,6 +233,13 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
         <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
         <ul><li>Model trained on 1,920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
         <span class="go">Start heart check →</span>
+      </a>
+      <a class="pick bp" href="#bp">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="var(--accent)" stroke-width="1.7"/><path d="M12 13l3.5-3.5M12 3.5v2M6.5 7.5l1 1M17.5 7.5l-1 1" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h2>Blood pressure check</h2>
+        <p>Enter 2–3 cuff readings for your category and what to do. No cuff? A model estimates whether you should get checked.</p>
+        <ul><li>American Heart Association categories</li><li>Model trained on 4,240 Framingham Heart Study participants</li><li>Shows how much each lifestyle change helps</li></ul>
+        <span class="go">Start blood pressure check →</span>
       </a>
       <a class="pick diab" href="#diabetes">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg></span>
@@ -958,6 +967,78 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
     <section class="panel"><div class="panel-head"><h2>Your stroke checks</h2><span class="note" id="sHistNote"></span></div><div class="tablewrap"><table id="sHistTable"></table></div></section>
   </section>
 
+  <!-- ============ BLOOD PRESSURE CHECK ============ -->
+  <section id="view-bp" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a><button id="bp_clear" type="button">Clear BP history</button></div>
+    <div class="grid">
+      <form class="panel" id="bpform" novalidate>
+        <h2>Blood pressure check</h2>
+        <fieldset>
+          <h3>Your readings (take 2 or 3, a minute apart)</h3>
+          <div class="fields">
+            <label class="f">Reading 1 top <span class="u">systolic</span><input id="bp_s1" type="number" min="60" max="260" value="138"></label>
+            <label class="f">Reading 1 bottom <span class="u">diastolic</span><input id="bp_d1" type="number" min="30" max="160" value="88"></label>
+            <label class="f">Reading 2 top <span class="u">systolic</span><input id="bp_s2" type="number" min="60" max="260" value="134"></label>
+            <label class="f">Reading 2 bottom <span class="u">diastolic</span><input id="bp_d2" type="number" min="30" max="160" value="86"></label>
+            <label class="f">Reading 3 top <span class="u">optional</span><input id="bp_s3" type="number" min="60" max="260"></label>
+            <label class="f">Reading 3 bottom <span class="u">optional</span><input id="bp_d3" type="number" min="30" max="160"></label>
+          </div>
+          <p class="note">No cuff? Leave the readings blank and the model below estimates whether you're likely to have high blood pressure.</p>
+        </fieldset>
+        <fieldset>
+          <h3>Right now</h3>
+          <div class="chks" id="bpSymChks"></div>
+        </fieldset>
+        <fieldset>
+          <h3>About you</h3>
+          <div class="fields">
+            <label class="f">Age <span class="u">years</span><input id="bp_age" type="number" min="18" max="110" value="52"></label>
+            <label class="f">Sex at birth<select id="bp_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="bp_height" type="number" min="36" max="96" value="70"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="bp_weight" type="number" min="40" max="700" value="215"></label>
+            <label class="f">Resting heart rate <span class="u">bpm, optional</span><input id="bp_hr" type="number" min="30" max="200" value="82"></label>
+            <label class="f">Cigarettes per day <span class="u">0 if you don't smoke</span><input id="bp_cigs" type="number" min="0" max="100" value="0"></label>
+            <label class="f">Total cholesterol <span class="u">mg/dL, optional</span><input id="bp_chol" type="number" min="80" max="600"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, optional</span><input id="bp_gluc" type="number" min="40" max="500"></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="bp_diab"> Diabetes</label><label class="chk"><input type="checkbox" id="bp_meds"> Already take blood pressure medicine</label></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save these readings</button></div>
+        <p class="note" id="bp_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="bpAlert"></div>
+        <div id="bpCat"></div>
+        <div class="score">
+          <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" id="bparc" cx="66" cy="66" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 66 66)"/></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h3>Chance of high blood pressure (no reading needed)</h3><div class="big" id="bpNum">–</div><span class="pill" id="bpPill">–</span><span class="note" id="bpLine"></span></div>
+        </div>
+        <div class="factors" id="bpFactors"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What lowers blood pressure (typical drop in the top number)</h3><div class="factors" id="bpLife"></div></div>
+        <details class="clin"><summary>How to measure accurately</summary><ul class="tips">
+          <li>Sit quietly for 5 minutes first, back supported, feet flat, legs uncrossed.</li>
+          <li>Rest your arm on a table at heart level. Put the cuff on bare skin.</li>
+          <li>No caffeine, exercise or smoking for 30 minutes before. Empty your bladder.</li>
+          <li>Don't talk. Take 2–3 readings a minute apart and use the average (this check does that for you).</li>
+          <li>Pharmacy machines are often free. Many libraries lend home cuffs.</li>
+        </ul></details>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>Research further</h3><div class="sources">
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=high%20blood%20pressure" target="_blank" rel="noopener">High blood pressure (MedlinePlus)</a>
+          <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=DASH%20eating%20plan" target="_blank" rel="noopener">DASH eating plan (MedlinePlus)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=hypertension%20rural%20self-measured%20blood%20pressure" target="_blank" rel="noopener">Home monitoring research</a>
+          <a href="https://clinicaltrials.gov/search?cond=Hypertension" target="_blank" rel="noopener">Clinical trials</a>
+        </div></div>
+        <p class="disclaim">High blood pressure is diagnosed from several readings on different days. This check helps you know when to act. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>About the blood pressure model</h2><span class="note">Framingham Heart Study data: 4,240 people</span></div>
+      <div class="stats" id="bpStats"></div>
+      <p class="note">The data's "high blood pressure" label is essentially a reading of 140/90 or higher, so a model that saw the readings would just relearn that rule. This model leaves the readings out and estimates high blood pressure from age, sex, BMI, smoking, diabetes, cholesterol, heart rate and glucose, so it can tell people who have never been measured whether to get checked. BMI and resting heart rate add real information beyond age. A second dataset you sent (hypertension_dataset.csv, 175,000 rows) was tested and left out: its labels are random, unrelated even to blood pressure itself.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your readings over time</h2><span class="note" id="bpHistNote"></span></div><div class="tablewrap"><table id="bpHistTable"></table></div></section>
+  </section>
+
 </div>
 
 <script>
@@ -1319,7 +1400,7 @@ const LUNG = (() => {
 })();
 
 const EARLY_DIAB={"metrics":{"n":520,"nPos":320,"nTrain":416,"nTest":104,"cvAccuracy":0.8485576923076923,"accuracy":0.875,"sensitivity":0.875,"specificity":0.875},"symptoms":[["urine","Peeing much more than usual"],["thirst","Very thirsty"],["weight","Sudden weight loss"],["weak","Weakness"],["hunger","Very hungry even after eating"],["thrush","Genital yeast infection"],["vision","Blurry vision"],["itch","Itching"],["irritable","Irritable"],["sores","Cuts or sores heal slowly"],["paresis","Weakness in part of the body (e.g. legs)"],["stiff","Muscle stiffness"],["hairloss","Hair loss"],["obese","Obese (BMI 30+)"]],"cols":[{"f":"age","mean":48.19951923076923,"sd":12.166161290156056,"w":-0.20417312634915938},{"f":"urine","mean":0.5024038461538461,"sd":0.49999422149027567,"w":1.237612253430011},{"f":"thirst","mean":0.4423076923076923,"sd":0.496660445005575,"w":1.0541241322812318},{"f":"weight","mean":0.4254807692307692,"sd":0.49441569983725575,"w":0.42662922496283745},{"f":"weak","mean":0.5985576923076923,"sd":0.49019014809253747,"w":0.15791269318650053},{"f":"hunger","mean":0.45913461538461536,"sd":0.49832722215451714,"w":0.3227094025184289},{"f":"thrush","mean":0.2283653846153846,"sd":0.41977927024193507,"w":0.41632926539173615},{"f":"vision","mean":0.45913461538461536,"sd":0.4983272221545172,"w":0.39739430063696646},{"f":"itch","mean":0.5072115384615384,"sd":0.4999479910080836,"w":-0.5259994220377933},{"f":"irritable","mean":0.25,"sd":0.4330127018922193,"w":0.4663520340498197},{"f":"sores","mean":0.4543269230769231,"sd":0.49790960027336184,"w":-0.27137356659794526},{"f":"paresis","mean":0.43028846153846156,"sd":0.4951164523678513,"w":0.5431398135842824},{"f":"stiff","mean":0.3870192307692308,"sd":0.4870681120582871,"w":-0.19169030782468557},{"f":"hairloss","mean":0.3485576923076923,"sd":0.47651361726694347,"w":-0.3463392026306526},{"f":"obese","mean":0.17067307692307693,"sd":0.3762230425381832,"w":-0.25237880751680125}],"b":1.3998055393179707};
-const BREAST_META={"n":569,"nTest":113,"cvAccuracy":0.9736842105263158,"test":{"acc":0.9911504424778761,"sens":1,"spec":0.9859154929577465,"tp":42,"tn":70,"fp":1,"fn":0},"demo":[{"id":"926125","truth":"Cancer (malignant)","p":1,"show":{"mean radius":20.92,"mean texture":25.09,"worst area":1819,"worst concave points":0.2542,"worst smoothness":0.1407}},{"id":"85922302","truth":"Cancer (malignant)","p":0.9825,"show":{"mean radius":12.68,"mean texture":23.84,"worst area":888.3,"worst concave points":0.1716,"worst smoothness":0.1851}},{"id":"854002","truth":"Cancer (malignant)","p":0.9999,"show":{"mean radius":19.27,"mean texture":26.47,"worst area":1813,"worst concave points":0.1785,"worst smoothness":0.1509}},{"id":"894618","truth":"Cancer (malignant)","p":0.9932,"show":{"mean radius":20.16,"mean texture":19.66,"worst area":1657,"worst concave points":0.1425,"worst smoothness":0.1054}},{"id":"925236","truth":"Benign","p":0,"show":{"mean radius":9.423,"mean texture":27.88,"worst area":330.6,"worst concave points":0,"worst smoothness":0.1073}},{"id":"892604","truth":"Benign","p":0.0105,"show":{"mean radius":12.46,"mean texture":19.89,"worst area":551.3,"worst concave points":0.07625,"worst smoothness":0.105}},{"id":"859464","truth":"Benign","p":0.001,"show":{"mean radius":9.465,"mean texture":21.01,"worst area":330.7,"worst concave points":0.06517,"worst smoothness":0.1548}},{"id":"89511501","truth":"Benign","p":0.0031,"show":{"mean radius":12.2,"mean texture":15.21,"worst area":583.1,"worst concave points":0.05556,"worst smoothness":0.1256}}]};const KIDNEY_MODEL={"n":399,"screen":{"metrics":{"cvAccuracy":0.8840125391849529,"accuracy":0.9125,"sensitivity":0.86,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.03807138926148606},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.7657892871590987},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.8123791322045284},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.27798422761570263},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5520659860562672},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5455919921730169},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.4577002079088525}],"b":1.2897514190926247},"full":{"metrics":{"cvAccuracy":0.9843260188087775,"accuracy":1,"sensitivity":1,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.06850207970828666},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.42116030645435115},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.46807022072155324},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.12341800597819665},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.34346435460389524},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.30906131884315},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.18394326313006118},{"f":"creatinine","mean":0.5619861847370764,"sd":0.9404217056336687,"w":0.6265378529756874},{"f":"hemoglobin","mean":12.48892857142857,"sd":2.8770617939708085,"w":-0.8335436182979591},{"f":"urineProtein","mean":1.0387323943661972,"sd":1.3486742886397478,"w":0.5829376912698677},{"f":"urineSG","mean":1.0172084805653705,"sd":0.005730921535749339,"w":-0.9077948969494768},{"f":"glucose","mean":4.900415787637505,"sd":0.44239437302048207,"w":0.3381586980165536},{"f":"urea","mean":3.789759436676519,"sd":0.7023925629372422,"w":-0.008057447008025378}],"b":1.697039249111951}};const THY_MODEL={"classes":["Normal","Underactive (hypothyroid)","Overactive (hyperthyroid)"],"nTrain":2793,"nTest":967,"accuracy":0.9048603929679421,"recall":[0.8973774230330672,1,0.8947368421052632],"cols":[{"f":"age","mean":51.72411322106772,"sd":18.97171674499487,"w":[0.003610550180292335,-0.1204559690372668,0.11684541885697426]},{"f":"female","mean":0.67946328736489,"sd":0.46668289928835793,"w":[-0.11210092514086326,-0.049561005049329025,0.16166193019019245]},{"f":"onThyroxine","mean":0.11815252416756176,"sd":0.32278863858630136,"w":[0.6168282927394374,-0.6758004129616262,0.05897212022218799]},{"f":"onAntithyroid","mean":0.01217329036877909,"sd":0.10965902320546238,"w":[-0.07719017763895579,-0.1486424729882275,0.22583265062718333]},{"f":"pregnant","mean":0.013605442176870748,"sd":0.11584616575460094,"w":[0.06798041663125616,-0.13281815269570593,0.06483773606445022]},{"f":"surgery","mean":0.013963480128893663,"sd":0.11733925750396998,"w":[0.36115909589627265,-0.2514412362724471,-0.10971785962382524]},{"f":"goitre","mean":0.00895094880057286,"sd":0.09418508011432651,"w":[0.16882331634001446,-0.10063898149305431,-0.06818433484696046]},{"f":"logTSH","mean":0.058617203477340944,"sd":1.6933158956511483,"w":[-1.293642790061483,3.5577033847911577,-2.2640605947296746]},{"f":"T3","mean":2.0199275362318874,"sd":0.8203586471576941,"w":[-0.510486559739662,-0.6705486862845882,1.1810352460242508]},{"f":"TT4","mean":109.05611345343044,"sd":35.409648382041745,"w":[0.3904336555439236,-0.9878164598518625,0.5973828043079396]},{"f":"FTI","mean":110.82301841473179,"sd":32.87582532026917,"w":[-0.8627721851109672,-0.19529066175965487,1.0580628468706228]},{"f":"T4U","mean":0.9972251602564097,"sd":0.19334751149237756,"w":[-0.08537722075034691,0.5815478495028027,-0.4961706287524536]}],"b":[3.023633454870434,-1.7890590335553223,-1.2345744213151038]};const STROKE_MODEL={"metrics":{"n":5109,"nStroke":249,"baseRate":0.04873752201996477,"nTest":1022,"cvAUC":0.8416335794197324,"testAUC":0.8253909465020576,"ageOnlyAUC":0.8128600823045268,"atDouble":{"threshold":0.09747504403992954,"sensitivity":0.5,"specificity":0.8672839506172839,"flagged":0.1506849315068493},"at20":{"threshold":0.2,"sensitivity":0.08,"specificity":0.9753086419753086,"flagged":0.0273972602739726}},"ageBands":[{"lo":18,"hi":40,"n":1313,"observed":0.00456968773800457,"avgPred":0.013947219874988837},{"lo":40,"hi":50,"n":730,"observed":0.01643835616438356,"avgPred":0.02844224986753648},{"lo":50,"hi":60,"n":834,"observed":0.05755395683453238,"avgPred":0.049805475299063914},{"lo":60,"hi":70,"n":621,"observed":0.07568438003220612,"avgPred":0.08195661011943935},{"lo":70,"hi":120,"n":755,"observed":0.17748344370860927,"avgPred":0.14783627957116244}],"cols":[{"f":"age","mean":43.30735502813802,"sd":22.725249306294536,"w":1.0415564752813826},{"f":"female","mean":0.5830682652312209,"sd":0.49305137999146237,"w":-0.055598534119203895},{"f":"htn","mean":0.09640322975287496,"sd":0.2951434346992879,"w":0.10081100509807138},{"f":"hd","mean":0.0550526058233423,"sd":0.2280829156587674,"w":0.1403370119733362},{"f":"logGlucose","mean":4.591576017985427,"sd":0.3620038345031735,"w":0.1993710650689633},{"f":"bmi","mean":28.791154728524145,"sd":7.6864019996019675,"w":-0.05596103926590232},{"f":"smoke_former","mean":0.2502628811777077,"sd":0.4331643700517747,"w":0.08502272819353575},{"f":"smoke_current","mean":0.2148615492464073,"sd":0.41072626395427325,"w":0.0816799199233684}],"b":-3.5543355648780306};const PARK_META={"appFeatures":{"recAcc":0.6307692307692307,"sens":0.6802721088435374,"spec":0.4791666666666667,"personAcc":0.625,"nPeople":32},"allFeatures":{"recAcc":0.6974358974358974,"sens":0.7482993197278912,"spec":0.5416666666666666,"personAcc":0.75,"nPeople":32}};
+const BREAST_META={"n":569,"nTest":113,"cvAccuracy":0.9736842105263158,"test":{"acc":0.9911504424778761,"sens":1,"spec":0.9859154929577465,"tp":42,"tn":70,"fp":1,"fn":0},"demo":[{"id":"926125","truth":"Cancer (malignant)","p":1,"show":{"mean radius":20.92,"mean texture":25.09,"worst area":1819,"worst concave points":0.2542,"worst smoothness":0.1407}},{"id":"85922302","truth":"Cancer (malignant)","p":0.9825,"show":{"mean radius":12.68,"mean texture":23.84,"worst area":888.3,"worst concave points":0.1716,"worst smoothness":0.1851}},{"id":"854002","truth":"Cancer (malignant)","p":0.9999,"show":{"mean radius":19.27,"mean texture":26.47,"worst area":1813,"worst concave points":0.1785,"worst smoothness":0.1509}},{"id":"894618","truth":"Cancer (malignant)","p":0.9932,"show":{"mean radius":20.16,"mean texture":19.66,"worst area":1657,"worst concave points":0.1425,"worst smoothness":0.1054}},{"id":"925236","truth":"Benign","p":0,"show":{"mean radius":9.423,"mean texture":27.88,"worst area":330.6,"worst concave points":0,"worst smoothness":0.1073}},{"id":"892604","truth":"Benign","p":0.0105,"show":{"mean radius":12.46,"mean texture":19.89,"worst area":551.3,"worst concave points":0.07625,"worst smoothness":0.105}},{"id":"859464","truth":"Benign","p":0.001,"show":{"mean radius":9.465,"mean texture":21.01,"worst area":330.7,"worst concave points":0.06517,"worst smoothness":0.1548}},{"id":"89511501","truth":"Benign","p":0.0031,"show":{"mean radius":12.2,"mean texture":15.21,"worst area":583.1,"worst concave points":0.05556,"worst smoothness":0.1256}}]};const KIDNEY_MODEL={"n":399,"screen":{"metrics":{"cvAccuracy":0.8840125391849529,"accuracy":0.9125,"sensitivity":0.86,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.03807138926148606},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.7657892871590987},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.8123791322045284},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.27798422761570263},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5520659860562672},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.5455919921730169},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.4577002079088525}],"b":1.2897514190926247},"full":{"metrics":{"cvAccuracy":0.9843260188087775,"accuracy":1,"sensitivity":1,"specificity":1},"cols":[{"f":"age","mean":51.10576923076923,"sd":17.65984776622474,"w":-0.06850207970828666},{"f":"htn","mean":0.35962145110410093,"sd":0.47988942789967876,"w":0.42116030645435115},{"f":"dm","mean":0.3470031545741325,"sd":0.4760167699669116,"w":0.46807022072155324},{"f":"cad","mean":0.07886435331230283,"sd":0.26952693202894307,"w":0.12341800597819665},{"f":"poorAppetite","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.34346435460389524},{"f":"swelling","mean":0.20125786163522014,"sd":0.4009403132203597,"w":0.30906131884315},{"f":"anemia","mean":0.1540880503144654,"sd":0.3610331329182314,"w":0.18394326313006118},{"f":"creatinine","mean":0.5619861847370764,"sd":0.9404217056336687,"w":0.6265378529756874},{"f":"hemoglobin","mean":12.48892857142857,"sd":2.8770617939708085,"w":-0.8335436182979591},{"f":"urineProtein","mean":1.0387323943661972,"sd":1.3486742886397478,"w":0.5829376912698677},{"f":"urineSG","mean":1.0172084805653705,"sd":0.005730921535749339,"w":-0.9077948969494768},{"f":"glucose","mean":4.900415787637505,"sd":0.44239437302048207,"w":0.3381586980165536},{"f":"urea","mean":3.789759436676519,"sd":0.7023925629372422,"w":-0.008057447008025378}],"b":1.697039249111951}};const THY_MODEL={"classes":["Normal","Underactive (hypothyroid)","Overactive (hyperthyroid)"],"nTrain":2793,"nTest":967,"accuracy":0.9048603929679421,"recall":[0.8973774230330672,1,0.8947368421052632],"cols":[{"f":"age","mean":51.72411322106772,"sd":18.97171674499487,"w":[0.003610550180292335,-0.1204559690372668,0.11684541885697426]},{"f":"female","mean":0.67946328736489,"sd":0.46668289928835793,"w":[-0.11210092514086326,-0.049561005049329025,0.16166193019019245]},{"f":"onThyroxine","mean":0.11815252416756176,"sd":0.32278863858630136,"w":[0.6168282927394374,-0.6758004129616262,0.05897212022218799]},{"f":"onAntithyroid","mean":0.01217329036877909,"sd":0.10965902320546238,"w":[-0.07719017763895579,-0.1486424729882275,0.22583265062718333]},{"f":"pregnant","mean":0.013605442176870748,"sd":0.11584616575460094,"w":[0.06798041663125616,-0.13281815269570593,0.06483773606445022]},{"f":"surgery","mean":0.013963480128893663,"sd":0.11733925750396998,"w":[0.36115909589627265,-0.2514412362724471,-0.10971785962382524]},{"f":"goitre","mean":0.00895094880057286,"sd":0.09418508011432651,"w":[0.16882331634001446,-0.10063898149305431,-0.06818433484696046]},{"f":"logTSH","mean":0.058617203477340944,"sd":1.6933158956511483,"w":[-1.293642790061483,3.5577033847911577,-2.2640605947296746]},{"f":"T3","mean":2.0199275362318874,"sd":0.8203586471576941,"w":[-0.510486559739662,-0.6705486862845882,1.1810352460242508]},{"f":"TT4","mean":109.05611345343044,"sd":35.409648382041745,"w":[0.3904336555439236,-0.9878164598518625,0.5973828043079396]},{"f":"FTI","mean":110.82301841473179,"sd":32.87582532026917,"w":[-0.8627721851109672,-0.19529066175965487,1.0580628468706228]},{"f":"T4U","mean":0.9972251602564097,"sd":0.19334751149237756,"w":[-0.08537722075034691,0.5815478495028027,-0.4961706287524536]}],"b":[3.023633454870434,-1.7890590335553223,-1.2345744213151038]};const STROKE_MODEL={"metrics":{"n":5109,"nStroke":249,"baseRate":0.04873752201996477,"nTest":1022,"cvAUC":0.8416335794197324,"testAUC":0.8253909465020576,"ageOnlyAUC":0.8128600823045268,"atDouble":{"threshold":0.09747504403992954,"sensitivity":0.5,"specificity":0.8672839506172839,"flagged":0.1506849315068493},"at20":{"threshold":0.2,"sensitivity":0.08,"specificity":0.9753086419753086,"flagged":0.0273972602739726}},"ageBands":[{"lo":18,"hi":40,"n":1313,"observed":0.00456968773800457,"avgPred":0.013947219874988837},{"lo":40,"hi":50,"n":730,"observed":0.01643835616438356,"avgPred":0.02844224986753648},{"lo":50,"hi":60,"n":834,"observed":0.05755395683453238,"avgPred":0.049805475299063914},{"lo":60,"hi":70,"n":621,"observed":0.07568438003220612,"avgPred":0.08195661011943935},{"lo":70,"hi":120,"n":755,"observed":0.17748344370860927,"avgPred":0.14783627957116244}],"cols":[{"f":"age","mean":43.30735502813802,"sd":22.725249306294536,"w":1.0415564752813826},{"f":"female","mean":0.5830682652312209,"sd":0.49305137999146237,"w":-0.055598534119203895},{"f":"htn","mean":0.09640322975287496,"sd":0.2951434346992879,"w":0.10081100509807138},{"f":"hd","mean":0.0550526058233423,"sd":0.2280829156587674,"w":0.1403370119733362},{"f":"logGlucose","mean":4.591576017985427,"sd":0.3620038345031735,"w":0.1993710650689633},{"f":"bmi","mean":28.791154728524145,"sd":7.6864019996019675,"w":-0.05596103926590232},{"f":"smoke_former","mean":0.2502628811777077,"sd":0.4331643700517747,"w":0.08502272819353575},{"f":"smoke_current","mean":0.2148615492464073,"sd":0.41072626395427325,"w":0.0816799199233684}],"b":-3.5543355648780306};const BP_MODEL={"metrics":{"n":4240,"nHigh":1317,"baseRate":0.3106132075471698,"nTest":848,"cvAUC":0.7661671777074748,"testAUC":0.7397419648370219,"ageOnlyAUC":0.657879171947613,"accuracy":0.7063679245283019,"sensitivity":0.3041825095057034,"specificity":0.8871794871794871},"cols":[{"f":"age","mean":49.60465801886792,"sd":8.560117014554214,"w":0.6340415856794742},{"f":"male","mean":0.4215801886792453,"sd":0.49381204237281723,"w":0.08490888742037246},{"f":"smoker","mean":0.4896816037735849,"sd":0.49989351936117865,"w":-0.08404538000811901},{"f":"cigs","mean":8.8770783847981,"sd":11.842231766938486,"w":0.015690984537767794},{"f":"diabetes","mean":0.02653301886792453,"sd":0.16071408705424028,"w":0.036167661313637},{"f":"chol","mean":237.74813488510893,"sd":44.99844960969598,"w":0.1866710205787353},{"f":"bmi","mean":25.788084790987202,"sd":4.116567958916328,"w":0.6029151765003845},{"f":"hr","mean":75.8808611029195,"sd":12.009259524541946,"w":0.325633743600066},{"f":"logGlucose","mean":4.38180843925173,"sd":0.20529022334501468,"w":0.018336486890950382}],"b":-0.9740967953090075};const PARK_META={"appFeatures":{"recAcc":0.6307692307692307,"sens":0.6802721088435374,"spec":0.4791666666666667,"personAcc":0.625,"nPeople":32},"allFeatures":{"recAcc":0.6974358974358974,"sens":0.7482993197278912,"spec":0.5416666666666666,"personAcc":0.75,"nPeople":32}};
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -2493,9 +2574,86 @@ $("sform").addEventListener("submit",e=>{ e.preventDefault(); const {s,m,alert}=
   strokeHist.push(clean({date:fmtDate(new Date()), sbp:s.sbp, bmi:s.bmi, p:m.p, title:alert[1]}));
   $("s_saveMsg").textContent = saveList(STROKE_KEY, strokeHist) ? "Saved stroke check." : "Saved for this visit only. This browser is blocking storage."; renderStrokeHistory(); });
 
+/* ================= BLOOD PRESSURE CHECK ================= */
+const BP_KEY = "earlypulse.bp.v1";
+let bpHist = loadList(BP_KEY);
+const BPSYM = [["chest","Chest pain"],["breath","Short of breath"],["back","Back pain"],["numb","Numbness or weakness"],["vision","Change in vision"],["speech","Trouble speaking"],["headache","Severe headache"]];
+// AHA/ACC 2017 categories
+function bpCategory(s,d){
+  if(s>180||d>120) return ["Hypertensive crisis","bad",4];
+  if(s>=140||d>=90) return ["Stage 2 high blood pressure","bad",3];
+  if(s>=130||d>=80) return ["Stage 1 high blood pressure","warn",2];
+  if(s>=120) return ["Elevated","warn",1];
+  return ["Normal","ok",0];
+}
+// Typical drop in systolic pressure for people with high blood pressure (AHA/ACC 2017 guideline estimates)
+const BPLIFE = [["DASH eating plan (fruit, vegetables, low-fat dairy)",11],["Aerobic exercise, 90–150 minutes a week",6],["Cutting salt (sodium) by 1,000 mg a day",5],["Losing weight",1,"per 2 lb (1 kg) lost"],["Cutting back to 2 drinks a day or fewer (men), 1 (women)",4],["More potassium (bananas, beans, potatoes) unless you have kidney disease",4]];
+function readBP(){
+  const b={}; ["s1","d1","s2","d2","s3","d3","age","height","weight","hr","cigs","chol","gluc"].forEach(k=>b[k]=num("bp_"+k));
+  b.sex=$("bp_sex").value; b.diab=on("bp_diab"); b.meds=on("bp_meds"); BPSYM.forEach(([k])=>b[k]=on("bp_"+k));
+  const pairs=[[b.s1,b.d1],[b.s2,b.d2],[b.s3,b.d3]].filter(([s,d])=>isFinite(s)&&isFinite(d));
+  b.n=pairs.length; b.sys=pairs.length?Math.round(pairs.reduce((a,p)=>a+p[0],0)/pairs.length):NaN; b.dia=pairs.length?Math.round(pairs.reduce((a,p)=>a+p[1],0)/pairs.length):NaN;
+  b.bmi=b.height>0&&b.weight>0?703*b.weight/(b.height*b.height):NaN;
+  return b;
+}
+function bpModel(b){
+  const n=v=>isFinite(v)?v:null;
+  const r={ age:n(b.age), male:b.sex==="M"?1:0, smoker:isFinite(b.cigs)?(b.cigs>0?1:0):null, cigs:n(b.cigs), diabetes:b.diab?1:0, chol:n(b.chol), bmi:n(b.bmi), hr:n(b.hr), logGlucose:isFinite(b.gluc)?Math.log(b.gluc):null };
+  let z=BP_MODEL.b; const c=[];
+  BP_MODEL.cols.forEach(col=>{ const x=r[col.f]==null?0:(r[col.f]-col.mean)/col.sd; z+=col.w*x; c.push([BPLABEL[col.f],col.w*x]); });
+  return { p:1/(1+Math.exp(-z)), contrib:c.filter(x=>Math.abs(x[1])>0.02).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])) };
+}
+const BPLABEL={age:"Age",male:"Sex",smoker:"Smoking",cigs:"Cigarettes per day",diabetes:"Diabetes",chol:"Cholesterol",bmi:"BMI",hr:"Resting heart rate",logGlucose:"Blood glucose"};
+function renderBP(){
+  const b=readBP(), sym=BPSYM.filter(([k])=>b[k]);
+  const cat = b.n ? bpCategory(b.sys,b.dia) : null;
+  let alert;
+  if(cat && cat[2]===4 && sym.length) alert=["bad","Call 911 now",`A blood pressure of ${b.sys}/${b.dia} with ${sym.map(([,l])=>l.toLowerCase()).join(", ")} can mean organ damage (a hypertensive emergency). Don't drive yourself.`];
+  else if(sym.some(([k])=>["numb","speech","vision"].includes(k))) alert=["bad","Call 911 now","Numbness, weakness, trouble speaking or vision changes can be a stroke, whatever your blood pressure. Note the time they started."];
+  else if(cat && cat[2]===4) alert=["warn","Recheck in 5 minutes",`${b.sys}/${b.dia} is in the crisis range. Sit quietly and measure again. If it's still above 180/120, contact your clinician today. Call 911 if any symptoms start.`];
+  else if(cat && cat[2]===3) alert=["warn","See a clinician soon",`An average of ${b.sys}/${b.dia} is stage 2 high blood pressure. Make an appointment within a month${b.meds?" to review your treatment":""}; most people at this level need medicine as well as lifestyle changes.`];
+  else if(cat && cat[2]===2) alert=["warn","Bring this up at your next visit",`An average of ${b.sys}/${b.dia} is stage 1. Lifestyle changes help a lot here, and your clinician will consider medicine based on your overall heart risk.`];
+  else if(cat) alert=["ok",cat[2]===1?"Slightly above normal":"Your readings are normal",cat[2]===1?"Elevated pressure often rises over time. The changes below can bring it back to normal.":"Keep checking at least once a year, more often if you have diabetes or kidney disease."];
+  else alert=["ok","No reading entered","Measure your blood pressure if you can: it's the only way to know. The model below estimates your chances in the meantime."];
+  $("bpAlert").innerHTML=`<div class="alert ${alert[0]}"><strong>${alert[1]}</strong><span>${alert[2]}</span></div>`;
+  $("bpCat").innerHTML = cat ? `<div class="factors"><h3>Your average of ${b.n} reading${b.n>1?"s":""}</h3><div class="erow"><span><strong style="font-family:var(--mono)">${b.sys}/${b.dia}</strong></span><span class="bar"><i style="width:${Math.min(100,(b.sys-80)/1.2).toFixed(0)}%;background:var(--${cat[1]})"></i></span><span class="v">${cat[0].replace(" high blood pressure","")}</span></div><span class="note">Categories from the 2017 American Heart Association guideline. One high reading isn't a diagnosis; readings on several days are.</span></div>` : "";
+  if(b.meds){
+    $("bpNum").textContent="—"; $("bpPill").textContent="Already treated"; $("bpPill").className="pill info"; setGauge("bparc",0);
+    $("bpLine").textContent="The estimate is for people who haven't been diagnosed. For most adults on treatment the goal is under 130/80."; $("bpFactors").innerHTML="";
+  } else {
+    const m=bpModel(b), pct=m.p*100, base=BP_MODEL.metrics.baseRate*100;
+    $("bpNum").textContent=pct.toFixed(0)+"%";
+    const band=pct<20?["Lower than average","ok"]:pct<45?["About average","warn"]:["Higher than average","bad"];
+    $("bpPill").textContent=band[0]; $("bpPill").className="pill "+band[1]; setGauge("bparc",m.p,band[1]);
+    $("bpLine").textContent=`Chance of a reading of 140/90 or higher, from people like you in the Framingham study (average ${base.toFixed(0)}%). ${cat?"Your actual readings matter more than this estimate.":pct>=20?"Worth getting measured soon.":"Still worth a yearly check."}`;
+    $("bpFactors").innerHTML=barRows(m.contrib,"What the model is weighing","Red raises the chance, green lowers it (log-odds). Blank answers count as average.");
+  }
+  $("bpLife").innerHTML = BPLIFE.map(([l,mm,unit])=>`<div class="erow"><span>${l}</span><span class="bar"><i style="width:${(mm/11*100).toFixed(0)}%;background:var(--ok)"></i></span><span class="v">−${mm} mmHg${unit?" "+unit.replace("per ","/"):""}</span></div>`).join("") + `<span class="note">${isFinite(b.bmi)&&b.bmi>=25?`At your weight, losing 10 lb could lower your top number by about 5 points. `:""}Changes add up: two or three together can equal a blood pressure medicine.</span>`;
+  renderBPHistory();
+  return {b,cat};
+}
+function renderBPCard(){
+  const x=BP_MODEL.metrics;
+  $("bpStats").innerHTML=[[x.n.toLocaleString(),`people (${(x.baseRate*100).toFixed(0)}% with high blood pressure)`],[x.testAUC.toFixed(2),`AUC on ${x.nTest} test people`],[x.ageOnlyAUC.toFixed(2),"AUC using age alone"],[(x.specificity*100).toFixed(0)+"%","of people without high BP cleared at 50%"]]
+    .map(([v,t])=>`<div class="stat"><b>${v}</b><small>${t}</small></div>`).join("");
+}
+function renderBPHistory(){
+  const rows=bpHist.slice(-12).reverse();
+  $("bpHistNote").textContent = bpHist.length ? `${bpHist.length} saved${bpHist.length>=3?` · average of last 3: ${Math.round(bpHist.slice(-3).reduce((a,h)=>a+h.sys,0)/3)}/${Math.round(bpHist.slice(-3).reduce((a,h)=>a+h.dia,0)/3)}`:""}` : "No saved readings yet";
+  $("bpHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Average</th><th>Readings</th><th>Category</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${h.sys}/${h.dia}</td><td>${h.n}</td><td style="font-family:var(--body)">${h.cat}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Save readings on different days. A week of morning and evening readings gives your clinician a clear picture.</td></tr>`;
+}
+$("bpSymChks").innerHTML = BPSYM.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="bp_${k}"> ${l}</label>`).join("");
+$("bpform").addEventListener("input",renderBP); $("bpform").addEventListener("change",renderBP);
+$("bpform").addEventListener("submit",e=>{ e.preventDefault(); const {b,cat}=renderBP();
+  if(!b.n){ $("bp_saveMsg").textContent="Enter at least one reading (top and bottom number) to save."; return; }
+  bpHist.push({date:fmtDate(new Date()), sys:b.sys, dia:b.dia, n:b.n, cat:cat[0]});
+  $("bp_saveMsg").textContent = saveList(BP_KEY, bpHist) ? `Saved ${b.sys}/${b.dia}.` : "Saved for this visit only. This browser is blocking storage."; renderBPHistory(); });
+$("bp_clear").addEventListener("click",()=>{ bpHist=[]; saveList(BP_KEY,bpHist); $("bp_saveMsg").textContent="Blood pressure history cleared."; renderBPHistory(); });
+
 /* ================= Router: home picker and the separate checks ================= */
-const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","about"];
-let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false;
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -2509,6 +2667,7 @@ function route(){
   if(v==="kidney" && !kidneyStarted){ kidneyStarted=true; renderKidneyCard(); renderKidney(); }
   if(v==="thyroid" && !thyStarted){ thyStarted=true; renderThyCard(); renderThy(); }
   if(v==="stroke" && !strokeStarted){ strokeStarted=true; renderStrokeCard(); renderStroke(); }
+  if(v==="bp" && !bpStarted){ bpStarted=true; renderBPCard(); renderBP(); }
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
