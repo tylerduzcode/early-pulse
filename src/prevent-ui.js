@@ -197,6 +197,7 @@ let ER = null, ERZIP = null, erLoading = null;
 const ROAD_FACTOR = 1.3, AVG_MPH = 40;   // rough: roads are ~30% longer than a straight line; 40 mph average including rural roads
 function erLoad(){
   if(erLoading) return erLoading;
+  erMapLoad();
   erLoading = fetch("data/er-locations.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
     ER=d; ERZIP=new Map(); d.zips.split(";").forEach(s=>{ const [z,a,b]=s.split(","); ERZIP.set(z,[+a,+b]); });
     $("er_status").textContent=`Ready: ${d.hospitals.filter(h=>!h[9]).length.toLocaleString()} emergency departments. Your ZIP code or location never leaves this device.`;
@@ -250,32 +251,82 @@ $("er_geo").addEventListener("click",erGeo);
 let erMap=null, erLayer=null, erBase=null, erStreet=null, erStreetOn=false, erGrid=null, erLast=null, erStreetBlocked=false;
 const MILE=1609.34;
 const ERCOL = () => { const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
-  return { A:v("--bad"), C:v("--warn"), R:v("--accent-2"), K:v("--ribbon"), V:v("--accent-3"), U:v("--muted"), you:v("--accent"), dot:v("--muted"), ring:erStreetOn?"#344262":v("--accent") }; };   // dark rings on light street tiles
+  return { A:v("--bad"), C:v("--warn"), R:v("--accent-2"), K:v("--ribbon"), V:v("--accent-3"), U:v("--muted"), you:v("--accent"), dot:v("--muted"), ring:erStreetOn?"#344262":v("--accent"),
+    road1:"#f2a66f", road2:v("--accent-2"), road3:v("--muted"), casing:v("--surface"), border:v("--muted") }; };   // dark rings on light street tiles
 // Offline base map: every Census ZIP code point drawn as a faint dot, so towns and cities show where people live
-function erDotLayer(){
-  if(!erGrid){ erGrid=new Map(); for(const [z,[a,b]] of ERZIP){ const k=Math.floor(a)+","+Math.floor(b); if(!erGrid.has(k)) erGrid.set(k,[]); erGrid.get(k).push([a,b]); } }
-  const Dots = L.GridLayer.extend({ createTile(coords){
-    const t=document.createElement("canvas"), size=this.getTileSize(); t.width=size.x; t.height=size.y;
-    const ctx=t.getContext("2d"), nw=this._map.unproject(coords.scaleBy(size),coords.z), se=this._map.unproject(coords.scaleBy(size).add(size),coords.z);
-    const c=ERCOL(); ctx.fillStyle=c.dot; ctx.globalAlpha=.45; const r=coords.z<7?1:coords.z<10?1.6:2.4;
-    for(let la=Math.floor(se.lat); la<=Math.floor(nw.lat); la++) for(let lo=Math.floor(nw.lng); lo<=Math.floor(se.lng); lo++){
-      const pts=erGrid.get(la+","+lo); if(!pts) continue;
-      for(const [a,b] of pts){ const p=this._map.project([a,b],coords.z).subtract(coords.scaleBy(size)); if(p.x<-3||p.y<-3||p.x>size.x+3||p.y>size.y+3) continue; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.283); ctx.fill(); }
-    }
-    return t; } });
-  return new Dots({ attribution:"ZIP code points: US Census Bureau" });
+// ---- Offline road map: drawn by the app from Census data, so it works inside claude.ai and without internet ----
+let MAPS=null, ROADS=new Map(), PLACES=null, mapLoading=null;
+function decode(enc, q){ const out=new Float64Array(enc.length); let x=0,y=0; for(let i=0;i<enc.length;i+=2){ x+=enc[i]; y+=enc[i+1]; out[i]=x/q; out[i+1]=y/q; } return out; }
+function erMapLoad(){
+  if(mapLoading) return mapLoading;
+  mapLoading = Promise.all([fetch("data/map/states.json").then(r=>r.ok?r.json():Promise.reject()), fetch("data/map/places.json").then(r=>r.ok?r.json():Promise.reject())])
+    .then(([st,pl])=>{ MAPS={ q:st.q, files:st.roadsFiles, borders:st.borders.map(b=>({abbr:b.abbr, rings:b.rings.map(r=>decode(r,st.q))})) }; PLACES=pl.places; })
+    .catch(()=>{ mapLoading=null; });
+  return mapLoading;
 }
+// Load the road files for states within ~120 miles of a point
+async function erEnsureRoads(pt){
+  await erMapLoad(); if(!MAPS) return;
+  const pad=1.8, need=MAPS.files.filter(f=>pt[1]>=f.bbox[0]-pad && pt[1]<=f.bbox[2]+pad && pt[0]>=f.bbox[1]-pad && pt[0]<=f.bbox[3]+pad && !ROADS.has(f.fips));
+  await Promise.all(need.map(f=>fetch("data/map/roads-"+f.fips+".json").then(r=>r.ok?r.json():null).then(d=>{ if(!d) return;
+    ROADS.set(f.fips, d.roads.map(([kind,name,enc])=>{ const pts=decode(enc,d.q); let a=180,b=90,c=-180,e=-90; for(let i=0;i<pts.length;i+=2){ if(pts[i]<a)a=pts[i]; if(pts[i]>c)c=pts[i]; if(pts[i+1]<b)b=pts[i+1]; if(pts[i+1]>e)e=pts[i+1]; } return {kind,name,pts,bb:[a,b,c,e]}; })); }).catch(()=>{})));
+}
+function erRoadLayer(){
+  const Roads = L.GridLayer.extend({ createTile(coords){
+    const t=document.createElement("canvas"), size=this.getTileSize(); t.width=size.x; t.height=size.y;
+    const ctx=t.getContext("2d"), map=this._map, origin=coords.scaleBy(size), z=coords.z;
+    const nw=map.unproject(origin,z), se=map.unproject(origin.add(size),z), W=nw.lng-0.05, E=se.lng+0.05, N=nw.lat+0.05, S=se.lat-0.05;
+    const c=ERCOL(); ctx.lineJoin="round"; ctx.lineCap="round";
+    const line=(pts)=>{ ctx.beginPath(); for(let i=0;i<pts.length;i+=2){ const p=map.project([pts[i+1],pts[i]],z); i?ctx.lineTo(p.x-origin.x,p.y-origin.y):ctx.moveTo(p.x-origin.x,p.y-origin.y); } ctx.stroke(); };
+    // state borders
+    if(MAPS){ ctx.strokeStyle=c.border; ctx.lineWidth=z<7?1:1.4; ctx.setLineDash([6,4]); for(const b of MAPS.borders) for(const r of b.rings) line(r); ctx.setLineDash([]); }
+    // roads: state highways, US highways, then interstates on top (with a casing so they stand out)
+    const inView=[]; for(const list of ROADS.values()) for(const r of list) if(r.bb[2]>=W && r.bb[0]<=E && r.bb[3]>=S && r.bb[1]<=N) inView.push(r);
+    const w = z<7?[0.7,1.5,2.4]:z<9?[1,2.1,3.4]:z<11?[1.4,2.8,4.2]:[2,3.6,5.2];
+    if(z>=7){ ctx.globalAlpha=.55; ctx.strokeStyle=c.road3; ctx.lineWidth=w[0]; inView.filter(r=>r.kind===3).forEach(r=>line(r.pts)); ctx.globalAlpha=1; }
+    ctx.strokeStyle=c.road2; ctx.lineWidth=w[1]; inView.filter(r=>r.kind===2).forEach(r=>line(r.pts));
+    ctx.strokeStyle=c.casing; ctx.lineWidth=w[2]+2; inView.filter(r=>r.kind===1).forEach(r=>line(r.pts));
+    ctx.strokeStyle=c.road1; ctx.lineWidth=w[2]; inView.filter(r=>r.kind===1).forEach(r=>line(r.pts));
+    return t; } });
+  return new Roads({ attribution:"Roads, borders, places: US Census Bureau" });
+}
+// Town names and highway labels, placed so they don't overlap
+let erLabels=null;
+function erDrawLabels(){
+  if(!erMap || !PLACES) return; if(!erLabels) erLabels=L.layerGroup().addTo(erMap); erLabels.clearLayers();
+  if(erStreetOn) return;                                  // the street map has its own labels
+  const b=erMap.getBounds().pad(-0.02), z=erMap.getZoom(), taken=[], fits=(x,y,w,h)=>{ for(const r of taken) if(x<r[0]+r[2] && x+w>r[0] && y<r[1]+r[3] && y+h>r[1]) return false; taken.push([x,y,w,h]); return true; };
+  // keep space around the "you" marker and the ring labels
+  const me=erLast?erMap.latLngToContainerPoint(erLast.pt):null; if(me) taken.push([me.x-14,me.y-14,28,28]);
+  // highway labels: one per route, at the middle of its longest piece in view
+  if(z>=7){ const best=new Map();
+    for(const list of ROADS.values()) for(const r of list){ if(r.kind>2 || !r.name || !/^(I-|US )\d+$/.test(r.name)) continue;   // main routes only, not "Bus"/"Byp" variants if(!(r.bb[2]>=b.getWest() && r.bb[0]<=b.getEast() && r.bb[3]>=b.getSouth() && r.bb[1]<=b.getNorth())) continue;
+      let len=0; for(let k=0;k<r.pts.length;k+=2) if(b.contains([r.pts[k+1],r.pts[k]])) len++; if(!len) continue; const cur=best.get(r.name); if(!cur || len>cur._len){ r._len=len; best.set(r.name,r); } }
+    [...best.values()].sort((a,c)=>(/^I-/.test(c.name)-/^I-/.test(a.name))||(c._len-a._len)).slice(0,12).forEach(r=>{ const vis=[]; for(let k=0;k<r.pts.length;k+=2) if(b.contains([r.pts[k+1],r.pts[k]])) vis.push(k); if(!vis.length) return; const w=r.name.length*6.6+10, h=15; let ll=null;
+      for(const frac of [.5,.35,.65,.2,.8]){ const i=vis[Math.floor((vis.length-1)*frac)], cand=[r.pts[i+1],r.pts[i]], pt=erMap.latLngToContainerPoint(cand); if(fits(pt.x-w/2,pt.y-h/2,w,h)){ ll=cand; break; } }
+      if(!ll) return;
+      L.marker(ll,{ interactive:false, keyboard:false, icon:L.divIcon({ className:"road-label "+(/^I-/.test(r.name)?"i":"us"), html:esc(r.name.replace(/ (Bus|Byp|Alt|Spur|Truck)$/,"")), iconSize:[w,h], iconAnchor:[w/2,h/2] }) }).addTo(erLabels); }); }
+  let n=0; const max=z<8?14:z<10?24:34;
+  for(const p of PLACES){ if(n>=max) break; if(!b.contains([p[2],p[3]])) continue;
+    const pt=erMap.latLngToContainerPoint([p[2],p[3]]), big=n<4, w=p[0].length*(big?7.6:6.4)+6, h=big?16:14;
+    if(!fits(pt.x-w/2,pt.y-h/2,w,h)) continue; n++;
+    L.marker([p[2],p[3]],{ interactive:false, keyboard:false, icon:L.divIcon({ className:"town-label"+(big?" big":""), html:esc(p[0]), iconSize:[w,h], iconAnchor:[w/2,h/2] }) }).addTo(erLabels); }
+
+}
+
 function erDrawMap(pt, label, list){
   $("er_mapwrap").hidden=false;
   if(typeof L==="undefined"){ $("er_map").innerHTML='<p class="note" style="padding:12px">The map library didn&#39;t load. The list below still works.</p>'; return; }
   if(!erMap){
     erMap=L.map("er_map",{ zoomControl:true, attributionControl:true, preferCanvas:true });
-    erBase=erDotLayer().addTo(erMap); erLayer=L.layerGroup().addTo(erMap);
+    erBase=erRoadLayer().addTo(erMap); erLayer=L.layerGroup().addTo(erMap);
+    erMap.on("moveend zoomend", erDrawLabels);
     erLast={pt,label,list};
     erToggleStreet();          // real street map by default; falls back to the offline map if tiles can't load
   }
   erLast={pt,label,list};
   setTimeout(()=>erMap.invalidateSize(),0);
+  erEnsureRoads(pt).then(()=>{ if(erBase) erBase.redraw(); erDrawLabels(); });
   // Google Maps link for the same area (opens only if tapped; Google then sees this area)
   $("er_gmaps").href="https://www.google.com/maps/search/emergency+room/@"+pt[0].toFixed(3)+","+pt[1].toFixed(3)+",10z";
   $("er_gmaps").title="Opens Google Maps searching for emergency rooms around this area";
@@ -300,7 +351,7 @@ function erDrawMap(pt, label, list){
   const cnt=mi=>list.filter(x=>x.d<=mi&&!x.h[9]).length;
   $("er_legend").innerHTML=[["A","Hospital"],["C","Critical Access"],["R","Rural Emergency"],["K","Children's"],["V","VA"],["U","Not listed: call first"]].map(([k,t])=>'<span><i style="background:'+c[k]+'"></i>'+t+"</span>").join("")+'<span><i style="background:'+c.you+'"></i>You</span>';
   $("er_mapnote").textContent="Confirmed emergency rooms within 10 miles: "+cnt(10)+" · 25 miles: "+cnt(25)+" · 50 miles: "+cnt(50)+". Numbers 1–3 mark the nearest. Tap a dot for details. Rings show straight-line distance; roads are longer."
-    + (erStreetOn?" Street map © OpenStreetMap contributors; their servers see which area you view.":(erStreetBlocked?" Street map couldn't load here; use Open in Google Maps for streets.":" Offline map: each faint dot is a ZIP code area, so clusters are towns."));
+    + (erStreetOn?" Street map © OpenStreetMap contributors; their servers see which area you view.":(erStreetBlocked?" Street map images can't load here, so this map is drawn from Census road data (highways and towns, not every local street). Use Open in Google Maps for every street.":" Offline map drawn from US Census data: interstates (orange), US highways (blue), state highways and town names; not every local street."));
 }
 function erToggleStreet(){
   if(!erMap || typeof L==="undefined") return;
@@ -309,9 +360,9 @@ function erToggleStreet(){
   erStreet=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{ maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
   erStreet.on("tileerror",()=>{ if(++errors===3){ erMap.removeLayer(erStreet); erStreetOn=false; $("er_street").textContent="Show street map"; if(erBase) erBase.addTo(erMap); $("er_map").classList.remove("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
     erStreetBlocked=true; $("er_street").textContent="Try street map again";
-    $("er_mapnote").textContent="Street map images couldn't load here, so the offline map is shown instead. The claude.ai page blocks outside images, and they also need an internet connection. Use \"Open in Google Maps\" for streets, or open Early Pulse in the phone app or a normal browser."; } });
+    $("er_mapnote").textContent="Street map images can't load here (the claude.ai page blocks outside images, and they need internet), so this map is drawn from US Census road data: interstates (orange), US highways (blue), state highways, borders and town names. For every local street, use Open in Google Maps, the phone app or a normal browser."; } });
   erStreet.addTo(erMap); erStreet.bringToBack(); erStreetOn=true; erStreetBlocked=false; $("er_street").textContent="Use offline map (more private)";
-  if(erBase) erMap.removeLayer(erBase); $("er_map").classList.add("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
+  if(erBase) erMap.removeLayer(erBase); $("er_map").classList.add("street"); erDrawLabels(); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
   $("er_mapnote").textContent="Street map from OpenStreetMap. To draw it, their servers see which map area you're viewing (not your ZIP code or results). Prefer full privacy? Switch to the offline map. Tap a dot for details. © OpenStreetMap contributors.";
 }
 $("er_street").addEventListener("click",erToggleStreet);

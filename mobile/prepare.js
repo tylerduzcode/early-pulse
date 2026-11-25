@@ -27,4 +27,6 @@ fs.writeFileSync(path.join(www, "index.html"), page);
 const assets = ["data/heart-combined.csv", "data/er-locations.json", "lung-model.json", "lung-weights.json", ...fs.readdirSync(path.join(root, "samples")).map(f => "samples/" + f)];
 for (const a of assets) fs.copyFileSync(path.join(root, a), path.join(www, a));
 fs.copyFileSync(path.join(__dirname, "node_modules", "leaflet", "dist", "leaflet.js"), path.join(www, "leaflet.js"));   // offline map library
+fs.mkdirSync(path.join(www, "data", "map"), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, "data", "map"))) fs.copyFileSync(path.join(root, "data", "map", f), path.join(www, "data", "map", f));   // offline road map
 console.log(`www/ updated (${assets.length} data files)`);
