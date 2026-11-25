@@ -4113,10 +4113,10 @@ function erDrawMap(pt, label, list){
   });
   // you
   L.circleMarker(pt,{radius:8, color:"#ffffff", weight:3, fillColor:c.you, fillOpacity:1}).bindPopup(esc(label==="your location"?"You are here (approximate)":"Center of "+label)).addTo(erLayer);
-  // fit the view: at least the 25-mile ring, plus the nearest three
-  const b=L.latLng(pt).toBounds(50*MILE);
-  list.filter(x=>x.rank).forEach(x=>b.extend([x.h[7],x.h[8]]));
-  erMap.fitBounds(b,{padding:[18,18], maxZoom:11});
+  // start zoomed in on the town (about a 10-mile view) plus the nearest confirmed ER; zoom out for the wider rings
+  const b=L.latLng(pt).toBounds(10*MILE), first=list.find(x=>x.rank===1);
+  if(first) b.extend([first.h[7],first.h[8]]);
+  erMap.fitBounds(b,{padding:[24,24], maxZoom:12});
   const cnt=mi=>list.filter(x=>x.d<=mi&&!x.h[9]).length;
   $("er_legend").innerHTML=[["A","Hospital"],["C","Critical Access"],["R","Rural Emergency"],["K","Children's"],["V","VA"],["U","Not listed: call first"]].map(([k,t])=>'<span><i style="background:'+c[k]+'"></i>'+t+"</span>").join("")+'<span><i style="background:'+c.you+'"></i>You</span>';
   $("er_mapnote").textContent="Confirmed emergency rooms within 10 miles: "+cnt(10)+" · 25 miles: "+cnt(25)+" · 50 miles: "+cnt(50)+". Numbers 1–3 mark the nearest. Tap a dot for details. Rings show straight-line distance; roads are longer."
