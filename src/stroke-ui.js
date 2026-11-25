@@ -11,8 +11,8 @@ const SEVIDENCE = { htn:["High blood pressure","The biggest preventable cause; r
   diabetes:["Diabetes","About doubles the risk"], hd:["Heart disease","Raises risk, especially after a heart attack"], chol:["High cholesterol","Raises risk of strokes from blocked arteries"],
   obese:["Obesity","Raises risk, mostly through blood pressure and diabetes"], inactive:["Inactivity","Regular activity lowers risk by about a quarter"], alcohol:["Heavy drinking","Raises blood pressure and risk of bleeding strokes"] };
 function readStroke(){
-  const s={ age:num("s_age"), sex:$("s_sex").value, height:num("s_height"), weight:num("s_weight"), sbp:num("s_sbp"), gluc:num("s_gluc"), smoking:$("s_smoking").value, tia:on("s_tia") };
-  [...SFAST,...SRISK].forEach(([k])=>s[k]=on("s_"+k));
+  const s={ age:num("st_age"), sex:$("st_sex").value, height:num("st_height"), weight:num("st_weight"), sbp:num("st_sbp"), gluc:num("st_gluc"), smoking:$("st_smoking").value, tia:on("st_tia") };
+  [...SFAST,...SRISK].forEach(([k])=>s[k]=on("st_"+k));
   s.bmi = s.height>0 && s.weight>0 ? 703*s.weight/(s.height*s.height) : NaN;
   return s;
 }
@@ -59,12 +59,12 @@ function renderStrokeCard(){
 function renderStrokeHistory(){
   const rows=strokeHist.slice(-10).reverse();
   $("sHistNote").textContent = strokeHist.length ? `${strokeHist.length} saved` : "No saved checks yet";
-  $("sHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Systolic BP</th><th>BMI</th><th>Model</th><th>Result</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.sbp)}</td><td>${isNum(h.bmi)?h.bmi.toFixed(1):"–"}</td><td>${isNum(h.p)?(h.p*100).toFixed(1)+"%":"–"}</td><td style="font-family:var(--body)">${h.title}</td></tr>`).join("")
+  $("sHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Systolic BP</th><th>BMI</th><th>Model</th><th>Result</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.sbp)}</td><td>${isNum(h.bmi)?h.bmi.toFixed(1):"–"}</td><td>${isNum(h.p)?(h.p*100).toFixed(1)+"%":"–"}</td><td style="font-family:var(--body)">${esc(h.title)}</td></tr>`).join("")
     : `<tr><td class="note" style="font-family:var(--body)">Save a check to track your blood pressure and weight over time.</td></tr>`;
 }
-$("sFastChks").innerHTML = SFAST.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="s_${k}"> ${l}</label>`).join("");
-$("sRiskChks").innerHTML = SRISK.map(([k,l])=>`<label class="chk"><input type="checkbox" id="s_${k}"${k==="htn"?" checked":""}> ${l}</label>`).join("");
+$("sFastChks").innerHTML = SFAST.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="st_${k}"> ${l}</label>`).join("");
+$("sRiskChks").innerHTML = SRISK.map(([k,l])=>`<label class="chk"><input type="checkbox" id="st_${k}"${k==="htn"?" checked":""}> ${l}</label>`).join("");
 $("sform").addEventListener("input",renderStroke); $("sform").addEventListener("change",renderStroke);
 $("sform").addEventListener("submit",e=>{ e.preventDefault(); const {s,m,alert}=renderStroke();
   strokeHist.push(clean({date:fmtDate(new Date()), sbp:s.sbp, bmi:s.bmi, p:m.p, title:alert[1]}));
-  $("s_saveMsg").textContent = saveList(STROKE_KEY, strokeHist) ? "Saved stroke check." : "Saved for this visit only. This browser is blocking storage."; renderStrokeHistory(); });
+  $("st_saveMsg").textContent = saveList(STROKE_KEY, strokeHist) ? "Saved stroke check." : "Saved for this visit only. This browser is blocking storage."; renderStrokeHistory(); });

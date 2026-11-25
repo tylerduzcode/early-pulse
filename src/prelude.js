@@ -9,4 +9,6 @@ const num = id => {
   return bad ? NaN : v;
 };
 const on = id => $(id).checked;
+// Escape text before putting it into HTML (typed symptoms, saved history read back from storage)
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 let MODEL = null;   // heart model, trained when the heart check is first opened

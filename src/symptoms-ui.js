@@ -4,12 +4,16 @@ let sxHist = loadList(SX_KEY);
 let sxCustom = [];          // symptoms typed in that the app doesn't recognize
 const CHRONIC = ["diab","hypothy","hyperthy","ckd","depress","parkinsons","hf","tb"], ACUTE = ["cold","flu","gastro","strep","ear","sinus","uti","pneu","append","kidinf","mening","anaph"];
 
+// Returns {s} for one clear match, {options:[...]} when a word fits several symptoms, {negated:true} for "no fever", or {}.
 function sxFind(text){
   const t = text.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
-  if(!t) return null;
-  for(const s of Object.values(SX)) if(s.label.toLowerCase()===t || s.words.includes(t)) return s;
-  for(const s of Object.values(SX)) if(s.words.some(w=>w.length>=4 && (t.includes(w) || w.includes(t) && t.length>=5))) return s;
-  return null;
+  if(!t) return {};
+  if(/^(no|not|without|never|don't have|dont have)\b/.test(t)) return { negated:true };
+  for(const s of Object.values(SX)) if(s.label.toLowerCase()===t || s.words.includes(t)) return { s };
+  const hits = Object.values(SX).filter(s=>s.words.some(w=>w.length>=4 && (t.includes(w) || (t.length>=5 && w.includes(t)))));
+  if(hits.length===1) return { s:hits[0] };
+  if(hits.length>1) return { options:hits.slice(0,4) };
+  return {};
 }
 function readSx(){
   const x={ dur:$("sx_dur").value, sev:$("sx_sev").value, temp:num("sx_temp"), age:num("sx_age"), sex:$("sx_sex").value, preg:on("sx_preg"), immune:on("sx_immune"), chronic:on("sx_chronic") };
@@ -60,6 +64,7 @@ function sxUrgency(x, matches){
   if(h("sob")) add(2,"Shortness of breath should be checked today.");
   if(h("palp") && (h("dizzy")||h("sob"))) add(2,"A racing heartbeat with dizziness or breathlessness should be checked today.");
   if(isFinite(x.temp) && x.temp>=(x.age>=65?102:103)) add(2,`A temperature of ${x.temp}°F is high${x.age>=65?" for someone over 65":""}.`);
+  if(isFinite(x.temp) && x.temp<=95) add(2,`A temperature of ${x.temp}°F is too low (hypothermia). Warm up slowly and get checked today; call 911 if confused or very drowsy.`);
   if(fever && x.age<1) add(2,"Any fever in a baby under 1 should be checked by a doctor today (under 3 months: go now).");
   if(fever && (x.preg||x.immune)) add(2,`Fever ${x.preg?"during pregnancy":"with a weakened immune system"} should be checked today.`);
   if(fever && x.age>=65 && (h("cough")||h("burnpee"))) add(2,"Infections can turn serious faster after 65.");
@@ -82,7 +87,7 @@ function sxUrgency(x, matches){
 }
 function renderSx(){
   const x=readSx();
-  const chips=[...x.on.filter(id=>SX[id]).map(id=>(id==="fever"&&!on("sx_fever")) ? `<span class="chip">Fever (from your temperature)</span>` : `<button type="button" class="chip" data-rm="${id}" title="Remove">${SX[id].label} ×</button>`), ...sxCustom.map((t,i)=>`<button type="button" class="chip custom" data-rmc="${i}" title="Remove">${t.replace(/[<>&"]/g,"")} ×</button>`)];
+  const chips=[...x.on.filter(id=>SX[id]).map(id=>(id==="fever"&&!on("sx_fever")) ? `<span class="chip">Fever (from your temperature)</span>` : `<button type="button" class="chip" data-rm="${id}" title="Remove">${SX[id].label} ×</button>`), ...sxCustom.map((t,i)=>`<button type="button" class="chip custom" data-rmc="${i}" title="Remove">${esc(t)} ×</button>`)];
   $("sxSelected").innerHTML = chips.length ? `<div class="factors"><h3>Your symptoms (${chips.length})</h3><div class="chips">${chips.join("")}</div>${sxCustom.length?`<span class="note">Grey ones aren't in the checker's list, but they still count toward whether to see a doctor.</span>`:""}</div>` : "";
   const none = !x.on.length && !sxCustom.length;
   const matches = none ? [] : sxMatch(x), u = sxUrgency(x, matches);
@@ -108,16 +113,22 @@ function renderSx(){
 function sxAdd(){
   const raw=$("sx_text").value.trim(); if(!raw) return;
   const parts=raw.split(/,| and |;/).map(s=>s.trim()).filter(Boolean), msgs=[];
-  parts.forEach(p=>{ const s=sxFind(p);
-    if(s){ $("sx_"+s.id).checked=true; msgs.push(`Added "${s.label}"`); }
+  const ask=[];
+  parts.forEach(p=>{ const f=sxFind(p);
+    if(f.negated) msgs.push(`Skipped "${p}" (nothing to add for a symptom you don't have)`);
+    else if(f.s){ $("sx_"+f.s.id).checked=true; msgs.push(`Added "${f.s.label}"`); }
+    else if(f.options) ask.push([p,f.options]);
     else if(!sxCustom.some(c=>c.toLowerCase()===p.toLowerCase())){ sxCustom.push(p.slice(0,60)); msgs.push(`Added "${p.slice(0,60)}" (not in the list, but it still counts)`); }
   });
-  $("sx_text").value=""; $("sx_addMsg").textContent=msgs.join(". ")+"."; renderSx();
+  $("sx_text").value="";
+  // Ambiguous words ("blood") ask which symptom was meant instead of guessing
+  $("sx_addMsg").innerHTML = esc(msgs.length?msgs.join(". ")+".":"") + ask.map(([p,opts])=>` Which did you mean by "${esc(p)}"? ${opts.map(s=>`<button type="button" class="chip" data-pick="${s.id}">${esc(s.label)}</button>`).join(" ")}`).join("");
+  renderSx();
 }
 function renderSxHistory(){
   const rows=sxHist.slice(-10).reverse();
   $("sxHistNote").textContent = sxHist.length ? `${sxHist.length} saved` : "No saved checks yet";
-  $("sxHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Symptoms</th><th>Advice</th><th>Best match</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${h.symptoms}</td><td style="font-family:var(--body)">${h.advice}</td><td style="font-family:var(--body)">${h.top||"–"}</td></tr>`).join("")
+  $("sxHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Symptoms</th><th>Advice</th><th>Best match</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${esc(h.symptoms)}</td><td style="font-family:var(--body)">${esc(h.advice)}</td><td style="font-family:var(--body)">${esc(h.top||"–")}</td></tr>`).join("")
     : `<tr><td class="note" style="font-family:var(--body)">Saved checks help you tell a doctor how your symptoms changed.</td></tr>`;
 }
 $("sxGroups").innerHTML = SX_GROUPS.map(([g,list])=>`<fieldset><h3>${g}</h3><div class="chks">${list.map(([id,label])=>`<label class="chk${["facedroop","speech","numb","worsthead","severesob","throatswell","chestpain","selfharm","vomitblood","confusion"].includes(id)?" sym":""}"><input type="checkbox" id="sx_${id}"> ${label}</label>`).join("")}</div></fieldset>`).join("");
@@ -125,6 +136,7 @@ $("sxWords").innerHTML = [...new Set(Object.values(SX).flatMap(s=>[s.label.toLow
 $("sxform").addEventListener("input",e=>{ if(e.target.id!=="sx_text") renderSx(); });
 $("sxform").addEventListener("change",e=>{ if(e.target.id!=="sx_text") renderSx(); });
 $("sx_add").addEventListener("click",sxAdd);
+$("sx_addMsg").addEventListener("click",e=>{ const b=e.target.closest("button[data-pick]"); if(!b) return; $("sx_"+b.dataset.pick).checked=true; $("sx_addMsg").textContent=`Added "${SX[b.dataset.pick].label}".`; renderSx(); });
 $("sx_text").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); sxAdd(); } });
 $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }

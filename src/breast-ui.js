@@ -50,7 +50,7 @@ function renderBreastCard(){
 function renderBreastHistory(){
   const rows=breastHist.slice(-10).reverse();
   $("bHistNote").textContent = breastHist.length ? `${breastHist.length} saved` : "No saved checks yet";
-  $("bHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Changes noticed</th><th>Result</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${h.signs||"None"}</td><td style="font-family:var(--body)">${h.title}</td></tr>`).join("")
+  $("bHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Changes noticed</th><th>Result</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${esc(h.signs||"None")}</td><td style="font-family:var(--body)">${esc(h.title)}</td></tr>`).join("")
     : `<tr><td class="note" style="font-family:var(--body)">Save a check to keep a dated record of any changes to show your clinician.</td></tr>`;
 }
 $("bSymChks").innerHTML = BSYM.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="b_${k}"> ${l}</label>`).join("");

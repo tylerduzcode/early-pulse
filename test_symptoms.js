@@ -49,5 +49,11 @@ for (const [name, input, wantLevel, wantTop] of CASES) {
 const crisis = run({ sx: ["lowmood", "selfharm"] }); console.log(`${crisis.crisis ? "PASS" : "FAIL"}  Thoughts of self-harm show the 988 crisis line`); if (crisis.crisis) pass++;
 const empty = run({}); const okE = empty.alert.includes("Tell me what"); console.log(`${okE ? "PASS" : "FAIL"}  No symptoms asks what's going on`); if (okE) pass++;
 const xss = run({ custom: ["<img src=x onerror=alert(1)>"] }); const okX = !els.sxSelected.innerHTML.includes("<img"); console.log(`${okX ? "PASS" : "FAIL"}  Typed HTML is shown as text, not run`); if (okX) pass++;
-console.log(`\n${pass}/${CASES.length + 3} scenarios passed`);
-process.exit(pass === CASES.length + 3 ? 0 : 1);
+const neg = run({ custom: ["no fever", "cough"] }); const okN = !neg.on.includes("fever") && neg.on.includes("cough"); console.log(`${okN ? "PASS" : "FAIL"}  "no fever" is skipped, "cough" is added`); if (okN) pass++;
+const amb = run({ custom: ["blood"] }); const okA = amb.on.length === 0 && els.sx_addMsg.innerHTML.includes("data-pick"); console.log(`${okA ? "PASS" : "FAIL"}  "blood" asks which symptom was meant instead of guessing`); if (okA) pass++;
+const hypo = run({ sx: ["fatigue"], temp: 94.5 }); console.log(`${hypo.level >= 2 ? "PASS" : "FAIL"}  94.5°F (hypothermia) means see a doctor today`); if (hypo.level >= 2) pass++;
+// History table: saved typed text must be escaped
+vm.runInContext(`sxHist=[{date:"x",symptoms:"<img src=x onerror=1>",advice:"a",top:"b"}]; renderSxHistory();`, ctx);
+const okH = !els.sxHistTable.innerHTML.includes("<img"); console.log(`${okH ? "PASS" : "FAIL"}  Saved history shows typed HTML as text`); if (okH) pass++;
+console.log(`\n${pass}/${CASES.length + 7} scenarios passed`);
+process.exit(pass === CASES.length + 7 ? 0 : 1);

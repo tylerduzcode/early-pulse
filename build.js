@@ -11,7 +11,9 @@
 // lung-model.json, lung-weights.json (generated from lung-model.bin), samples/*.jpg
 const fs=require("fs"), p=f=>fs.readFileSync(__dirname+"/"+f,"utf8");
 // The X-ray weights ship as base64 inside JSON (artifact hosting and fetch() handle JSON everywhere)
-fs.writeFileSync(__dirname+"/lung-weights.json", JSON.stringify({ note:"LungNet weights, little-endian float32, see lungnet.js", float32_base64: fs.readFileSync(__dirname+"/lung-model.bin").toString("base64") }));
+// Only rewrite when the content changed (avoids Windows file locks while a preview server is reading it)
+const writeIfChanged=(f,s)=>{ try{ if(fs.readFileSync(f,"utf8")===s) return; }catch(e){} fs.writeFileSync(f,s); };
+writeIfChanged(__dirname+"/lung-weights.json", JSON.stringify({ note:"LungNet weights, little-endian float32, see lungnet.js", float32_base64: fs.readFileSync(__dirname+"/lung-model.bin").toString("base64") }));
 const strip=s=>s.replace(/if \(typeof module[^\n]*\n?/,"");
 const m=JSON.parse(p("diabetes-model.json"));
 const models = strip(p("ml.js")) + "\n" + strip(p("diabetes.js")) + "\nconst DIAB_MODEL=" + JSON.stringify({screen:m.screen,full:m.full}) + ";\n" + strip(p("lungnet.js")) + "\n";

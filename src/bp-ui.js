@@ -64,7 +64,7 @@ function renderBPCard(){
 function renderBPHistory(){
   const rows=bpHist.slice(-12).reverse();
   $("bpHistNote").textContent = bpHist.length ? `${bpHist.length} saved${bpHist.length>=3?` · average of last 3: ${Math.round(bpHist.slice(-3).reduce((a,h)=>a+h.sys,0)/3)}/${Math.round(bpHist.slice(-3).reduce((a,h)=>a+h.dia,0)/3)}`:""}` : "No saved readings yet";
-  $("bpHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Average</th><th>Readings</th><th>Category</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${h.sys}/${h.dia}</td><td>${h.n}</td><td style="font-family:var(--body)">${h.cat}</td></tr>`).join("")
+  $("bpHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Average</th><th>Readings</th><th>Category</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td>${show(h.sys)}/${show(h.dia)}</td><td>${show(h.n)}</td><td style="font-family:var(--body)">${esc(h.cat)}</td></tr>`).join("")
     : `<tr><td class="note" style="font-family:var(--body)">Save readings on different days. A week of morning and evening readings gives your clinician a clear picture.</td></tr>`;
 }
 $("bpSymChks").innerHTML = BPSYM.map(([k,l])=>`<label class="chk sym"><input type="checkbox" id="bp_${k}"> ${l}</label>`).join("");

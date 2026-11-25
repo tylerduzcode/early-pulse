@@ -42,6 +42,11 @@ for (const src of [getEl("symChks").innerHTML, getEl("dSymChks").innerHTML, getE
   for (const m of src.matchAll(/id="([^"]+)"/g)) fields[m[1]] = { type: "checkbox" };
 for (const m of html.matchAll(/<input type="checkbox" id="([^"]+)"/g)) fields[m[1]] = { type: "checkbox" };
 
+// Every id must be unique across all screens (shared ids made the stroke check read the heart check's boxes)
+{ const ids=[...html.split("<script>")[0].matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);   // markup only; generated ids come from the rendered containers below
+  for (const c of Object.values(els)) for (const m of String(c.innerHTML).matchAll(/\sid="([^"]+)"/g)) ids.push(m[1]);
+  const dup=[...new Set(ids.filter((v,i)=>ids.indexOf(v)!==i))];
+  if (dup.length) { console.log("DUPLICATE IDS: "+dup.join(", ")); process.exit(1); } else console.log(`${ids.length} element ids, all unique`); }
 let seed = 99; const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 function randomize() {
   for (const [id, f] of Object.entries(fields)) {
@@ -55,7 +60,7 @@ function randomize() {
     }
   }
 }
-const BAD = /NaN|undefined|\bnull\b|Infinity/;
+const BAD = /NaN|undefined|\bnull\b|Infinity|<b>x<\/b>|<img src=x/;   // the last two catch typed HTML that wasn't escaped
 function scan(where) {
   const hits = [];
   for (const [id, e] of Object.entries(els)) {
@@ -85,7 +90,7 @@ function snapshot() { return Object.fromEntries(Object.entries(fields).map(([id]
         else if (view === "kidney") { vm.runInContext("renderKidney()", ctx); if (rand() < 0.2) getEl("kform").fire("submit"); }
         else if (view === "thyroid") { vm.runInContext("renderThy()", ctx); if (rand() < 0.2) getEl("tform").fire("submit"); }
         else if (view === "stroke") { vm.runInContext("renderStroke()", ctx); if (rand() < 0.2) getEl("sform").fire("submit"); }
-        else if (view === "symptoms") { if (rand() < 0.3) { getEl("sx_text").value = ["throwing up","tummy ache","itchy feet","chest tightness","can't sleep, cough","<b>x</b>"][Math.floor(rand()*6)]; getEl("sx_add").fire("click"); } vm.runInContext("renderSx()", ctx); if (rand() < 0.2) getEl("sxform").fire("submit"); if (rand() < 0.05) getEl("sx_reset").fire("click"); }
+        else if (view === "symptoms") { if (rand() < 0.3) { getEl("sx_text").value = ["throwing up","tummy ache","itchy feet","chest tightness","can't sleep, cough","<b>x</b>","no fever","blood","<img src=x onerror=1>"][Math.floor(rand()*9)]; getEl("sx_add").fire("click"); } vm.runInContext("renderSx()", ctx); if (rand() < 0.2) getEl("sxform").fire("submit"); if (rand() < 0.05) getEl("sx_reset").fire("click"); }
         else { vm.runInContext("renderBP()", ctx); if (rand() < 0.2) getEl("bpform").fire("submit"); if (rand() < 0.02) getEl("bp_clear").fire("click"); }
         // Reload saved history from storage, as a new app launch would
         if (rand() < 0.05) vm.runInContext(`heartHist = loadList(HEART_KEY); diabHist = loadList(DIAB_KEY); lungHist = loadList(LUNG_KEY); parkHist = loadList(PARK_KEY); breastHist = loadList(BREAST_KEY); kidneyHist = loadList(KIDNEY_KEY); thyHist = loadList(THY_KEY); strokeHist = loadList(STROKE_KEY); bpHist = loadList(BP_KEY); sxHist = loadList(SX_KEY); isExample = false;`, ctx);

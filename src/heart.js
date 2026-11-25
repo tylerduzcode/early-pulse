@@ -199,7 +199,7 @@ function renderHistory(){
   const pc=v=>isNum(v)?(v*100).toFixed(0)+"%":"–";
   const rows=all.slice(-7).reverse();
   $("histTable").innerHTML = rows.length ? `<tr><th>Date</th><th>HR</th><th>BP</th><th>SpO₂</th><th>HRV</th><th>Sleep</th><th>Heart model</th></tr>`+
-    rows.map(d=>`<tr><td>${d.date}</td><td>${show(d.hr)}</td><td>${show(d.sbp)}/${show(d.dbp)}</td><td>${show(d.spo2)}%</td><td>${show(d.hrv)}</td><td>${show(d.sleep)}h</td><td>${pc(d.risk)}</td></tr>`).join("") : "";
+    rows.map(d=>`<tr><td>${esc(d.date)}</td><td>${show(d.hr)}</td><td>${show(d.sbp)}/${show(d.dbp)}</td><td>${show(d.spo2)}%</td><td>${show(d.hrv)}</td><td>${show(d.sleep)}h</td><td>${pc(d.risk)}</td></tr>`).join("") : "";
   if(h.length<2){ $("chart").innerHTML=`<p class="note">Save at least two check-ins with heart rate and blood pressure to see a trend. Use "Load example history" to preview.</p>`; return; }
   const W=720,H=220,pl=40,pr=40,pt=18,pb=28;
   const x=i=>pl+i*(W-pl-pr)/(h.length-1);

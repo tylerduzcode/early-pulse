@@ -7,23 +7,23 @@
         <fieldset>
           <h3>Right now: BE FAST</h3>
           <div class="chks" id="sFastChks"></div>
-          <div class="chks"><label class="chk sym"><input type="checkbox" id="s_tia"> Had any of these that went away on their own (in the last few days)</label></div>
+          <div class="chks"><label class="chk sym"><input type="checkbox" id="st_tia"> Had any of these that went away on their own (in the last few days)</label></div>
         </fieldset>
         <fieldset>
           <h3>About you</h3>
           <div class="fields">
-            <label class="f">Age <span class="u">years</span><input id="s_age" type="number" min="18" max="110" value="66"></label>
-            <label class="f">Sex at birth<select id="s_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
-            <label class="f">Height <span class="u">inches</span><input id="s_height" type="number" min="36" max="96" value="69"></label>
-            <label class="f">Weight <span class="u">pounds</span><input id="s_weight" type="number" min="40" max="700" value="210"></label>
-            <label class="f">Systolic BP <span class="u">mmHg, blank = unknown</span><input id="s_sbp" type="number" min="70" max="260" value="146"></label>
-            <label class="f">Blood glucose <span class="u">mg/dL, blank = unknown</span><input id="s_gluc" type="number" min="40" max="500"></label>
-            <label class="f">Smoking<select id="s_smoking"><option value="">Prefer not to say</option><option value="never">Never</option><option value="former" selected>Former</option><option value="current">Current (or vapes)</option></select></label>
+            <label class="f">Age <span class="u">years</span><input id="st_age" type="number" min="18" max="110" value="66"></label>
+            <label class="f">Sex at birth<select id="st_sex"><option value="F">Female</option><option value="M" selected>Male</option></select></label>
+            <label class="f">Height <span class="u">inches</span><input id="st_height" type="number" min="36" max="96" value="69"></label>
+            <label class="f">Weight <span class="u">pounds</span><input id="st_weight" type="number" min="40" max="700" value="210"></label>
+            <label class="f">Systolic BP <span class="u">mmHg, blank = unknown</span><input id="st_sbp" type="number" min="70" max="260" value="146"></label>
+            <label class="f">Blood glucose <span class="u">mg/dL, blank = unknown</span><input id="st_gluc" type="number" min="40" max="500"></label>
+            <label class="f">Smoking<select id="st_smoking"><option value="">Prefer not to say</option><option value="never">Never</option><option value="former" selected>Former</option><option value="current">Current (or vapes)</option></select></label>
           </div>
           <div class="chks" id="sRiskChks"></div>
         </fieldset>
         <div class="btns"><button class="primary" type="submit">Save stroke check</button></div>
-        <p class="note" id="s_saveMsg" role="status"></p>
+        <p class="note" id="st_saveMsg" role="status"></p>
       </form>
       <div class="panel" aria-live="polite">
         <div id="sAlert"></div>
