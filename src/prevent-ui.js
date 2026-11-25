@@ -247,7 +247,7 @@ $("er_zip").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefaul
 $("er_geo").addEventListener("click",erGeo);
 
 /* ---------- Map of nearby emergency rooms (Leaflet). Offline by default; street tiles only if the person asks. ---------- */
-let erMap=null, erLayer=null, erBase=null, erStreet=null, erStreetOn=false, erGrid=null, erLast=null;
+let erMap=null, erLayer=null, erBase=null, erStreet=null, erStreetOn=false, erGrid=null, erLast=null, erStreetBlocked=false;
 const MILE=1609.34;
 const ERCOL = () => { const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
   return { A:v("--bad"), C:v("--warn"), R:v("--accent-2"), K:v("--ribbon"), V:v("--accent-3"), U:v("--muted"), you:v("--accent"), dot:v("--muted"), ring:erStreetOn?"#344262":v("--accent") }; };   // dark rings on light street tiles
@@ -271,9 +271,14 @@ function erDrawMap(pt, label, list){
   if(!erMap){
     erMap=L.map("er_map",{ zoomControl:true, attributionControl:true, preferCanvas:true });
     erBase=erDotLayer().addTo(erMap); erLayer=L.layerGroup().addTo(erMap);
+    erLast={pt,label,list};
+    erToggleStreet();          // real street map by default; falls back to the offline map if tiles can't load
   }
   erLast={pt,label,list};
   setTimeout(()=>erMap.invalidateSize(),0);
+  // Google Maps link for the same area (opens only if tapped; Google then sees this area)
+  $("er_gmaps").href="https://www.google.com/maps/search/emergency+room/@"+pt[0].toFixed(3)+","+pt[1].toFixed(3)+",10z";
+  $("er_gmaps").title="Opens Google Maps searching for emergency rooms around this area";
   const c=ERCOL(); erLayer.clearLayers();
   // radius rings at 10, 25 and 50 miles
   [10,25,50].forEach(mi=>{ L.circle(pt,{radius:mi*MILE, color:c.ring, weight:1.5, dashArray:"5 6", fill:mi===10, fillOpacity:.05, interactive:false}).addTo(erLayer);
@@ -295,7 +300,7 @@ function erDrawMap(pt, label, list){
   const cnt=mi=>list.filter(x=>x.d<=mi&&!x.h[9]).length;
   $("er_legend").innerHTML=[["A","Hospital"],["C","Critical Access"],["R","Rural Emergency"],["K","Children's"],["V","VA"],["U","Not listed: call first"]].map(([k,t])=>'<span><i style="background:'+c[k]+'"></i>'+t+"</span>").join("")+'<span><i style="background:'+c.you+'"></i>You</span>';
   $("er_mapnote").textContent="Confirmed emergency rooms within 10 miles: "+cnt(10)+" · 25 miles: "+cnt(25)+" · 50 miles: "+cnt(50)+". Numbers 1–3 mark the nearest. Tap a dot for details. Rings show straight-line distance; roads are longer."
-    + (erStreetOn?" Street map: © OpenStreetMap contributors.":" Offline map: each faint dot is a ZIP code area, so clusters are towns.");
+    + (erStreetOn?" Street map © OpenStreetMap contributors; their servers see which area you view.":(erStreetBlocked?" Street map couldn't load here; use Open in Google Maps for streets.":" Offline map: each faint dot is a ZIP code area, so clusters are towns."));
 }
 function erToggleStreet(){
   if(!erMap || typeof L==="undefined") return;
@@ -303,9 +308,10 @@ function erToggleStreet(){
   let errors=0;
   erStreet=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{ maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
   erStreet.on("tileerror",()=>{ if(++errors===3){ erMap.removeLayer(erStreet); erStreetOn=false; $("er_street").textContent="Show street map"; if(erBase) erBase.addTo(erMap); $("er_map").classList.remove("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
-    $("er_mapnote").textContent="Street map images couldn't load here (this page blocks outside images, or you're offline). The offline map is shown instead; the phone app can load street maps when online."; } });
-  erStreet.addTo(erMap); erStreet.bringToBack(); erStreetOn=true; $("er_street").textContent="Show offline map";
+    erStreetBlocked=true; $("er_street").textContent="Try street map again";
+    $("er_mapnote").textContent="Street map images couldn't load here, so the offline map is shown instead. The claude.ai page blocks outside images, and they also need an internet connection. Use \"Open in Google Maps\" for streets, or open Early Pulse in the phone app or a normal browser."; } });
+  erStreet.addTo(erMap); erStreet.bringToBack(); erStreetOn=true; erStreetBlocked=false; $("er_street").textContent="Use offline map (more private)";
   if(erBase) erMap.removeLayer(erBase); $("er_map").classList.add("street"); if(erLast) erDrawMap(erLast.pt,erLast.label,erLast.list);
-  $("er_mapnote").textContent="Street map loaded from OpenStreetMap: their servers see which map area you view (not your ZIP code or results). Tap a dot for details. © OpenStreetMap contributors.";
+  $("er_mapnote").textContent="Street map from OpenStreetMap. To draw it, their servers see which map area you're viewing (not your ZIP code or results). Prefer full privacy? Switch to the offline map. Tap a dot for details. © OpenStreetMap contributors.";
 }
 $("er_street").addEventListener("click",erToggleStreet);
