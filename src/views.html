@@ -9,8 +9,15 @@
 .tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
 .pick.heart .ico{background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .8rem var(--body);padding:4px 10px;border-radius:999px;border:1px solid var(--accent-3);background:var(--accent-soft);color:var(--ink)}
+button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(--line);color:var(--muted)}
+.sxhero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:14px;background:var(--surface);border:2px solid var(--accent-2);text-decoration:none;color:var(--ink)}
+.sxhero h2{font-size:1.35rem} .sxhero p{margin:4px 0 0;color:var(--muted);max-width:56ch}
+.sxhero .go{font-weight:700;color:var(--surface);background:var(--accent);border-radius:10px;padding:10px 16px;white-space:nowrap}
+.sxhero:hover{border-color:var(--accent)} .sxhero:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pick.lungs .ico{background:var(--ok-soft)} .pick.lungs .ico svg path{stroke:var(--ok)}
-.pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
+.pick.breast .ico{background:var(--ribbon-soft)}
 .pick.kidney .ico{background:var(--warn-soft)} .pick.kidney .ico svg path{stroke:var(--warn)}
 .pick.thyroid .ico{background:var(--accent-soft)} .pick.thyroid .ico svg path{stroke:var(--accent-2)}
 .pick.stroke .ico{background:var(--bad-soft)} .pick.stroke .ico svg path{stroke:var(--bad)}
@@ -70,6 +77,7 @@
       <p class="tag" id="tagline">Health checks that catch warning signs early, built on models trained with real patient data.</p>
     </div>
     <nav class="tabs" id="tabs" aria-label="Checks" hidden>
+      <a href="#symptoms" data-view="symptoms">Symptom checker</a>
       <a href="#heart" data-view="heart">Heart</a>
       <a href="#bp" data-view="bp">Blood pressure</a>
       <a href="#diabetes" data-view="diabetes">Diabetes</a>
@@ -90,7 +98,11 @@
       <strong>Early Pulse helps you know when to see a doctor. It does not diagnose you.</strong>
       <span>Each check explains your numbers and symptoms, flags warning signs, and tells you how soon to get care. Only a clinician can tell you what you have. <u>Read what this app is for →</u></span>
     </a>
-    <h2>Which check would you like to run?</h2>
+    <a class="sxhero" href="#symptoms">
+      <div style="min-width:0"><h2>I don't feel well. Should I see a doctor?</h2><p>Pick your symptoms or type them in your own words. Get a clear answer on how soon to get care, and what it might be.</p></div>
+      <span class="go">Start symptom checker →</span>
+    </a>
+    <h2>Or run a specific check</h2>
     <div class="picker">
       <a class="pick heart" href="#heart">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
@@ -135,7 +147,7 @@
         <span class="go">Start Parkinson's check →</span>
       </a>
       <a class="pick breast" href="#breast">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-1.2-3.2-4.2-6.2C5 12 6 7.5 9.2 7.5c1.5 0 2.4 1 2.8 2 .4-1 1.3-2 2.8-2C18 7.5 19 12 16.2 14.8 13.2 17.8 12 21 12 21z" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 3.5c1 1.2 1.6 2.4 2.5 4M14.5 3.5c-1 1.2-1.6 2.4-2.5 4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z" fill="var(--ribbon)"/></svg></span>
         <h2>Breast health check</h2>
         <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
         <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>

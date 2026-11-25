@@ -1,0 +1,50 @@
+  <!-- ============ SYMPTOM CHECKER ("I feel sick") ============ -->
+  <section id="view-symptoms" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="sxform" novalidate>
+        <h2>Symptom checker</h2>
+        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. You'll get a clear answer on whether to see a doctor and how soon.</p>
+        <fieldset>
+          <h3>Add a symptom in your own words</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="sx_text" type="text" list="sxWords" placeholder="e.g. throwing up, tummy ache, can't sleep" autocomplete="off" style="flex:1 1 200px;min-width:0;font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px">
+            <button id="sx_add" type="button">Add</button>
+          </div>
+          <datalist id="sxWords"></datalist>
+          <p class="note" id="sx_addMsg" role="status" style="margin:0"></p>
+        </fieldset>
+        <div id="sxGroups" style="display:flex;flex-direction:column;gap:14px"></div>
+        <fieldset>
+          <h3>A bit more about it</h3>
+          <div class="fields">
+            <label class="f">How long<select id="sx_dur"><option value="today">Started today</option><option value="days" selected>1–3 days</option><option value="week">4–7 days</option><option value="weeks">1–3 weeks</option><option value="long">More than 3 weeks</option></select></label>
+            <label class="f">How bad<select id="sx_sev"><option value="mild">Mild: can do normal things</option><option value="moderate" selected>Moderate: hard to do normal things</option><option value="severe">Severe: can't do normal things</option></select></label>
+            <label class="f">Temperature <span class="u">°F, blank = not measured</span><input id="sx_temp" type="number" step="0.1" min="90" max="110"></label>
+            <label class="f">Age <span class="u">years</span><input id="sx_age" type="number" min="0" max="110" value="35"></label>
+            <label class="f">Sex at birth<select id="sx_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="sx_preg"> Pregnant</label><label class="chk"><input type="checkbox" id="sx_immune"> Weakened immune system</label><label class="chk"><input type="checkbox" id="sx_chronic"> Heart, lung or kidney disease, or diabetes</label></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save this check</button><button id="sx_reset" type="button">Start over</button></div>
+        <p class="note" id="sx_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="sxSelected"></div>
+        <div id="sxAlert"></div>
+        <div id="sxCrisis"></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><div class="conds" id="sxMatches"></div></div>
+        <div id="sxCare"></div>
+        <p class="disclaim">This is a guide to how soon to get care, not a diagnosis. If something feels seriously wrong, trust that and get help. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>How the symptom checker works</h2></div>
+      <div class="prose">
+        <p>First it looks for emergency warning signs, like stroke signs, chest pain, struggling to breathe or throat swelling. Then it applies urgency rules: high fever, age, pregnancy, how severe and how long. Finally it compares your symptoms with about 40 conditions, from the common cold to appendicitis, using how often each condition causes each symptom (a Naive Bayes ranking, like the one in the heart and lung checks). Where the app has a detailed check for a condition, you can jump straight to it.</p>
+        <p class="note">The condition list covers common and dangerous causes, not everything. A symptom it doesn't recognize still counts: anything new, severe or lasting deserves a doctor's opinion.</p>
+      </div>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your past symptom checks</h2><span class="note" id="sxHistNote"></span></div><div class="tablewrap"><table id="sxHistTable"></table></div></section>
+  </section>
+

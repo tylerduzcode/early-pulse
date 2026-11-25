@@ -1,7 +1,13 @@
 # Early Pulse
 
 An early-warning health app prototype for people far from care. It helps you understand your numbers and
-symptoms and **know when to see a doctor**. It does not diagnose. It has ten separate checks:
+symptoms and **know when to see a doctor**. It does not diagnose. It starts with a **symptom checker** for "I don't feel well, should I see a doctor?": pick symptoms from about
+70 grouped by body area or type them in everyday words, add how long and how bad, and get one of four answers
+(call 911, see a doctor today, appointment in a few days, home care) plus the conditions that fit best, each
+linking to the detailed check. Emergency rules run first; about 40 conditions are ranked with Naive Bayes.
+`test_symptoms.js` runs 22 realistic scenarios against it.
+
+It also has ten separate checks:
 
 - **Heart check**: vitals, symptoms and clinic results. Flags emergencies, estimates heart disease with a
   logistic-regression model trained in the browser on 1,920 patients (UCI Heart Disease + a 1,000-patient
@@ -54,6 +60,7 @@ This is a learning prototype, not a medical device.
 | `data/heart-combined.csv` | UCI + India cardiovascular dataset (1,920 patients), what the app trains on |
 | `mobile/` | Capacitor project for iOS and Android (see `mobile/README.md`) |
 | `test_app.js` | Runs 50 random simulated patients through the heart check |
+| `test_symptoms.js` | 22 symptom-checker scenarios with the advice level and top match each should get |
 | `fuzz_test.js` | Fills every form field with random input and checks for crashes or broken text |
 
 ## Commands

@@ -17,17 +17,17 @@ body{margin:0;font:14px system-ui,sans-serif;-webkit-text-size-adjust:100%}img{m
 /* Palette: "Green Cactus" — slate #526281, denim #6279A3, cornflower #738CB8, mist #C3DCE8, cactus #344D24, peach #F8CAB1 on warm off-white */
 :root{
   --bg:#f4f1f0; --surface:#ffffff; --ink:#2a3245; --muted:#5d6984; --line:#dde2ea;
-  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec;
   --ok:#344d24; --ok-soft:#dfe8d6; --warn:#9c4f26; --warn-soft:#fbe2d3; --bad:#b3261e; --bad-soft:#f8dcd9;
   --display:"Manrope",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
@@ -144,8 +144,15 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
 .tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
 .pick.heart .ico{background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .8rem var(--body);padding:4px 10px;border-radius:999px;border:1px solid var(--accent-3);background:var(--accent-soft);color:var(--ink)}
+button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(--line);color:var(--muted)}
+.sxhero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:14px;background:var(--surface);border:2px solid var(--accent-2);text-decoration:none;color:var(--ink)}
+.sxhero h2{font-size:1.35rem} .sxhero p{margin:4px 0 0;color:var(--muted);max-width:56ch}
+.sxhero .go{font-weight:700;color:var(--surface);background:var(--accent);border-radius:10px;padding:10px 16px;white-space:nowrap}
+.sxhero:hover{border-color:var(--accent)} .sxhero:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pick.lungs .ico{background:var(--ok-soft)} .pick.lungs .ico svg path{stroke:var(--ok)}
-.pick.breast .ico{background:var(--bad-soft)} .pick.breast .ico svg path{stroke:var(--bad)}
+.pick.breast .ico{background:var(--ribbon-soft)}
 .pick.kidney .ico{background:var(--warn-soft)} .pick.kidney .ico svg path{stroke:var(--warn)}
 .pick.thyroid .ico{background:var(--accent-soft)} .pick.thyroid .ico svg path{stroke:var(--accent-2)}
 .pick.stroke .ico{background:var(--bad-soft)} .pick.stroke .ico svg path{stroke:var(--bad)}
@@ -205,6 +212,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
       <p class="tag" id="tagline">Health checks that catch warning signs early, built on models trained with real patient data.</p>
     </div>
     <nav class="tabs" id="tabs" aria-label="Checks" hidden>
+      <a href="#symptoms" data-view="symptoms">Symptom checker</a>
       <a href="#heart" data-view="heart">Heart</a>
       <a href="#bp" data-view="bp">Blood pressure</a>
       <a href="#diabetes" data-view="diabetes">Diabetes</a>
@@ -225,7 +233,11 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
       <strong>Early Pulse helps you know when to see a doctor. It does not diagnose you.</strong>
       <span>Each check explains your numbers and symptoms, flags warning signs, and tells you how soon to get care. Only a clinician can tell you what you have. <u>Read what this app is for →</u></span>
     </a>
-    <h2>Which check would you like to run?</h2>
+    <a class="sxhero" href="#symptoms">
+      <div style="min-width:0"><h2>I don't feel well. Should I see a doctor?</h2><p>Pick your symptoms or type them in your own words. Get a clear answer on how soon to get care, and what it might be.</p></div>
+      <span class="go">Start symptom checker →</span>
+    </a>
+    <h2>Or run a specific check</h2>
     <div class="picker">
       <a class="pick heart" href="#heart">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
@@ -270,7 +282,7 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
         <span class="go">Start Parkinson's check →</span>
       </a>
       <a class="pick breast" href="#breast">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-1.2-3.2-4.2-6.2C5 12 6 7.5 9.2 7.5c1.5 0 2.4 1 2.8 2 .4-1 1.3-2 2.8-2C18 7.5 19 12 16.2 14.8 13.2 17.8 12 21 12 21z" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 3.5c1 1.2 1.6 2.4 2.5 4M14.5 3.5c-1 1.2-1.6 2.4-2.5 4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z" fill="var(--ribbon)"/></svg></span>
         <h2>Breast health check</h2>
         <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
         <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>
@@ -1037,6 +1049,56 @@ label.f:has(input[aria-invalid="true"])::after{content:"Out of range, ignored";c
       <p class="note">The data's "high blood pressure" label is essentially a reading of 140/90 or higher, so a model that saw the readings would just relearn that rule. This model leaves the readings out and estimates high blood pressure from age, sex, BMI, smoking, diabetes, cholesterol, heart rate and glucose, so it can tell people who have never been measured whether to get checked. BMI and resting heart rate add real information beyond age. A second dataset you sent (hypertension_dataset.csv, 175,000 rows) was tested and left out: its labels are random, unrelated even to blood pressure itself.</p>
     </section>
     <section class="panel"><div class="panel-head"><h2>Your readings over time</h2><span class="note" id="bpHistNote"></span></div><div class="tablewrap"><table id="bpHistTable"></table></div></section>
+  </section>
+
+  <!-- ============ SYMPTOM CHECKER ("I feel sick") ============ -->
+  <section id="view-symptoms" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <form class="panel" id="sxform" novalidate>
+        <h2>Symptom checker</h2>
+        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. You'll get a clear answer on whether to see a doctor and how soon.</p>
+        <fieldset>
+          <h3>Add a symptom in your own words</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="sx_text" type="text" list="sxWords" placeholder="e.g. throwing up, tummy ache, can't sleep" autocomplete="off" style="flex:1 1 200px;min-width:0;font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px">
+            <button id="sx_add" type="button">Add</button>
+          </div>
+          <datalist id="sxWords"></datalist>
+          <p class="note" id="sx_addMsg" role="status" style="margin:0"></p>
+        </fieldset>
+        <div id="sxGroups" style="display:flex;flex-direction:column;gap:14px"></div>
+        <fieldset>
+          <h3>A bit more about it</h3>
+          <div class="fields">
+            <label class="f">How long<select id="sx_dur"><option value="today">Started today</option><option value="days" selected>1–3 days</option><option value="week">4–7 days</option><option value="weeks">1–3 weeks</option><option value="long">More than 3 weeks</option></select></label>
+            <label class="f">How bad<select id="sx_sev"><option value="mild">Mild: can do normal things</option><option value="moderate" selected>Moderate: hard to do normal things</option><option value="severe">Severe: can't do normal things</option></select></label>
+            <label class="f">Temperature <span class="u">°F, blank = not measured</span><input id="sx_temp" type="number" step="0.1" min="90" max="110"></label>
+            <label class="f">Age <span class="u">years</span><input id="sx_age" type="number" min="0" max="110" value="35"></label>
+            <label class="f">Sex at birth<select id="sx_sex"><option value="F" selected>Female</option><option value="M">Male</option></select></label>
+          </div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="sx_preg"> Pregnant</label><label class="chk"><input type="checkbox" id="sx_immune"> Weakened immune system</label><label class="chk"><input type="checkbox" id="sx_chronic"> Heart, lung or kidney disease, or diabetes</label></div>
+        </fieldset>
+        <div class="btns"><button class="primary" type="submit">Save this check</button><button id="sx_reset" type="button">Start over</button></div>
+        <p class="note" id="sx_saveMsg" role="status"></p>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div id="sxSelected"></div>
+        <div id="sxAlert"></div>
+        <div id="sxCrisis"></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><div class="conds" id="sxMatches"></div></div>
+        <div id="sxCare"></div>
+        <p class="disclaim">This is a guide to how soon to get care, not a diagnosis. If something feels seriously wrong, trust that and get help. <a href="#about">When to see a doctor</a></p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>How the symptom checker works</h2></div>
+      <div class="prose">
+        <p>First it looks for emergency warning signs, like stroke signs, chest pain, struggling to breathe or throat swelling. Then it applies urgency rules: high fever, age, pregnancy, how severe and how long. Finally it compares your symptoms with about 40 conditions, from the common cold to appendicitis, using how often each condition causes each symptom (a Naive Bayes ranking, like the one in the heart and lung checks). Where the app has a detailed check for a condition, you can jump straight to it.</p>
+        <p class="note">The condition list covers common and dangerous causes, not everything. A symptom it doesn't recognize still counts: anything new, severe or lasting deserves a doctor's opinion.</p>
+      </div>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Your past symptom checks</h2><span class="note" id="sxHistNote"></span></div><div class="tablewrap"><table id="sxHistTable"></table></div></section>
   </section>
 
 </div>
@@ -2651,9 +2713,268 @@ $("bpform").addEventListener("submit",e=>{ e.preventDefault(); const {b,cat}=ren
   $("bp_saveMsg").textContent = saveList(BP_KEY, bpHist) ? `Saved ${b.sys}/${b.dia}.` : "Saved for this visit only. This browser is blocking storage."; renderBPHistory(); });
 $("bp_clear").addEventListener("click",()=>{ bpHist=[]; saveList(BP_KEY,bpHist); $("bp_saveMsg").textContent="Blood pressure history cleared."; renderBPHistory(); });
 
+/* ================= SYMPTOM CHECKER: knowledge base =================
+   Symptom catalog (grouped by body area, with everyday words people type) and ~38 conditions.
+   Probabilities are rough "how often does this condition cause this symptom" values from medical references,
+   used for ranking only. Urgency: 0 home care, 1 see a doctor in a few days, 2 today, 3 emergency.
+   "check" links a condition to the app's detailed check for it. */
+const SX_GROUPS = [
+  ["General", [["fever","Fever or feeling feverish",["temperature","hot","feverish","fever"]],["chills","Chills or shaking",["shivering","chills"]],["fatigue","Very tired or weak",["tired","exhausted","no energy","weak","fatigue","drained"]],
+    ["aches","Body or muscle aches",["body aches","sore muscles","achy","aches"]],["coldsweat","Cold sweat or clammy",["clammy","sweaty","cold sweat"]],["nightsweats","Drenching night sweats",["night sweats","sweating at night"]],
+    ["weightloss","Losing weight without trying",["weight loss","losing weight"]],["weightgain","Gaining weight without eating more",["weight gain","gaining weight"]],["thirst","Very thirsty",["thirsty","dry mouth"]],
+    ["dizzy","Dizzy or lightheaded",["dizziness","lightheaded","light headed","woozy","room spinning","vertigo"]],["faint","Fainted or nearly fainted",["passed out","fainted","blacked out","fainting"]],
+    ["glands","Swollen glands in the neck",["swollen glands","swollen lymph nodes","lumps in neck"]],["feelcold","Feel cold when others don't",["always cold","cold all the time"]],["feelhot","Feel hot and sweaty when others don't",["always hot","overheating"]]]],
+  ["Head and mind", [["headache","Headache",["headache","head hurts","head pain","migraine"]],["worsthead","Sudden, severe headache (worst ever)",["worst headache","thunderclap headache","sudden bad headache"]],
+    ["stiffneck","Stiff neck (can't touch chin to chest)",["stiff neck","neck stiffness"]],["confusion","Confused or unusually drowsy",["confused","confusion","disoriented","not making sense","drowsy"]],
+    ["facedroop","Face drooping on one side",["face drooping","droopy face","face droop"]],["speech","Slurred speech or trouble finding words",["slurred speech","can't talk","trouble speaking"]],
+    ["numb","Weakness or numbness on one side",["numbness","one side weak","numb arm","numb leg","tingling one side"]],["vision","Vision changes",["blurry vision","double vision","vision loss","seeing spots","blurred vision"]],
+    ["anxiety","Anxious, panicky or on edge",["anxious","panic","panic attack","nervous","worried","anxiety"]],["lowmood","Low mood or lost interest in things",["sad","depressed","hopeless","down","depression"]],
+    ["selfharm","Thoughts of hurting yourself or not wanting to live",["suicidal","want to die","hurt myself","self harm","kill myself"]]]],
+  ["Ear, nose and throat", [["sorethroat","Sore throat",["sore throat","throat hurts","scratchy throat"]],["runnynose","Runny or stuffy nose",["runny nose","stuffy nose","congested","congestion","sneezing","blocked nose"]],
+    ["itchyeyes","Itchy, watery eyes or sneezing",["itchy eyes","watery eyes","allergies","hay fever"]],["earache","Earache",["ear pain","ear hurts","ear infection"]],["sinus","Pain or pressure in the face or forehead",["sinus","sinus pressure","face pain"]],
+    ["smell","Lost sense of smell or taste",["can't smell","can't taste","lost taste","lost smell"]],["swallow","Trouble swallowing",["hard to swallow","can't swallow","painful swallowing"]],
+    ["throatswell","Swelling of lips, tongue or throat",["swollen lips","swollen tongue","throat closing","throat swelling","tongue swelling"]]]],
+  ["Chest and breathing", [["chestpain","Chest pain, pressure or tightness",["chest pain","chest pressure","chest tightness","tight chest","heart pain"]],["sob","Short of breath",["short of breath","shortness of breath","out of breath","breathless","hard to breathe"]],
+    ["severesob","Struggling to breathe or can't speak full sentences",["can't breathe","gasping","struggling to breathe"]],["cough","Cough",["coughing","cough"]],["coughblood","Coughing up blood",["blood in cough","coughing blood"]],
+    ["wheeze","Wheezing",["wheezy","whistling breath","wheeze"]],["palp","Racing, pounding or fluttering heartbeat",["heart racing","palpitations","pounding heart","fast heartbeat","heart fluttering","irregular heartbeat"]]]],
+  ["Stomach and digestion", [["nausea","Nausea",["nauseous","sick to my stomach","queasy","nausea"]],["vomit","Vomiting",["throwing up","puking","throw up","vomiting","vomit"]],["diarrhea","Diarrhea",["loose stools","runs","diarrhea","diarrhoea"]],
+    ["abdpain","Stomach or belly pain",["stomach ache","belly pain","tummy ache","stomach pain","abdominal pain","cramps","stomach cramps"]],["rlq","Severe pain in the lower right belly",["lower right pain","appendix","right side belly pain"]],
+    ["heartburn","Heartburn or burning after meals",["heartburn","acid reflux","indigestion","reflux"]],["constip","Constipation",["constipated","can't poop"]],["blackstool","Black, tarry or bloody stools",["blood in stool","black stool","bloody poop","rectal bleeding"]],
+    ["vomitblood","Vomiting blood or what looks like coffee grounds",["throwing up blood","vomiting blood"]]]],
+  ["Urinary", [["burnpee","Burning or pain when peeing",["burning when i pee","painful urination","burns to pee","uti"]],["freqpee","Peeing more often than usual",["peeing a lot","frequent urination","always need to pee"]],
+    ["bloodpee","Blood in urine",["blood in pee","bloody urine","pink urine"]],["flank","Pain in the back or side, below the ribs",["kidney pain","side pain","flank pain"]],["littlepee","Peeing very little or not at all",["not peeing","can't pee","dark urine"]]]],
+  ["Skin", [["rash","Rash",["spots","rash","red spots"]],["spreadred","Red, warm, swollen skin that's spreading",["skin infection","red swollen skin","cellulitis"]],["hives","Hives (raised itchy welts)",["hives","welts"]],
+    ["mole","A mole or spot that's new or changing",["changing mole","new mole","weird mole"]],["slowheal","Cuts or sores that heal slowly",["wounds not healing","slow healing"]],["breast","Breast or armpit lump or change",["breast lump","lump in breast","armpit lump"]]]],
+  ["Muscles, joints and legs", [["legswell","One leg swollen, red or painful",["swollen calf","calf pain","leg swelling one side","blood clot"]],["ankles","Both ankles or feet swollen",["swollen ankles","swollen feet","puffy ankles"]],
+    ["joint","Joint pain",["sore joints","joint pain","arthritis"]],["back","Back pain",["back hurts","lower back pain","back pain"]],["tremor","Shaking hands or tremor",["shaky hands","tremor","shaking"]],
+    ["slowmove","Moving slowly or stiff",["stiffness","slow movements","stiff muscles"]]]],
+];
+const SX = {}; SX_GROUPS.forEach(([g, list]) => list.forEach(([id, label, words]) => SX[id] = { id, label, words, group: g }));
+
+const SX_CONDITIONS = [
+  // Emergencies
+  { id:"mi", name:"Heart attack", u:3, check:"heart", prior:.003, p:{chestpain:.85,sob:.5,nausea:.4,coldsweat:.5,dizzy:.3,fatigue:.4,palp:.2,back:.15},
+    about:"A blocked artery starves part of the heart of oxygen. Women, older adults and people with diabetes often have nausea, fatigue or breathlessness instead of crushing chest pain." },
+  { id:"stroke", name:"Stroke", u:3, check:"stroke", prior:.002, p:{facedroop:.7,numb:.8,speech:.7,vision:.4,worsthead:.3,confusion:.3,dizzy:.3},
+    about:"Blood flow to part of the brain is blocked or bleeding. Treatment works best in the first few hours." },
+  { id:"pe", name:"Blood clot in the lung (pulmonary embolism)", u:3, check:"lungs", prior:.001, p:{sob:.85,chestpain:.6,legswell:.35,coughblood:.2,palp:.4,faint:.15},
+    about:"A clot, usually from a leg vein, travels to the lungs. Sudden breathlessness and sharp chest pain are typical." },
+  { id:"anaph", name:"Severe allergic reaction (anaphylaxis)", u:3, check:null, prior:.001, p:{throatswell:.9,hives:.7,sob:.6,wheeze:.4,dizzy:.3,vomit:.2},
+    about:"A whole-body allergic reaction that can close the airway. Use an epinephrine auto-injector if you have one, then call 911." },
+  { id:"mening", name:"Meningitis", u:3, check:null, prior:.0003, p:{fever:.9,headache:.85,stiffneck:.8,confusion:.4,rash:.3,vomit:.5,worsthead:.3},
+    about:"Infection of the lining around the brain. Fever, headache and a stiff neck together need emergency care." },
+  { id:"sepsis", name:"Sepsis (body-wide reaction to infection)", u:3, check:null, prior:.001, p:{fever:.8,chills:.6,confusion:.5,palp:.5,sob:.5,dizzy:.5,faint:.2,littlepee:.3,coldsweat:.3},
+    about:"An infection that spreads and starts affecting organs. Confusion, a fast heartbeat, fast breathing or very little urine with an infection are warning signs." },
+  { id:"gibleed", name:"Bleeding in the stomach or bowel", u:3, check:null, prior:.001, p:{blackstool:.9,vomitblood:.5,dizzy:.4,faint:.2,fatigue:.4,abdpain:.3},
+    about:"Black or bloody stools, or vomiting blood, can mean internal bleeding." },
+  // Today
+  { id:"append", name:"Appendicitis", u:2, check:null, prior:.002, p:{rlq:.9,abdpain:.85,nausea:.7,vomit:.5,fever:.5},
+    about:"Inflamed appendix. Pain often starts near the belly button and moves to the lower right. It needs an emergency department today." },
+  { id:"pneu", name:"Pneumonia", u:2, check:"lungs", prior:.01, p:{cough:.85,fever:.75,sob:.6,chills:.6,fatigue:.7,chestpain:.3,confusion:.1},
+    about:"A lung infection. More serious in older adults and people with other conditions." },
+  { id:"asthma", name:"Asthma or COPD flare", u:2, check:"lungs", prior:.015, p:{wheeze:.85,sob:.9,cough:.6,severesob:.2,chestpain:.2},
+    about:"Narrowed airways. Use your rescue inhaler; get help if it isn't working." },
+  { id:"kidinf", name:"Kidney infection", u:2, check:"kidney", prior:.004, p:{flank:.8,fever:.75,burnpee:.6,freqpee:.5,nausea:.5,vomit:.3,chills:.5},
+    about:"A bladder infection that has spread to the kidneys. Needs antibiotics soon." },
+  { id:"afib", name:"Irregular heart rhythm (atrial fibrillation)", u:2, check:"heart", prior:.005, p:{palp:.85,dizzy:.4,sob:.4,fatigue:.5,chestpain:.2},
+    about:"An irregular, often fast heartbeat that raises stroke risk." },
+  { id:"hf", name:"Heart failure", u:2, check:"heart", prior:.004, p:{sob:.8,ankles:.7,fatigue:.7,cough:.3,weightgain:.3},
+    about:"The heart can't pump well enough, so fluid builds up in the lungs and legs." },
+  { id:"dvt", name:"Blood clot in the leg (DVT)", u:2, check:null, prior:.002, p:{legswell:.9},
+    about:"A clot in a deep leg vein. It can travel to the lungs, so it needs to be checked today." },
+  { id:"cellulitis", name:"Skin infection (cellulitis)", u:2, check:null, prior:.005, p:{spreadred:.9,fever:.4,chills:.2},
+    about:"A bacterial skin infection. Draw around the red area; if it spreads, get seen today." },
+  // A few days
+  { id:"flu", name:"Flu or COVID-19", u:1, check:"lungs", prior:.06, p:{fever:.7,cough:.7,aches:.65,fatigue:.8,sorethroat:.5,headache:.55,smell:.3,chills:.5,runnynose:.4},
+    about:"Viral infections that usually pass in about a week. Antiviral medicine helps most in the first 2–5 days if you're high risk.",
+    care:"Rest, fluids, and fever reducers. Test for COVID-19. If you're 65+, pregnant or have a long-term condition, call a clinic early about antivirals." },
+  { id:"strep", name:"Strep throat", u:1, check:null, prior:.02, p:{sorethroat:.95,fever:.7,glands:.7,headache:.4,swallow:.5}, absent:{cough:.05,runnynose:.1},
+    about:"A bacterial throat infection treated with antibiotics. Usually no cough or runny nose.",
+    care:"A quick strep test at a clinic or urgent care tells you if you need antibiotics." },
+  { id:"sinus", name:"Sinus infection", u:1, check:null, prior:.04, p:{sinus:.85,runnynose:.7,headache:.5,fever:.2,fatigue:.4},
+    about:"Usually viral and clears in 10 days. See a doctor if it lasts longer or gets worse after improving.", care:"Saline rinses, fluids and rest usually help." },
+  { id:"ear", name:"Ear infection", u:1, check:null, prior:.02, p:{earache:.9,fever:.4}, about:"Common after a cold. Many clear on their own in a few days.", care:"Pain relievers help. See a doctor if it lasts more than 2–3 days or there's discharge." },
+  { id:"uti", name:"Urinary tract infection", u:1, check:null, prior:.04, p:{burnpee:.9,freqpee:.85,bloodpee:.3,abdpain:.3},
+    about:"A bladder infection, very common in women. Usually needs antibiotics.", care:"Many clinics treat UTIs by phone or telehealth. Drink plenty of water." },
+  { id:"tb", name:"Tuberculosis (TB)", u:1, check:"lungs", prior:.0005, p:{cough:.9,nightsweats:.55,weightloss:.6,coughblood:.3,fever:.5,fatigue:.7}, longCough:true,
+    about:"A lung infection that develops over weeks. Curable; health departments often test and treat for free." },
+  { id:"diab", name:"High blood sugar (diabetes)", u:1, check:"diabetes", prior:.01, p:{thirst:.85,freqpee:.8,fatigue:.6,weightloss:.4,vision:.4,slowheal:.4},
+    about:"Thirst, peeing a lot and tiredness together are classic signs of high blood sugar." },
+  { id:"hypothy", name:"Underactive thyroid", u:1, check:"thyroid", prior:.01, p:{fatigue:.8,weightgain:.6,constip:.5,lowmood:.4,feelcold:.6},
+    about:"The thyroid makes too little hormone, slowing the body down. A TSH blood test checks it." },
+  { id:"hyperthy", name:"Overactive thyroid", u:1, check:"thyroid", prior:.004, p:{palp:.7,weightloss:.6,anxiety:.6,tremor:.6,diarrhea:.3,feelhot:.6},
+    about:"Too much thyroid hormone speeds the body up. A TSH blood test checks it." },
+  { id:"ckd", name:"Kidney problems", u:1, check:"kidney", prior:.005, p:{ankles:.6,fatigue:.6,littlepee:.3,nausea:.3},
+    about:"Kidney disease is often silent; a blood and urine test can check it." },
+  { id:"depress", name:"Depression", u:1, check:null, prior:.03, p:{lowmood:.9,fatigue:.7,selfharm:.2,weightloss:.2,weightgain:.2},
+    about:"Very common and very treatable with talk therapy, medicine or both. Telehealth counseling works well.", care:"Talk to a clinician or counselor. You can call or text 988 any time." },
+  { id:"anxiety", name:"Anxiety or panic attacks", u:1, check:null, prior:.03, p:{anxiety:.9,palp:.7,sob:.5,chestpain:.4,dizzy:.5,numb:.2},
+    about:"Can cause real physical symptoms like a racing heart and breathlessness. A first episode should be checked to rule out heart problems.",
+    care:"Slow breathing (in for 4, out for 6) helps during an attack. Counseling works well, including by video." },
+  { id:"parkinsons", name:"Parkinson's disease", u:1, check:"parkinsons", prior:.002, p:{tremor:.8,slowmove:.7,constip:.3,lowmood:.2},
+    about:"A slowly developing movement disorder. Only a clinician can diagnose it." },
+  { id:"breast", name:"Breast change", u:1, check:"breast", prior:.003, p:{breast:.95}, about:"Most breast lumps aren't cancer, but every new one should be examined within a week or two." },
+  { id:"mole", name:"Changing mole (skin cancer warning sign)", u:1, check:null, prior:.005, p:{mole:.95},
+    about:"Check ABCDE: Asymmetry, uneven Border, several Colors, Diameter over 6 mm, Evolving. See a doctor within a few weeks." },
+  { id:"dehyd", name:"Dehydration", u:1, check:null, prior:.02, p:{dizzy:.6,thirst:.8,littlepee:.7,fatigue:.6,headache:.4},
+    about:"Not enough fluid, often from heat, vomiting or diarrhea.", care:"Sip water or an oral rehydration drink. Get help if you can't keep fluids down or stop peeing." },
+  // Home care
+  { id:"cold", name:"Common cold", u:0, check:"lungs", prior:.2, p:{runnynose:.85,sorethroat:.7,cough:.6,headache:.3,fatigue:.4,fever:.2},
+    about:"A mild viral infection that clears in 7–10 days.", care:"Rest, fluids, honey for cough (not for babies under 1), and saline for a stuffy nose." },
+  { id:"allergy", name:"Allergies", u:0, check:null, prior:.08, p:{runnynose:.8,itchyeyes:.85,sorethroat:.2,cough:.2},
+    about:"Your immune system reacting to pollen, dust or pets. Itchy eyes are a key clue.", care:"Over-the-counter antihistamines and avoiding triggers help." },
+  { id:"gastro", name:"Stomach bug or food poisoning", u:0, check:null, prior:.08, p:{diarrhea:.85,vomit:.7,nausea:.8,abdpain:.6,fever:.3,aches:.3},
+    about:"Usually a virus or contaminated food; most people improve in 1–3 days.", care:"Sip fluids often. Get help for blood in stool, signs of dehydration, or symptoms lasting more than 3 days." },
+  { id:"migraine", name:"Migraine or tension headache", u:0, check:null, prior:.05, p:{headache:.95,nausea:.5,vision:.3,dizzy:.3},
+    about:"Common headache types. A sudden 'worst ever' headache is different and needs emergency care.", care:"Rest in a dark, quiet room, drink water, and take a pain reliever early." },
+  { id:"gerd", name:"Acid reflux", u:0, check:"heart", prior:.05, p:{heartburn:.9,chestpain:.4,cough:.2,nausea:.3},
+    about:"Stomach acid rising into the food pipe. Chest pain with exertion, sweating or breathlessness is not reflux until a heart cause is ruled out.", care:"Smaller meals, avoid eating before bed, and try an antacid." },
+  { id:"strain", name:"Muscle strain or joint pain", u:0, check:null, prior:.05, p:{back:.7,joint:.6,aches:.4},
+    about:"Most back and joint pain improves in a few weeks.", care:"Stay gently active, use heat or ice, and a pain reliever. See a doctor if there's numbness, weakness, or loss of bladder control." },
+];
+const SX_URG = [["Home care is probably fine","ok"],["Make an appointment in the next few days","warn"],["See a doctor today","warn"],["Call 911 now","bad"]];
+const SX_CHECK_NAMES = { heart:"Heart check", lungs:"Lung disease check", stroke:"Stroke check", kidney:"Kidney check", diabetes:"Diabetes check", thyroid:"Thyroid check", parkinsons:"Parkinson's check", breast:"Breast health check", bp:"Blood pressure check" };
+
+/* ================= SYMPTOM CHECKER: logic ================= */
+const SX_KEY = "earlypulse.symptoms.v1";
+let sxHist = loadList(SX_KEY);
+let sxCustom = [];          // symptoms typed in that the app doesn't recognize
+const CHRONIC = ["diab","hypothy","hyperthy","ckd","depress","parkinsons","hf","tb"], ACUTE = ["cold","flu","gastro","strep","ear","sinus","uti","pneu","append","kidinf","mening","anaph"];
+
+function sxFind(text){
+  const t = text.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+  if(!t) return null;
+  for(const s of Object.values(SX)) if(s.label.toLowerCase()===t || s.words.includes(t)) return s;
+  for(const s of Object.values(SX)) if(s.words.some(w=>w.length>=4 && (t.includes(w) || w.includes(t) && t.length>=5))) return s;
+  return null;
+}
+function readSx(){
+  const x={ dur:$("sx_dur").value, sev:$("sx_sev").value, temp:num("sx_temp"), age:num("sx_age"), sex:$("sx_sex").value, preg:on("sx_preg"), immune:on("sx_immune"), chronic:on("sx_chronic") };
+  x.on = Object.keys(SX).filter(id=>on("sx_"+id));
+  x.has = id => x.on.includes(id);
+  if(isFinite(x.temp) && x.temp>=100.4 && !x.has("fever")) x.on.push("fever");     // a measured fever counts as the symptom
+  return x;
+}
+function sxMatch(x){
+  const scores = SX_CONDITIONS.map(c=>{
+    let prior=c.prior;
+    if(x.dur==="long" || x.dur==="weeks"){ if(CHRONIC.includes(c.id)) prior*=3; if(ACUTE.includes(c.id)) prior*=x.dur==="long"?0.2:0.5; }
+    if(x.dur==="today" || x.dur==="days"){ if(CHRONIC.includes(c.id)) prior*=0.5; }
+    if(c.longCough && x.has("cough")) prior*= x.dur==="long"?20:(x.dur==="weeks"?3:0.05);
+    if(x.age>=65 && ["mi","stroke","pneu","afib","hf","sepsis"].includes(c.id)) prior*=2;
+    if(x.age<40 && ["mi","stroke","afib","hf","parkinsons"].includes(c.id)) prior*=0.3;
+    if(x.sex==="M" && c.id==="uti") prior*=0.3;
+    if(x.chronic && ["pneu","hf","ckd","sepsis"].includes(c.id)) prior*=1.5;
+    let ll=Math.log(prior);
+    x.on.forEach(s=>{ ll+=Math.log((c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03); });
+    Object.entries(c.p).forEach(([s,p])=>{ if(p>=0.7 && !x.has(s)) ll+=Math.log(1-p); });
+    return {c, ll};
+  });
+  const m=Math.max(...scores.map(s=>s.ll)), t=scores.reduce((a,s)=>a+Math.exp(s.ll-m),0);
+  return scores.map(s=>({...s, p:Math.exp(s.ll-m)/t})).sort((a,b)=>b.p-a.p);
+}
+function sxUrgency(x, matches){
+  const h=x.has, R=[[],[],[],[]], add=(lvl,msg)=>R[lvl].push(msg);
+  const fever = h("fever");
+  if(h("facedroop")||h("speech")||h("numb")) add(3,"Face drooping, slurred speech or one-sided weakness can be a stroke. Note the time it started.");
+  if(h("worsthead")) add(3,"A sudden, severe 'worst ever' headache can be bleeding in the brain.");
+  if(h("severesob")) add(3,"Struggling to breathe is an emergency.");
+  if(h("throatswell")) add(3,"Swelling of the lips, tongue or throat can block the airway. Use an epinephrine auto-injector if you have one.");
+  if(h("chestpain")) (x.age>=30||h("sob")||h("coldsweat")||h("nausea")||h("faint")||h("dizzy")) ? add(3,"Chest pain or pressure can be a heart attack, especially with sweating, nausea, breathlessness or dizziness.") : add(2,"New chest pain should be checked today.");
+  if(h("confusion")) (fever||x.age>=65||h("dizzy")) ? add(3,"New confusion with fever, dizziness or in an older adult can be a serious infection or stroke.") : add(2,"New confusion or unusual drowsiness should be checked today.");
+  if(h("vomitblood")) add(3,"Vomiting blood can mean bleeding inside the stomach.");
+  if(h("blackstool")) (h("dizzy")||h("faint")) ? add(3,"Black or bloody stools with dizziness can mean serious internal bleeding.") : add(2,"Black, tarry or bloody stools should be checked today.");
+  if(h("stiffneck") && (fever||h("headache"))) add(3,"Fever or headache with a stiff neck can be meningitis.");
+  if(fever && (h("confusion")||h("littlepee")) && (h("palp")||h("sob"))) add(3,"Fever with confusion or little urine plus a racing heart or fast breathing can be sepsis.");
+  if(h("faint")) (h("chestpain")||h("palp")) ? add(3,"Fainting with chest pain or a racing heart can be a heart rhythm problem.") : add(2,"Fainting should be checked today.");
+  if(h("rlq")) add(2,"Severe lower-right belly pain can be appendicitis. Go to an emergency department or urgent care today.");
+  if(h("legswell")) add(2,"One swollen, painful leg can be a blood clot. Get it checked today.");
+  if(h("spreadred")) fever ? add(2,"Spreading redness with fever is a skin infection that needs antibiotics today.") : add(1,"Draw a line around the red area. If it spreads, get seen today.");
+  if(h("flank") && fever) add(2,"Back or side pain with fever can be a kidney infection.");
+  if(h("littlepee")) add(2,"Peeing very little or not at all can mean dehydration or a kidney problem.");
+  if(h("coughblood")) add(2,"Coughing up blood should be checked today. Call 911 if it's more than a teaspoon.");
+  if(h("vision")) add(2,"Sudden vision changes should be checked today.");
+  if(h("sob")) add(2,"Shortness of breath should be checked today.");
+  if(h("palp") && (h("dizzy")||h("sob"))) add(2,"A racing heartbeat with dizziness or breathlessness should be checked today.");
+  if(isFinite(x.temp) && x.temp>=(x.age>=65?102:103)) add(2,`A temperature of ${x.temp}°F is high${x.age>=65?" for someone over 65":""}.`);
+  if(fever && x.age<1) add(2,"Any fever in a baby under 1 should be checked by a doctor today (under 3 months: go now).");
+  if(fever && (x.preg||x.immune)) add(2,`Fever ${x.preg?"during pregnancy":"with a weakened immune system"} should be checked today.`);
+  if(fever && x.age>=65 && (h("cough")||h("burnpee"))) add(2,"Infections can turn serious faster after 65.");
+  if(x.sev==="severe") add(2,"Symptoms that stop you doing normal things should be seen today.");
+  if(x.dur==="long") add(1,`Symptoms lasting more than 3 weeks should be checked${h("cough")?", including a TB test for a cough this long":""}.`);
+  if(x.dur==="weeks" && x.sev!=="mild") add(1,"Symptoms lasting 1–3 weeks that aren't improving are worth a visit.");
+  if(x.dur==="week" && x.sev==="moderate" && fever) add(1,"A fever lasting several days should be checked.");
+  if(h("breast")) add(1,"Any new breast or armpit lump should be examined within 1–2 weeks.");
+  if(h("mole")) add(1,"A new or changing mole should be looked at within a few weeks.");
+  if(h("weightloss")||h("nightsweats")) add(1,"Unexplained weight loss or night sweats should be checked.");
+  if(h("bloodpee")) add(1,"Blood in the urine should be checked.");
+  if(h("thirst") && h("freqpee")) add(1,"Thirst and peeing a lot can be high blood sugar. Get a glucose or HbA1c test.");
+  if(h("tremor")||h("slowmove")) add(1,"New shaking or slowness is worth mentioning to a doctor.");
+  if(sxCustom.length && x.sev!=="mild") add(1,"Some of your symptoms aren't in this checker's list. If they're new or worrying, get them looked at.");
+  // The best-matching condition can raise the level too (soft matches never trigger 911 on their own)
+  const top = matches[0];
+  if(top && top.p>=0.25 && x.on.length) { const u=Math.min(top.c.u, 2); if(u>0 && !R.slice(u).some(r=>r.length)) add(u, `Your symptoms fit ${top.c.name.toLowerCase()} best, which usually needs ${u===2?"a doctor today":"a visit in the next few days"}.`); }
+  const level = [3,2,1,0].find(l=>R[l].length) ?? 0;
+  return { level, reasons:R };
+}
+function renderSx(){
+  const x=readSx();
+  const chips=[...x.on.filter(id=>SX[id]).map(id=>(id==="fever"&&!on("sx_fever")) ? `<span class="chip">Fever (from your temperature)</span>` : `<button type="button" class="chip" data-rm="${id}" title="Remove">${SX[id].label} ×</button>`), ...sxCustom.map((t,i)=>`<button type="button" class="chip custom" data-rmc="${i}" title="Remove">${t.replace(/[<>&"]/g,"")} ×</button>`)];
+  $("sxSelected").innerHTML = chips.length ? `<div class="factors"><h3>Your symptoms (${chips.length})</h3><div class="chips">${chips.join("")}</div>${sxCustom.length?`<span class="note">Grey ones aren't in the checker's list, but they still count toward whether to see a doctor.</span>`:""}</div>` : "";
+  const none = !x.on.length && !sxCustom.length;
+  const matches = none ? [] : sxMatch(x), u = sxUrgency(x, matches);
+  if(none) $("sxAlert").innerHTML=`<div class="alert ok"><strong>Tell me what's going on</strong><span>Tick your symptoms on the left or type them in. If you think it's an emergency, call 911 now.</span></div>`;
+  else {
+    const [title,tone]=SX_URG[u.level], list=[...u.reasons[u.level], ...(u.level<3?[]:u.reasons[2])];
+    const sub = u.level===3?"Don't drive yourself. Tell the dispatcher your symptoms and when they started."
+      : u.level===2?"Call your doctor's office now. If it's closed, go to urgent care, or the emergency department if symptoms are getting worse. Far from care? A nurse line or telehealth visit can tell you where to go."
+      : u.level===1?"Call your clinic for an appointment, or book a telehealth visit. Go sooner if things get worse."
+      : "Rest and look after yourself at home. Get help if any of the warning signs below appear.";
+    $("sxAlert").innerHTML=`<div class="alert ${tone}"><strong>${title}</strong><span>${sub}</span>${list.length?`<ul>${list.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}</div>`;
+  }
+  $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
+  const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
+  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map(m=>{ const [ut,tone]=SX_URG[m.c.u];
+    return `<div class="cond" style="cursor:default"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note" style="grid-column:1/-1">${m.c.about}</span><span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1"><span class="pill ${tone}">${m.c.u===3?"Emergency":m.c.u===2?"Same day":m.c.u===1?"See a doctor":"Usually home care"}</span>${m.c.check?`<a class="back" href="#${m.c.check}">Open the ${SX_CHECK_NAMES[m.c.check]} →</a>`:""}</span></div>`; }).join("")
+    + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
+  const top=matches[0];
+  $("sxCare").innerHTML = (!none && u.level<=1) ? `<div style="display:flex;flex-direction:column;gap:8px"><h3>${u.level===0?"Looking after yourself":"Until you're seen"}</h3><ul class="tips">${top&&top.c.care?`<li>${top.c.care}</li>`:""}<li>Rest and drink plenty of fluids. Acetaminophen or ibuprofen can ease fever and aches if they're safe for you.</li><li>Get help sooner if you have trouble breathing, chest pain, confusion, can't keep fluids down, stop peeing, or a fever lasts more than 3 days or comes back after getting better.</li></ul></div>` : "";
+  renderSxHistory();
+  return {x, u, top};
+}
+function sxAdd(){
+  const raw=$("sx_text").value.trim(); if(!raw) return;
+  const parts=raw.split(/,| and |;/).map(s=>s.trim()).filter(Boolean), msgs=[];
+  parts.forEach(p=>{ const s=sxFind(p);
+    if(s){ $("sx_"+s.id).checked=true; msgs.push(`Added "${s.label}"`); }
+    else if(!sxCustom.some(c=>c.toLowerCase()===p.toLowerCase())){ sxCustom.push(p.slice(0,60)); msgs.push(`Added "${p.slice(0,60)}" (not in the list, but it still counts)`); }
+  });
+  $("sx_text").value=""; $("sx_addMsg").textContent=msgs.join(". ")+"."; renderSx();
+}
+function renderSxHistory(){
+  const rows=sxHist.slice(-10).reverse();
+  $("sxHistNote").textContent = sxHist.length ? `${sxHist.length} saved` : "No saved checks yet";
+  $("sxHistTable").innerHTML = rows.length ? `<tr><th>Date</th><th>Symptoms</th><th>Advice</th><th>Best match</th></tr>`+rows.map(h=>`<tr><td>${h.date}</td><td style="font-family:var(--body)">${h.symptoms}</td><td style="font-family:var(--body)">${h.advice}</td><td style="font-family:var(--body)">${h.top||"–"}</td></tr>`).join("")
+    : `<tr><td class="note" style="font-family:var(--body)">Saved checks help you tell a doctor how your symptoms changed.</td></tr>`;
+}
+$("sxGroups").innerHTML = SX_GROUPS.map(([g,list])=>`<fieldset><h3>${g}</h3><div class="chks">${list.map(([id,label])=>`<label class="chk${["facedroop","speech","numb","worsthead","severesob","throatswell","chestpain","selfharm","vomitblood","confusion"].includes(id)?" sym":""}"><input type="checkbox" id="sx_${id}"> ${label}</label>`).join("")}</div></fieldset>`).join("");
+$("sxWords").innerHTML = [...new Set(Object.values(SX).flatMap(s=>[s.label.toLowerCase(), ...s.words]))].sort().map(w=>`<option value="${w}"></option>`).join("");
+$("sxform").addEventListener("input",e=>{ if(e.target.id!=="sx_text") renderSx(); });
+$("sxform").addEventListener("change",e=>{ if(e.target.id!=="sx_text") renderSx(); });
+$("sx_add").addEventListener("click",sxAdd);
+$("sx_text").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); sxAdd(); } });
+$("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }
+  renderSx(); });
+$("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; renderSx(); });
+$("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x,u,top}=renderSx();
+  if(!x.on.length && !sxCustom.length){ $("sx_saveMsg").textContent="Add at least one symptom to save."; return; }
+  sxHist.push({date:fmtDate(new Date()), symptoms:[...x.on.filter(id=>SX[id]).map(id=>SX[id].label), ...sxCustom].join("; ").slice(0,200), advice:SX_URG[u.level][0], top:top?top.c.name:""});
+  $("sx_saveMsg").textContent = saveList(SX_KEY, sxHist) ? "Saved. Show this to your doctor if you go." : "Saved for this visit only. This browser is blocking storage."; renderSxHistory(); });
+
 /* ================= Router: home picker and the separate checks ================= */
-const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","about"];
-let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false;
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","symptoms","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false, sxStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -2668,6 +2989,7 @@ function route(){
   if(v==="thyroid" && !thyStarted){ thyStarted=true; renderThyCard(); renderThy(); }
   if(v==="stroke" && !strokeStarted){ strokeStarted=true; renderStrokeCard(); renderStroke(); }
   if(v==="bp" && !bpStarted){ bpStarted=true; renderBPCard(); renderBP(); }
+  if(v==="symptoms" && !sxStarted){ sxStarted=true; renderSx(); }
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
