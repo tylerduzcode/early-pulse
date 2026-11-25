@@ -28,7 +28,7 @@ function renderStroke(){
   const s=readStroke(), fast=SFAST.filter(([k])=>s[k]);
   let alert;
   if(fast.length) alert=["bad","Call 911 now",`Stroke signs: ${fast.map(([,l])=>l.replace(/^[A-Z]: /,"")).join("; ")}. Note the time they started: clot-busting treatment works best within the first few hours. Don't drive yourself. Many rural hospitals connect to stroke specialists by video (telestroke).`];
-  else if(s.tia) alert=["bad","Get care today","Stroke symptoms that went away can be a mini-stroke (TIA). About 1 in 10 people have a full stroke within weeks, often in the first two days. Go to an emergency department today, or call 911 if symptoms come back."];
+  else if(s.tia) alert=["bad","Get care today","Stroke symptoms that went away can be a mini-stroke (TIA). About 1 in 10 people have a full stroke within 3 months, and about half of those happen in the first two days. Go to an emergency department today, or call 911 if symptoms come back."];
   else if(s.sbp>=180) alert=["warn","Check your blood pressure again",`A systolic reading of ${s.sbp} is very high. Rest 5 minutes and recheck. If it's still 180 or higher, contact a clinician today; call 911 if you have any stroke signs, chest pain or a severe headache.`];
   else alert=["ok","No stroke signs right now","Learn BE FAST so you can act quickly for yourself or someone else."];
   $("sAlert").innerHTML=`<div class="alert ${alert[0]}"><strong>${alert[1]}</strong><span>${alert[2]}</span></div>`;

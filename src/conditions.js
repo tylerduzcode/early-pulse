@@ -113,7 +113,9 @@ function matchConditions(r, modelP){
   const any = Object.values(sym).some(Boolean);
   const scores = Object.entries(CONDITIONS).map(([id,c])=>{
     let prior=c.prior;
-    if((id==="mi"||id==="cad") && modelP!=null) prior*=Math.min(3,Math.max(.3,modelP/.45));
+    // The trained heart model is evidence about coronary artery disease, so scale by its odds vs. the data's base rate (45% → odds 0.82)
+    if(id==="cad" && modelP!=null) prior*=Math.min(20,Math.max(.2,(modelP/(1-modelP))/(.45/.55)));
+    if(id==="mi" && modelP!=null) prior*=Math.min(3,Math.max(.3,modelP/.45));
     if(r.diab){ if(id==="hypo") prior*=3; if(id==="mi") prior*=1.5; }
     if(r.age>=65 && ["mi","stroke","afib","hf","pneu"].includes(id)) prior*=2;
     if(r.smoke && ["mi","stroke","pe","pneu"].includes(id)) prior*=1.5;

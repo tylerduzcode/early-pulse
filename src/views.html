@@ -3,7 +3,8 @@
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--band);color:var(--on-band);border-radius:14px;padding:18px 20px;border-bottom:4px solid var(--peach)}
 .topbar h1{color:var(--on-band)} .topbar h1 svg polyline{stroke:var(--peach)}
 .topbar .tag{color:#dfe6f2}
-.tabs{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:3px;gap:3px}
+.tabs{display:flex;flex-wrap:wrap;max-width:100%;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:3px;gap:3px}
+.topbar > div{min-width:0}
 .tabs a{font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:7px;color:#e6ecf6;text-decoration:none}
 .tabs a[aria-current="page"]{background:var(--peach);color:#2a3245}
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}

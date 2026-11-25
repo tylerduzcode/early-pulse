@@ -113,7 +113,10 @@ button:hover{filter:brightness(1.06)}
 table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)} th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
 td{font-family:var(--mono)}
-.tablewrap{overflow-x:auto}
+.tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+/* Each check is a .wrap inside the page .wrap: stretch it to the page width instead of sizing to its widest content */
+.wrap > .wrap{margin:0;width:100%;min-width:0}
+.chart{min-width:0;max-width:100%}
 @media (prefers-reduced-motion:no-preference){.gauge circle.arc{transition:stroke-dasharray .5s ease}.cond .pb i{transition:width .3s ease}}
 [hidden]{display:none!important}
 input[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-soft)}

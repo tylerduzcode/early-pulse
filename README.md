@@ -58,7 +58,7 @@ This is a learning prototype, not a medical device.
 ```
 node build.js                 # rebuild early-pulse.html
 node test_app.js [seed]       # 50-patient test, writes test-results.md
-node fuzz_test.js [rounds]    # fuzz both checks
+node fuzz_test.js [rounds]    # fuzz every form check with random input
 node train_diabetes.js        # retrain diabetes models (needs data/diabetes_raw/diabetes_prediction_dataset.csv)
 cd train && npm install && cd ..
 node train/preprocess_lung.js # X-rays in data/lung_raw/ -> 64x64 cache

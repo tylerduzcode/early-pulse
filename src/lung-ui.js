@@ -117,7 +117,7 @@ function lungTriage(r){
 }
 function renderLung(){
   const r=readLung(), {now,today,soon}=lungTriage(r), res=matchLung(r);
-  $("lAlert").innerHTML = now.length ? `<div class="alert bad"><strong>Call 911 now</strong><span>Don't drive yourself.</span><ul>${now.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+  $("lAlert").innerHTML = now.length ? `<div class="alert bad"><strong>Call 911 now</strong><span>Don't drive yourself.</span><ul>${[...now,...today,...soon].map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : today.length ? `<div class="alert warn"><strong>See a clinician today</strong><ul>${[...today,...soon].map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : soon.length ? `<div class="alert warn"><strong>Make an appointment soon</strong><ul>${soon.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
     : `<div class="alert ok"><strong>No warning signs</strong><span>Run the check again if symptoms start or change.</span></div>`;
@@ -229,7 +229,7 @@ function analyzeImage(img, trueLabel){
 function loadXFile(file){
   if(!file || !/^image\//.test(file.type)){ $("xResult").innerHTML=`<p class="note">That file isn't an image. Choose a JPEG or PNG chest X-ray.</p>`; return; }
   const url=URL.createObjectURL(file), img=$("xImg");
-  img.onload=()=>analyzeImage(img,null);
+  img.onload=()=>{ analyzeImage(img,null); URL.revokeObjectURL(url); $("xFile").value=""; };   // clearing lets the same file be chosen again
   img.onerror=()=>{ $("xResult").innerHTML=`<p class="note">This image couldn't be opened. Try a JPEG or PNG.</p>`; };
   img.src=url;
 }
@@ -240,5 +240,6 @@ const xd=$("xDrop");
 xd.addEventListener("drop",e=>loadXFile(e.dataTransfer && e.dataTransfer.files[0]));
 $("xSamples").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const [src,lab]=XSAMPLES[+b.dataset.i], img=$("xImg");
-  img.onload=()=>analyzeImage(img,lab); img.src=src;
+  img.onload=()=>analyzeImage(img,lab);
+  if(img.getAttribute("src")===src && img.complete) analyzeImage(img,lab); else img.src=src;   // same sample again: onload would not fire
 });
