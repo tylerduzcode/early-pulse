@@ -1,0 +1,62 @@
+  <!-- ============ PREVENTION & AGING ============ -->
+  <section id="view-prevent" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <section class="panel">
+      <h2>How diseases develop as you age, and how to lower your chances</h2>
+      <div class="prose">
+        <p>Most of the diseases in this app don't appear suddenly. They build quietly for years, often decades, shaped by everyday habits, and usually show up in midlife or later. That's good news: the same few habits lower the risk of almost all of them, and it's never too late to start.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h3>The habits that help with almost everything</h3><div class="habits" id="pvHabits"></div></div>
+    </section>
+    <div class="pvnav" id="pvNav"></div>
+    <div id="pvList" style="display:flex;flex-direction:column;gap:16px"></div>
+    <section class="panel">
+      <div class="panel-head"><h2>Sources</h2><span class="note">Every fact on this page was checked against these</span></div>
+      <ol class="sources-list" id="pvSources"></ol>
+      <p class="note">Numbers describe large groups of people, not you personally. Your clinician can tell you which steps matter most for you.</p>
+    </section>
+  </section>
+
+  <!-- ============ DISTANCE TO CARE ============ -->
+  <section id="view-distance" class="wrap" hidden>
+    <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>How far are you from emergency care?</h2>
+        <p class="note" style="margin:0">The farther you are from an emergency room, the earlier you should act. Enter your usual drive time to the nearest hospital emergency department.</p>
+        <div class="fields">
+          <label class="f">Drive time to nearest ER <span class="u">minutes</span><input id="dt_min" type="number" min="1" max="600" value="45"></label>
+          <label class="f">Or distance <span class="u">miles</span><input id="dt_miles" type="number" min="0" max="500"></label>
+        </div>
+        <p class="note" id="dt_conv" style="margin:0"></p>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px">
+          <h3>Find your nearest emergency rooms</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+            <label class="f" style="flex:1 1 140px">Your ZIP code<input id="er_zip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 56501" autocomplete="postal-code" style="font:500 .95rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px"></label>
+            <button id="er_find" type="button" class="primary">Find</button>
+            <button id="er_geo" type="button">Use my location</button>
+          </div>
+          <p class="note" id="er_status" role="status" style="margin:0">Works offline: your ZIP code or location never leaves this device.</p>
+          <div id="er_results" class="conds"></div>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div id="dtTier"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><h3>What this means for you</h3><ul class="tips" id="dtTips"></ul></div>
+      </div>
+    </div>
+    <section class="panel">
+      <h2>Why distance changes what you should do</h2>
+      <div class="rgrid" id="dtWhy"></div>
+    </section>
+    <section class="panel">
+      <h2>How cautious to be, by drive time</h2>
+      <div class="levels" id="dtLevels"></div>
+    </section>
+    <section class="panel">
+      <h2>Be ready before an emergency</h2>
+      <ul class="tips" id="dtReady"></ul>
+      <ol class="sources-list" id="dtSources"></ol>
+    </section>
+  </section>
+

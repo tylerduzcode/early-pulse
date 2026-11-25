@@ -61,7 +61,7 @@ function diabTips(d, p){
     t.push("Many adults with diabetes aim for an HbA1c under 7%. Ask your care team what target fits you.");
     t.push("Log glucose here when you check it so highs and lows stand out.");
   }
-  if(d.bmi>=25){ const lb=Math.round(d.weight*0.07); t.push(`Losing about 7% of body weight (around ${lb} lb for you) plus 150 minutes of activity a week cut new diabetes by 58% in the Diabetes Prevention Program study.`); }
+  if(d.bmi>=25){ const lb=Math.round(d.weight*0.07); t.push(`In the Diabetes Prevention Program, a program aiming for about 7% weight loss (around ${lb} lb for you) plus 150 minutes of activity a week cut the risk of type 2 diabetes by 58%.`); }
   else t.push("150 minutes a week of brisk walking or similar activity lowers diabetes risk.");
   if(d.smoking==="current") t.push("Quitting smoking lowers diabetes risk and protects your heart, kidneys and eyes.");
   if(d.htn==="1") t.push("Keeping blood pressure controlled matters even more when blood sugar is high. The Heart check can track it.");

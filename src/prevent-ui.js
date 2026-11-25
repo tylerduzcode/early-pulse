@@ -1,0 +1,245 @@
+/* ================= PREVENTION & AGING + DISTANCE TO CARE =================
+   Every fact carries the claim ID it was checked under (see claims-to-verify.md) and a source number. */
+/*__PV_REFS__*/
+const PV_REF = {
+ 1:["NHLBI: Atherosclerosis – causes","https://www.nhlbi.nih.gov/health/atherosclerosis/causes"],
+ 2:["WHO: Cardiovascular diseases fact sheet","https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"],
+ 3:["CDC: Benefits of quitting smoking","https://www.cdc.gov/tobacco/about/benefits-of-quitting.html"],
+ 4:["American Heart Association: Life's Essential 8","https://www.heart.org/en/healthy-living/healthy-lifestyle/lifes-essential-8"],
+ 5:["HHS: Physical Activity Guidelines for Americans, 2nd edition","https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"],
+ 6:["CDC: About sleep","https://www.cdc.gov/sleep/about/index.html"],
+ 7:["CDC: High blood pressure facts and statistics","https://www.cdc.gov/high-blood-pressure/data-research/facts-stats/index.html"],
+ 8:["NIA: High blood pressure and older adults","https://www.nia.nih.gov/health/high-blood-pressure/high-blood-pressure-and-older-adults"],
+ 9:["ACC/AHA guideline table: lifestyle changes and blood pressure","https://pmc.ncbi.nlm.nih.gov/articles/PMC8351755/table/T7"],
+ 10:["American Heart Association: How much sodium per day","https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium/how-much-sodium-should-i-eat-per-day"],
+ 11:["AHA/ASA 2024 primary stroke prevention guideline (news release)","https://newsroom.heart.org/news/new-guideline-preventing-a-first-stroke-may-be-possible-with-screening-lifestyle-changes"],
+ 12:["CDC: Stroke risk factors","https://www.cdc.gov/stroke/risk-factors/index.html"],
+ 13:["NINDS: Stroke prevention","https://www.ninds.nih.gov/health-information/stroke/prevention"],
+ 14:["CDC: Atrial fibrillation","https://www.cdc.gov/heart-disease/about/atrial-fibrillation.html"],
+ 15:["AHA/ASA 2026 acute ischemic stroke guideline (news release)","https://www.eurekalert.org/news-releases/1113946"],
+ 16:["CDC: Diabetes statistics","https://www.cdc.gov/diabetes/communication-resources/diabetes-statistics.html"],
+ 17:["CDC: About type 2 diabetes","https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html"],
+ 18:["NIDDK: Diabetes Prevention Program","https://www.niddk.nih.gov/about-niddk/research-areas/diabetes/diabetes-prevention-program-dpp"],
+ 19:["USPSTF: Screening for prediabetes and type 2 diabetes","https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes"],
+ 20:["CDC: Chronic kidney disease data","https://www.cdc.gov/kidney-disease/php/data-research/index.html"],
+ 21:["NIDDK: High blood pressure and kidney disease","https://www.niddk.nih.gov/health-information/kidney-disease/high-blood-pressure"],
+ 22:["National Kidney Foundation: Pain medicines and the kidneys","https://www.kidney.org/kidney-topics/pain-medicines-analgesics"],
+ 23:["Noronha et al. 2022: Kidney function and aging","https://pmc.ncbi.nlm.nih.gov/articles/PMC9519889/"],
+ 24:["CDC: Lung cancer risk factors","https://www.cdc.gov/lung-cancer/risk-factors/index.html"],
+ 25:["CDC: Cigarettes and COPD","https://www.cdc.gov/tobacco/about/cigarettes-and-copd.html"],
+ 26:["American Lung Association: Lung capacity and aging","https://www.lung.org/lung-health-diseases/how-lungs-work/lung-capacity-and-aging"],
+ 27:["USPSTF: Lung cancer screening","https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening"],
+ 28:["EPA: Health risk of radon","https://www.epa.gov/radon/health-risk-radon"],
+ 29:["CDC: Pneumococcal vaccine recommendations","https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html"],
+ 30:["NCI SEER: Female breast cancer statistics","https://seer.cancer.gov/statfacts/html/breast.html"],
+ 31:["NCI: Breast cancer prevention (PDQ)","https://www.cancer.gov/types/breast/hp/breast-prevention-pdq"],
+ 32:["USPSTF: Breast cancer screening","https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"],
+ 33:["NIDDK: Hypothyroidism","https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism"],
+ 34:["NINDS: Parkinson's disease","https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease"],
+ 35:["Fang et al. 2018: Physical activity and Parkinson's risk (meta-analysis)","https://pmc.ncbi.nlm.nih.gov/articles/PMC6324511/"],
+ 36:["Tanner et al. 2011: Rotenone, paraquat and Parkinson's","https://pubmed.ncbi.nlm.nih.gov/21269927/"],
+ 37:["Westcott 2012: Resistance training and muscle loss","https://pubmed.ncbi.nlm.nih.gov/22777332/"],
+ 38:["Pew Research 2018: How far Americans live from the closest hospital","https://www.pewresearch.org/short-reads/2018/12/12/how-far-americans-live-from-the-closest-hospital-differs-by-community-type/"],
+ 39:["CMS: Critical Access Hospitals","https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals"],
+ 40:["2025 ACC/AHA acute coronary syndromes guideline","https://doi.org/10.1161/CIR.0000000000001309"],
+ 41:["American Heart Association: Heart attack warning signs","https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"],
+ 42:["Seymour et al. 2017 (NEJM): Time to treatment in sepsis","https://pubmed.ncbi.nlm.nih.gov/28528569/"],
+ 43:["CDC MMWR 2017: Leading causes of death in rural vs urban areas","https://www.cdc.gov/mmwr/volumes/66/ss/ss6601a1.htm"],
+ 44:["CMS Hospital General Information (hospital list for the ER finder)","https://data.cms.gov/provider-data/dataset/xubh-q36u"],
+ 45:["US Census Bureau Gazetteer files (ZIP code locations)","https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"],
+ 46:["Saver 2006 (Stroke): Time is brain, quantified","https://pubmed.ncbi.nlm.nih.gov/16339467/"],
+};
+const PV_FACTS = { heart:[1,2,3,4,5,6], bp:[7,8,9,10], stroke:[11,12,13,14,15], diabetes:[16,17,18,19], kidney:[20,21,22,23], lungs:[24,25,26,27,28,29], breast:[30,31,32], thyroid:[33], parkinsons:[34,35,36], aging:[37,5] };
+const DT_REFS = [15,46,38,39,40,41,42,43,44,45];
+
+const PV_HABITS = [
+  ["Don't smoke or vape","Smoking drives heart disease, stroke, COPD and lung cancer. Quitting helps at any age."],
+  ["Move 150 minutes a week","Brisk walking counts. Add muscle-strengthening exercise 2 days a week."],
+  ["Eat the DASH way","Vegetables, fruit, whole grains, beans and low-fat dairy; less salt, sugar and processed meat."],
+  ["Sleep 7 or more hours","Short sleep is linked to high blood pressure, diabetes and heart disease."],
+  ["Limit alcohol","Less is better for blood pressure and breast cancer risk."],
+  ["Keep a healthy weight","Even 5–7% weight loss lowers diabetes and blood pressure risk."],
+  ["Know your numbers","Blood pressure, blood sugar, cholesterol and kidney tests catch problems years early."],
+  ["Get vaccines and screenings","Flu, COVID-19 and pneumococcal vaccines; cancer screening at the right ages."],
+];
+
+// Each disease: stages [20s–30s, 40s–50s, 60s+], habits that raise risk, what lowers it, screening, what you can't change.
+const PV = [
+  { id:"heart", name:"Heart disease", check:"heart",
+    stages:["Fatty plaque can start building in the arteries in childhood and the teen years, with no symptoms.","Plaque grows faster with smoking, high blood pressure, high cholesterol and diabetes. Many first heart attacks happen in these decades.","Narrowed arteries cause chest pain, heart attacks and heart failure."],
+    raise:["Smoking or vaping","High blood pressure, high LDL cholesterol, diabetes","Inactivity and extra weight","Diets high in salt, saturated fat and processed food","Poor sleep"],
+    lower:["Most heart disease and stroke can be prevented by addressing risk factors such as tobacco, unhealthy diet, inactivity and harmful alcohol use (WHO).","Quitting smoking: heart attack risk drops sharply within 1 to 2 years.","The American Heart Association's Life's Essential 8: eat better, be more active, quit tobacco, sleep well, manage weight, cholesterol, blood sugar and blood pressure."],
+    screen:"Blood pressure at least yearly; cholesterol every 4–6 years from age 20 (more often if high).",
+    cant:"Age, family history, and being male (women's risk rises after menopause).", claims:["H1","H2","H3","H4"] },
+  { id:"bp", name:"High blood pressure", check:"bp",
+    stages:["Usually no symptoms. Readings creep up with weight gain, salt and inactivity.","Common: nearly half of U.S. adults (about 120 million) have it, and only about 1 in 4 of them have it under control.","Arteries stiffen with age, so the top number tends to keep rising."],
+    raise:["Salty, processed food","Extra weight and inactivity","Heavy drinking","Smoking","Family history and age"],
+    lower:["Typical average drops in the top number for people with high blood pressure (results vary):","DASH eating plan: about 11 points","Cutting salt: about 5–6 points","Aerobic exercise: about 5–8 points","Weight loss: about 1 point per 2.2 lb (1 kg) lost","Cutting back on alcohol: about 4 points","More potassium from food: about 4–5 points","Keep sodium under 2,300 mg a day (the American Heart Association's ideal is 1,500 mg)."],
+    screen:"Check at least once a year from age 18; home cuffs and pharmacy machines make it easy.",
+    cant:"Age, family history, and Black Americans have higher rates and earlier onset.", claims:["B1","B2","B3","B4"] },
+  { id:"stroke", name:"Stroke", check:"stroke",
+    stages:["Risk is low, but the habits that cause stroke start now.","High blood pressure quietly damages blood vessels in the brain.","Stroke risk roughly doubles every decade after 55."],
+    raise:["High blood pressure (the number one risk factor)","Atrial fibrillation (about 5 times the risk of the most common type of stroke)","Smoking, diabetes, high cholesterol","Inactivity and heavy drinking"],
+    lower:["Up to 80% of strokes may be preventable, according to the American Stroke Association.","Controlling blood pressure matters most, because it's the number one risk factor.","If you have atrial fibrillation, ask about blood thinners.","Learn BE FAST. Clot-busting medicine is generally given within 4.5 hours of symptoms starting, and the sooner the better."],
+    screen:"Blood pressure checks; after 65, ask about a pulse check for atrial fibrillation.",
+    cant:"Age, family history, a previous stroke or mini-stroke.", claims:["S1","S2","S3","S4"] },
+  { id:"diabetes", name:"Type 2 diabetes", check:"diabetes",
+    stages:["Insulin resistance can start years before blood sugar rises, especially with extra weight around the waist.","Prediabetes is very common: about 115 million U.S. adults (more than 2 in 5) have it, and about 8 in 10 of them don't know.","Risk keeps rising with age, especially after 45. Untreated diabetes damages eyes, kidneys, nerves and the heart."],
+    raise:["Extra weight, especially around the waist","Inactivity","Sugary drinks and refined carbohydrates","Short sleep","Family history"],
+    lower:["In the Diabetes Prevention Program, a lifestyle program aiming for 7% weight loss and 150 minutes of activity a week cut the risk of type 2 diabetes by 58% over about 3 years, and by 71% in people 60 and older.","Every bit of activity helps your body use insulin better."],
+    screen:"Blood sugar or HbA1c test for adults 35 to 70 who are overweight, or earlier with other risk factors.",
+    cant:"Age, family history, history of diabetes in pregnancy, and some ethnic backgrounds.", claims:["D1","D2","D3","D4"] },
+  { id:"kidney", name:"Kidney disease", check:"kidney",
+    stages:["Kidneys are usually healthy; the risks are high blood pressure and diabetes starting early.","Damage builds silently. About 1 in 7 U.S. adults may have kidney disease, and about 9 in 10 of them don't know it.","Kidney function also declines slowly with normal aging, so damage adds up. About 4 in 10 adults with diabetes and 2 in 10 with high blood pressure may have kidney disease."],
+    raise:["Diabetes and high blood pressure (the two leading causes)","Regular long-term use of ibuprofen or naproxen","Smoking and obesity","Family history"],
+    lower:["Control blood pressure and blood sugar.","Use pain relievers like ibuprofen only as directed; ask about safer options for long-term use.","Don't smoke; stay active."],
+    screen:"With diabetes or high blood pressure, a yearly blood test (eGFR) and urine test (ACR).",
+    cant:"Age, family history.", claims:["K1","K2","K3","K4","K5"] },
+  { id:"lungs", name:"Lung disease (COPD, lung cancer, pneumonia)", check:"lungs",
+    stages:["Lungs reach their best function in your early-to-mid 20s.","Smoking, vaping and polluted air speed up the normal slow decline. COPD often appears in the 40s and later.","Lung function keeps declining slowly; pneumonia becomes more dangerous."],
+    raise:["Smoking: linked to about 80% of lung cancer deaths and as many as 8 in 10 COPD deaths","Radon gas at home","Air pollution, dust and fumes at work","Secondhand smoke"],
+    lower:["Never smoking, or quitting, is by far the biggest step.","Test your home for radon, the leading cause of lung cancer in people who don't smoke. Kits are cheap.","Vaccines: flu yearly, COVID-19, and pneumococcal vaccine from age 50."],
+    screen:"Yearly low-dose CT scan for adults 50 to 80 who smoked 20 pack-years and still smoke or quit within 15 years.",
+    cant:"Age, some genes, childhood lung problems.", claims:["L1","L2","L3","L4","L5","L6"] },
+  { id:"breast", name:"Breast cancer", check:"breast",
+    stages:["Uncommon in your 20s and 30s, but know how your breasts normally look and feel.","Risk rises; screening mammograms start at 40.","Most breast cancers are diagnosed at 50 or older; the typical age at diagnosis is about 64."],
+    raise:["Alcohol (each daily drink raises risk by roughly 7%)","Weight gain after menopause","Inactivity","Some hormone therapies"],
+    lower:["Limit alcohol.","Stay active and keep a healthy weight after menopause.","Breastfeeding, if possible, is linked to lower risk."],
+    screen:"Mammogram every 2 years from 40 to 74; earlier or with MRI if you're high risk.",
+    cant:"Age, being female, family history, BRCA and other genes, dense breasts.", claims:["C1","C2","C3","C4"] },
+  { id:"thyroid", name:"Thyroid problems", check:"thyroid",
+    stages:["Can start at any age, especially in women.","Underactive thyroid becomes more common with age, especially after 60, and is much more common in women.","Symptoms like tiredness and weight gain are easy to mistake for normal aging."],
+    raise:["Family history of thyroid or autoimmune disease","Being female","Very low or very high iodine intake"],
+    lower:["The most common cause, Hashimoto's disease, is autoimmune, and there's no known way to prevent it.","Iodine deficiency is rare in the U.S.; iodized salt and foods like dairy help, and pregnant women may need more. Too much iodine can also cause problems, so avoid high-dose iodine or kelp supplements unless advised.","If you have symptoms, a simple TSH blood test finds it, and treatment works well."],
+    screen:"No routine screening for people without symptoms; get tested if you have symptoms or are pregnant with risk factors.",
+    cant:"Genes, being female, other autoimmune conditions.", claims:["T1","T2"] },
+  { id:"parkinsons", name:"Parkinson's disease", check:"parkinsons",
+    stages:["Very rare; only a small share of cases start before 50.","Early signs like loss of smell, acting out dreams or constipation can appear years before movement symptoms.","Age is the biggest risk factor; the average age at onset is the early-to-mid 60s."],
+    raise:["Age","Exposure to some pesticides, such as paraquat and rotenone","Head injuries"],
+    lower:["There's no proven way to prevent it.","Regular exercise is linked to lower risk in studies (a link, not proof; clearest in men) and helps people who have it.","Use protective equipment when handling pesticides."],
+    screen:"No screening test; tell a doctor about early signs.",
+    cant:"Age, being male, family history and some genes.", claims:["P1","P2","P3"] },
+  { id:"aging", name:"Muscles and strength", check:null,
+    stages:["Muscle mass is at or near its peak.","Inactive adults gradually lose muscle, starting around their 30s (estimates vary; one review puts it at 3–8% per decade).","Loss speeds up in later decades, raising the risk of falls and frailty."],
+    raise:["Inactivity","Not enough protein","Long periods of bed rest"],
+    lower:["Strength training 2 or more days a week slows muscle loss at any age.","Balance exercises like tai chi lower fall risk in older adults."],
+    screen:"Ask about a fall-risk check after 65.",
+    cant:"Age.", claims:["G1","H5"] },
+];
+
+function renderPrevent(){
+  $("pvHabits").innerHTML = PV_HABITS.map(([t,d])=>`<div class="habit"><strong>${t}</strong><span class="note">${d}</span></div>`).join("");
+  $("pvNav").innerHTML = PV.map(d=>`<a class="chip" href="#prevent" data-jump="pv-${d.id}">${d.name.replace(/ \(.*\)/,"")}</a>`).join("");
+  $("pvList").innerHTML = PV.map(d=>{
+    const src = (PV_FACTS[d.id]||[]).map(i=>`<a href="${PV_REF[i][1]}" target="_blank" rel="noopener">[${i}]</a>`).join(" ");
+    return `<section class="panel" id="pv-${d.id}">
+      <div class="panel-head"><h2>${d.name}</h2>${d.check?`<a class="back" href="#${d.check}">Open the ${SX_CHECK_NAMES[d.check]||"check"} →</a>`:""}</div>
+      <div class="timeline">${["20s–30s","40s–50s","60s and up"].map((a,i)=>`<div class="tl"><span class="age">${a}</span><span>${d.stages[i]}</span></div>`).join("")}</div>
+      <div class="rgrid">
+        <div><h3>Habits that raise the risk</h3><ul>${d.raise.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div><h3>What lowers your chances</h3><ul>${d.lower.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div><h3>Screening</h3><p>${d.screen}</p><h3 style="margin-top:10px">What you can't change</h3><p>${d.cant}</p></div>
+      </div>
+      ${src?`<p class="note">Sources: ${src}</p>`:""}
+    </section>`; }).join("");
+  $("pvSources").innerHTML = Object.entries(PV_REF).map(([i,[t,u]])=>`<li value="${i}"><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
+}
+$("pvNav").addEventListener("click",e=>{ const a=e.target.closest("a[data-jump]"); if(!a) return; e.preventDefault(); const el=$(a.dataset.jump); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"}); });
+
+/* ---------- Distance to care ---------- */
+const DT_LEVELS = [
+  { max:15, name:"Under 15 minutes", tone:"l4", lines:["You can reach emergency care quickly.","Still call 911 for chest pain or stroke signs: EMS starts treatment on the way."] },
+  { max:30, name:"15–30 minutes", tone:"l3", lines:["Typical for many rural and suburban areas.","Call 911 for emergencies rather than driving.","For worrying but not emergency symptoms, call your clinic or a nurse line the same day."] },
+  { max:60, name:"30–60 minutes", tone:"l2", lines:["Act earlier. Don't wait to see whether symptoms pass.","Call 911 as soon as you suspect a heart attack, stroke or severe breathing trouble.","For 'see a doctor today' symptoms, start the trip in daylight and don't go alone if you can help it."] },
+  { max:Infinity, name:"Over an hour", tone:"l1", lines:["Every warning sign deserves a call. Use 911 or a nurse line at the first sign, not when it gets bad.","Ask your doctor for a written plan: when to call, where to go, and what to keep at home.","Know whether air transport serves your area, and keep your address easy to give to a dispatcher."] },
+];
+const DT_WHY = [
+  ["Stroke","Clot-busting medicine (alteplase or tenecteplase) is generally given within 4.5 hours of symptoms starting, and every minute counts: an untreated stroke destroys an estimated 1.9 million brain cells a minute. A long drive uses up that window."],
+  ["Heart attack","Guidelines aim to open a blocked artery within 90 minutes of first medical contact. When a hospital that can do this is more than 2 hours away, clot-dissolving drugs are given first."],
+  ["Calling 911 instead of driving","EMS can take a heart tracing (ECG) and send it ahead, alert the hospital to get the team ready, give aspirin, and give oxygen if your level is low."],
+  ["Infections and sepsis","In a large study, each hour of delay in sepsis treatment raised the odds of dying by about 4%. Distance is a reason to go sooner, not later."],
+  ["Rural health gap","Rural Americans live about 10.5 miles (17 minutes) from the nearest hospital on average, versus 4.4 miles in cities, and have higher death rates from heart disease, stroke, cancer, injuries and chronic lung disease."],
+  ["Small rural hospitals","Critical Access Hospitals have 25 or fewer beds, provide 24/7 emergency care, and are usually more than 35 miles from another hospital. They can stabilize you and transfer you if you need a specialist."],
+];
+const DT_READY = [
+  "Save your nearest emergency department's name, address and phone number in your phone, and know the route.",
+  "Keep a list of your medicines, allergies and conditions in your wallet or phone.",
+  "Make sure your house number is visible from the road so EMS can find you.",
+  "Ask your doctor what symptoms should make you call 911 versus your clinic, given how far you live.",
+  "Set up a telehealth account and save your clinic's after-hours nurse line before you need it.",
+  "If you have heart disease, ask whether you should keep aspirin at home and when to take it.",
+];
+function dtMinutes(){ const m=num("dt_min"), mi=num("dt_miles"); if(isFinite(mi) && $("dt_miles").value!=="" && (document.activeElement===$("dt_miles") || !isFinite(m))) return { m:Math.round(mi/40*60), fromMiles:true, mi }; return { m, fromMiles:false }; }
+function renderDistance(){
+  const d=dtMinutes(); const m=d.m;
+  $("dt_conv").textContent = d.fromMiles ? `About ${m} minutes at an average 40 mph (a rough estimate).` : "";
+  const L = isFinite(m) ? DT_LEVELS.find(l=>m<l.max) : null;
+  try{ if(isFinite(m)) localStorage.setItem("earlypulse.erMinutes", String(m)); }catch(e){}
+  $("dtTier").innerHTML = L ? `<div class="level ${L.tone}"><h3>${L.name} from an ER</h3><ul>${L.lines.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : `<p class="note">Enter a drive time or distance.</p>`;
+  const tips=[];
+  if(L){ if(m>=30) tips.push("In the symptom checker, treat 'see a doctor today' as 'leave soon': a long drive turns a few hours into many.");
+    if(m>=30) tips.push("Heart or stroke symptoms: call 911 immediately. Don't wait for symptoms to get worse or for someone to drive you.");
+    tips.push("Telehealth and nurse lines can tell you whether you need to make the trip.");
+    if(m>=60) tips.push("Keep a home blood pressure cuff, thermometer and pulse oximeter; the readings help a nurse or doctor decide over the phone."); }
+  $("dtTips").innerHTML = tips.map(t=>`<li>${t}</li>`).join("");
+}
+function renderDistanceStatic(){
+  $("dtWhy").innerHTML = DT_WHY.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join("");
+  $("dtLevels").innerHTML = DT_LEVELS.map(l=>`<div class="level ${l.tone}"><h3>${l.name}</h3><ul>${l.lines.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  $("dtReady").innerHTML = DT_READY.map(t=>`<li>${t}</li>`).join("");
+  $("dtSources").innerHTML = DT_REFS.map(i=>`<li value="${i}"><a href="${PV_REF[i][1]}" target="_blank" rel="noopener">${PV_REF[i][0]}</a></li>`).join("");
+  try{ const saved=localStorage.getItem("earlypulse.erMinutes"); if(saved && isFinite(+saved)) $("dt_min").value=saved; }catch(e){}
+}
+$("dt_min").addEventListener("input",renderDistance); $("dt_miles").addEventListener("input",renderDistance);
+
+/* ---------- Nearest emergency rooms (offline; CMS hospital list + Census ZIP points) ---------- */
+let ER = null, ERZIP = null, erLoading = null;
+const ROAD_FACTOR = 1.3, AVG_MPH = 40;   // rough: roads are ~30% longer than a straight line; 40 mph average including rural roads
+function erLoad(){
+  if(erLoading) return erLoading;
+  erLoading = fetch("data/er-locations.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
+    ER=d; ERZIP=new Map(); d.zips.split(";").forEach(s=>{ const [z,a,b]=s.split(","); ERZIP.set(z,[+a,+b]); });
+    $("er_status").textContent=`Ready: ${d.hospitals.filter(h=>!h[9]).length.toLocaleString()} emergency departments. Your ZIP code or location never leaves this device.`;
+  }).catch(()=>{ erLoading=null; $("er_status").textContent="The hospital list didn't load. Check your connection and try again."; });
+  return erLoading;
+}
+function miles(a,b){ const R=3958.8, r=x=>x*Math.PI/180, dl=r(b[0]-a[0]), dn=r(b[1]-a[1]);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function zipPoint(z){
+  if(ERZIP.has(z)) return ERZIP.get(z);
+  let best=null; for(const k of ERZIP.keys()) if(k.slice(0,3)===z.slice(0,3) && (!best || Math.abs(+k-+z)<Math.abs(+best-+z))) best=k;   // P.O.-box ZIPs
+  return best ? ERZIP.get(best) : null;
+}
+function erShow(pt, label){
+  const list=ER.hospitals.map(h=>({h, d:miles(pt,[h[7],h[8]])})).sort((a,b)=>a.d-b.d);
+  const top=list.filter(x=>x.h[6]!=="V" && !x.h[9]).slice(0,3), va=list.find(x=>x.h[6]==="V" && !x.h[9]);
+  const unv=list.find(x=>x.h[9] && x.d < top[0].d);          // a closer hospital whose emergency services aren't listed
+  const shown=[...(unv?[unv]:[]), ...top, ...(va && va.d < top[top.length-1].d*1.5 ? [va] : [])];
+  $("er_results").innerHTML = shown.map(({h,d})=>{ const road=d*ROAD_FACTOR, mins=Math.max(2,Math.round(road/AVG_MPH*60));
+    const dest=encodeURIComponent(`${h[0]}, ${h[1]}, ${h[2]}, ${h[3]} ${h[4]}`);
+    return `<div class="cond" style="cursor:default"><span class="nm">${esc(h[0])}</span><span class="pct">${d<1?"<1":d.toFixed(0)} mi</span>
+      <span class="note" style="grid-column:1/-1">${h[9]?'<strong style="color:var(--warn)">Emergency services not listed in federal data: call before going.</strong> ':''}${esc(ER.types[h[6]])} · ${esc(h[2])}, ${esc(h[3])} · about ${mins} min drive (estimate) · <span style="font-family:var(--mono)">${esc(h[5])}</span></span>
+      <span style="grid-column:1/-1"><a class="back" href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">Directions →</a></span></div>`; }).join("")
+    + `<p class="note">Distances are straight-line from the center of ${esc(label)} to the hospital's ZIP code, so they're approximate. Drive times assume roads about 30% longer than a straight line at 40 mph. Check directions for the real time. From the CMS hospital list (hospitals that report offering emergency services) and Census ZIP code data.</p>`;
+  const nearest=top[0], mins=Math.max(2,Math.round(nearest.d*ROAD_FACTOR/AVG_MPH*60));
+  $("dt_min").value=mins; $("dt_miles").value=""; renderDistance();
+  $("er_status").textContent=`Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.${unv?` ${unv.h[0]} is closer, but federal data doesn't list emergency services there: call ${unv.h[5]} to check, and if it does have an ER, enter its drive time above.`:""}`;
+}
+async function erFind(){
+  const z=$("er_zip").value.replace(/D/g,"").slice(0,5);
+  if(z.length!==5){ $("er_status").textContent="Enter a 5-digit US ZIP code."; return; }
+  await erLoad(); if(!ER) return;
+  const pt=zipPoint(z); if(!pt){ $("er_status").textContent=`ZIP code ${z} wasn't found. Check it and try again.`; return; }
+  erShow(pt, "ZIP "+z);
+}
+function erGeo(){
+  if(!navigator.geolocation){ $("er_status").textContent="Location isn't available here. Enter your ZIP code instead."; return; }
+  $("er_status").textContent="Getting your location…";
+  try{
+    navigator.geolocation.getCurrentPosition(async p=>{ await erLoad(); if(ER) erShow([p.coords.latitude,p.coords.longitude], "your location"); },
+      ()=>{ $("er_status").textContent="Location isn't available or wasn't allowed. Enter your ZIP code instead."; }, { timeout:10000, maximumAge:600000 });
+  }catch(e){ $("er_status").textContent="Location isn't available here. Enter your ZIP code instead."; }
+}
+$("er_find").addEventListener("click",erFind);
+$("er_zip").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); erFind(); } });
+$("er_geo").addEventListener("click",erGeo);

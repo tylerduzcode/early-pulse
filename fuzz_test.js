@@ -75,10 +75,10 @@ function snapshot() { return Object.fromEntries(Object.entries(fields).map(([id]
   const problems = new Map(); let crashes = 0, runs = 0;
   const go = (view) => { ctx.location.hash = "#" + view; vm.runInContext("route()", ctx); };
   go("heart"); await pendingFetch; await new Promise(r => setImmediate(r));
-  go("diabetes"); go("lungs"); go("parkinsons"); go("breast"); go("kidney"); go("thyroid"); go("stroke"); go("bp"); go("symptoms"); go("about"); go("home");
+  go("diabetes"); go("lungs"); go("parkinsons"); go("breast"); go("kidney"); go("thyroid"); go("stroke"); go("bp"); go("symptoms"); go("prevent"); go("distance"); go("about"); go("home");
   for (let i = 0; i < ROUNDS; i++) {
     randomize();
-    for (const view of ["heart", "diabetes", "lungs", "parkinsons", "breast", "kidney", "thyroid", "stroke", "bp", "symptoms"]) {
+    for (const view of ["heart", "diabetes", "lungs", "parkinsons", "breast", "kidney", "thyroid", "stroke", "bp", "symptoms", "distance"]) {
       runs++;
       try {
         go(view);
@@ -90,6 +90,7 @@ function snapshot() { return Object.fromEntries(Object.entries(fields).map(([id]
         else if (view === "kidney") { vm.runInContext("renderKidney()", ctx); if (rand() < 0.2) getEl("kform").fire("submit"); }
         else if (view === "thyroid") { vm.runInContext("renderThy()", ctx); if (rand() < 0.2) getEl("tform").fire("submit"); }
         else if (view === "stroke") { vm.runInContext("renderStroke()", ctx); if (rand() < 0.2) getEl("sform").fire("submit"); }
+        else if (view === "distance") { vm.runInContext("renderDistance()", ctx); }
         else if (view === "symptoms") { if (rand() < 0.3) { getEl("sx_text").value = ["throwing up","tummy ache","itchy feet","chest tightness","can't sleep, cough","<b>x</b>","no fever","blood","<img src=x onerror=1>"][Math.floor(rand()*9)]; getEl("sx_add").fire("click"); } vm.runInContext("renderSx()", ctx); if (rand() < 0.2) getEl("sxform").fire("submit"); if (rand() < 0.05) getEl("sx_reset").fire("click"); }
         else { vm.runInContext("renderBP()", ctx); if (rand() < 0.2) getEl("bpform").fire("submit"); if (rand() < 0.02) getEl("bp_clear").fire("click"); }
         // Reload saved history from storage, as a new app launch would

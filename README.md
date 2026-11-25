@@ -7,6 +7,16 @@ symptoms and **know when to see a doctor**. It does not diagnose. It starts with
 linking to the detailed check. Emergency rules run first; about 40 conditions are ranked with Naive Bayes.
 `test_symptoms.js` runs 22 realistic scenarios against it.
 
+Two information pages:
+- **How diseases develop as you age**: for each disease, what happens in your 20s–30s, 40s–50s and 60s+, the habits
+  that raise risk, what lowers it, screening and what you can't change. Every fact (55 claims, listed in
+  `claims-to-verify.md`) was checked by two independent research passes against CDC, NIH, AHA/ASA, USPSTF, WHO and
+  the original studies; corrections were applied and 46 sources are linked on the page.
+- **Distance to care**: how much earlier to act depending on drive time to an emergency room, plus an offline
+  nearest-ER finder (ZIP code or device location) built from the CMS Hospital General Information list (4,420
+  emergency departments; Critical Access Hospitals always included, unlisted ERs flagged) and Census 2025 ZIP
+  code points (`train/prepare_er_data.js`). The symptom checker uses the saved drive time in its advice.
+
 It also has ten separate checks:
 
 - **Heart check**: vitals, symptoms and clinic results. Flags emergencies, estimates heart disease with a
@@ -76,6 +86,8 @@ node train/train_lung.js 40   # train the X-ray network on all CPU cores
 node train/prepare_heart_data.js  # rebuild data/heart-combined.csv
 cd mobile && npm install && npm run sync   # update the phone apps
 ```
+
+Data note: hospital placement uses ZIP code centers, so ER distances are approximate.
 
 Training data not included in the repo (download and unzip to retrain):
 - Diabetes: Kaggle "Diabetes prediction dataset" -> `data/diabetes_raw/diabetes_prediction_dataset.csv`

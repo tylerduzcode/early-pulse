@@ -98,7 +98,12 @@ function renderSx(){
       : u.level===2?"Call your doctor's office now. If it's closed, go to urgent care, or the emergency department if symptoms are getting worse. Far from care? A nurse line or telehealth visit can tell you where to go."
       : u.level===1?"Call your clinic for an appointment, or book a telehealth visit. Go sooner if things get worse."
       : "Rest and look after yourself at home. Get help if any of the warning signs below appear.";
-    $("sxAlert").innerHTML=`<div class="alert ${tone}"><strong>${title}</strong><span>${sub}</span>${list.length?`<ul>${list.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}</div>`;
+    // Use the drive time saved on the "Distance to care" page
+    let erMin=NaN; try{ erMin=+localStorage.getItem("earlypulse.erMinutes"); }catch(e){}
+    const far = isFinite(erMin) && erMin>=30 ? (u.level===3 ? `You're about ${erMin} minutes from an ER: call 911 now rather than driving, so care starts on the way.`
+      : u.level===2 ? `You're about ${erMin} minutes from an ER, so set off early. Don't wait for it to get worse or for evening.`
+      : u.level===1 && erMin>=60 ? `You live about ${erMin} minutes from an ER: if anything gets worse, act sooner than you would in town.` : "") : "";
+    $("sxAlert").innerHTML=`<div class="alert ${tone}"><strong>${title}</strong><span>${sub}</span>${far?`<span><strong>${far}</strong></span>`:""}${list.length?`<ul>${list.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}<a class="back" href="#distance">${isFinite(erMin)&&erMin>0?"Update":"Set"} your distance to the nearest ER →</a></div>`;
   }
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);

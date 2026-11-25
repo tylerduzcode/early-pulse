@@ -1,6 +1,6 @@
 /* ================= Router: home picker and the separate checks ================= */
-const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","symptoms","about"];
-let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false, sxStarted = false;
+const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","symptoms","prevent","distance","about"];
+let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false, sxStarted = false, pvStarted = false, dtStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
@@ -16,6 +16,8 @@ function route(){
   if(v==="stroke" && !strokeStarted){ strokeStarted=true; renderStrokeCard(); renderStroke(); }
   if(v==="bp" && !bpStarted){ bpStarted=true; renderBPCard(); renderBP(); }
   if(v==="symptoms" && !sxStarted){ sxStarted=true; renderSx(); }
+  if(v==="prevent" && !pvStarted){ pvStarted=true; renderPrevent(); }
+  if(v==="distance" && !dtStarted){ dtStarted=true; renderDistanceStatic(); renderDistance(); erLoad(); }
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }

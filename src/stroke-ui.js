@@ -6,10 +6,10 @@ const SFAST = [["balance","B: Sudden loss of balance or coordination"],["eyes","
 const SRISK = [["htn","Diagnosed high blood pressure, or take BP medicine"],["afib","Irregular heartbeat (atrial fibrillation)"],["hd","Heart disease or a past heart attack"],
   ["diabetes","Diabetes"],["prior","Had a stroke or mini-stroke before"],["chol","High cholesterol"],["inactive","Rarely exercise"],["alcohol","More than 2 drinks a day"]];
 // How much each factor raises stroke risk, from large medical studies (rounded, for explanation only; not from the dataset)
-const SEVIDENCE = { htn:["High blood pressure","The biggest preventable cause; roughly doubles to quadruples risk"], afib:["Atrial fibrillation","About 5 times the risk; blood thinners cut it by about two-thirds"],
-  prior:["Previous stroke or mini-stroke","The strongest warning sign of another stroke"], current:["Smoking","About doubles the risk; drops within a few years of quitting"],
-  diabetes:["Diabetes","About doubles the risk"], hd:["Heart disease","Raises risk, especially after a heart attack"], chol:["High cholesterol","Raises risk of strokes from blocked arteries"],
-  obese:["Obesity","Raises risk, mostly through blood pressure and diabetes"], inactive:["Inactivity","Regular activity lowers risk by about a quarter"], alcohol:["Heavy drinking","Raises blood pressure and risk of bleeding strokes"] };
+const SEVIDENCE = { htn:["High blood pressure","The number one risk factor for stroke"], afib:["Atrial fibrillation","About 5 times the risk of the most common type of stroke; blood thinners greatly lower it"],
+  prior:["Previous stroke or mini-stroke","The strongest warning sign of another stroke"], current:["Smoking","Raises the risk; it falls after quitting"],
+  diabetes:["Diabetes","Raises the risk"], hd:["Heart disease","Raises risk, especially after a heart attack"], chol:["High cholesterol","Raises risk of strokes from blocked arteries"],
+  obese:["Obesity","Raises risk, mostly through blood pressure and diabetes"], inactive:["Inactivity","Regular activity lowers risk"], alcohol:["Heavy drinking","Raises blood pressure and risk of bleeding strokes"] };
 function readStroke(){
   const s={ age:num("st_age"), sex:$("st_sex").value, height:num("st_height"), weight:num("st_weight"), sbp:num("st_sbp"), gluc:num("st_gluc"), smoking:$("st_smoking").value, tia:on("st_tia") };
   [...SFAST,...SRISK].forEach(([k])=>s[k]=on("st_"+k));

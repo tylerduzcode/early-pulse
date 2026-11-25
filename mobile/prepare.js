@@ -24,6 +24,6 @@ fs.mkdirSync(path.join(www, "data"), { recursive: true });
 fs.mkdirSync(path.join(www, "samples"), { recursive: true });
 fs.writeFileSync(path.join(www, "index.html"), page);
 // Files the app loads at runtime, so every check works offline
-const assets = ["data/heart-combined.csv", "lung-model.json", "lung-weights.json", ...fs.readdirSync(path.join(root, "samples")).map(f => "samples/" + f)];
+const assets = ["data/heart-combined.csv", "data/er-locations.json", "lung-model.json", "lung-weights.json", ...fs.readdirSync(path.join(root, "samples")).map(f => "samples/" + f)];
 for (const a of assets) fs.copyFileSync(path.join(root, a), path.join(www, a));
 console.log(`www/ updated (${assets.length} data files)`);

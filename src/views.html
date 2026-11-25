@@ -10,6 +10,19 @@
 .pick.diab .ico{background:var(--peach)} .pick.diab .ico svg path{stroke:#344d24}
 .pick.heart .ico{background:var(--accent-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.habit{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:10px;background:var(--ok-soft);border:1px solid var(--line);min-width:0}
+.habit strong{color:var(--ok);font-family:var(--display)}
+.pvnav{display:flex;flex-wrap:wrap;gap:6px} .pvnav .chip{text-decoration:none}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.timeline{grid-template-columns:minmax(0,1fr)}}
+.tl{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--bg);border-top:4px solid var(--accent-3);font-size:.9rem;min-width:0}
+.tl:nth-child(2){border-top-color:var(--warn)} .tl:nth-child(3){border-top-color:var(--bad)}
+.tl .age{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sources-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:.84rem} .sources-list a{color:var(--accent);word-break:break-word}
+.infocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.infocard{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+.infocard:hover{border-color:var(--accent)} .infocard strong{font-family:var(--display);font-size:1.05rem} .infocard span{color:var(--muted);font-size:.9rem}
 .chip{font:500 .8rem var(--body);padding:4px 10px;border-radius:999px;border:1px solid var(--accent-3);background:var(--accent-soft);color:var(--ink)}
 button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(--line);color:var(--muted)}
 .sxhero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:14px;background:var(--surface);border:2px solid var(--accent-2);text-decoration:none;color:var(--ink)}
@@ -88,6 +101,8 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
       <a href="#kidney" data-view="kidney">Kidney</a>
       <a href="#thyroid" data-view="thyroid">Thyroid</a>
       <a href="#stroke" data-view="stroke">Stroke</a>
+      <a href="#prevent" data-view="prevent">Prevention</a>
+      <a href="#distance" data-view="distance">Distance to care</a>
       <a href="#about" data-view="about">When to see a doctor</a>
     </nav>
   </header>
@@ -102,6 +117,10 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
       <div style="min-width:0"><h2>I don't feel well. Should I see a doctor?</h2><p>Pick your symptoms or type them in your own words. Get a clear answer on how soon to get care, and what it might be.</p></div>
       <span class="go">Start symptom checker →</span>
     </a>
+    <div class="infocards">
+      <a class="infocard" href="#prevent"><strong>How diseases develop as you age →</strong><span>The habits behind each disease, and what lowers your chances. Fact-checked, with sources.</span></a>
+      <a class="infocard" href="#distance"><strong>Far from a hospital? →</strong><span>How much earlier to act depending on your drive time to an emergency room.</span></a>
+    </div>
     <h2>Or run a specific check</h2>
     <div class="picker">
       <a class="pick heart" href="#heart">

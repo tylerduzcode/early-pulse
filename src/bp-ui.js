@@ -11,7 +11,7 @@ function bpCategory(s,d){
   return ["Normal","ok",0];
 }
 // Typical drop in systolic pressure for people with high blood pressure (AHA/ACC 2017 guideline estimates)
-const BPLIFE = [["DASH eating plan (fruit, vegetables, low-fat dairy)",11],["Aerobic exercise, 90–150 minutes a week",6],["Cutting salt (sodium) by 1,000 mg a day",5],["Losing weight",1,"per 2 lb (1 kg) lost"],["Cutting back to 2 drinks a day or fewer (men), 1 (women)",4],["More potassium (bananas, beans, potatoes) unless you have kidney disease",4]];
+const BPLIFE = [["DASH eating plan (fruit, vegetables, low-fat dairy)",11],["Aerobic exercise, 90–150 minutes a week",6,"5–8"],["Cutting salt (sodium) by 1,000 mg a day",5],["Losing weight",1,"per 2 lb (1 kg) lost"],["Cutting back to 2 drinks a day or fewer (men), 1 (women)",4],["More potassium (bananas, beans, potatoes) unless you have kidney disease",4]];
 function readBP(){
   const b={}; ["s1","d1","s2","d2","s3","d3","age","height","weight","hr","cigs","chol","gluc"].forEach(k=>b[k]=num("bp_"+k));
   b.sex=$("bp_sex").value; b.diab=on("bp_diab"); b.meds=on("bp_meds"); BPSYM.forEach(([k])=>b[k]=on("bp_"+k));
@@ -52,7 +52,7 @@ function renderBP(){
     $("bpLine").textContent=`Chance of a reading of 140/90 or higher, from people like you in the Framingham study (average ${base.toFixed(0)}%). ${cat?"Your actual readings matter more than this estimate.":pct>=20?"Worth getting measured soon.":"Still worth a yearly check."}`;
     $("bpFactors").innerHTML=barRows(m.contrib,"What the model is weighing","Red raises the chance, green lowers it (log-odds). Blank answers count as average.");
   }
-  $("bpLife").innerHTML = BPLIFE.map(([l,mm,unit])=>`<div class="erow"><span>${l}</span><span class="bar"><i style="width:${(mm/11*100).toFixed(0)}%;background:var(--ok)"></i></span><span class="v">−${mm} mmHg${unit?" "+unit.replace("per ","/"):""}</span></div>`).join("") + `<span class="note">${isFinite(b.bmi)&&b.bmi>=25?`At your weight, losing 10 lb could lower your top number by about 5 points. `:""}Changes add up: two or three together can equal a blood pressure medicine.</span>`;
+  $("bpLife").innerHTML = BPLIFE.map(([l,mm,unit])=>`<div class="erow"><span>${l}</span><span class="bar"><i style="width:${(mm/11*100).toFixed(0)}%;background:var(--ok)"></i></span><span class="v">−${/^\d/.test(unit||"")?unit:mm} mmHg${unit&&!/^\d/.test(unit)?" "+unit.replace("per ","/"):""}</span></div>`).join("") + `<span class="note">${isFinite(b.bmi)&&b.bmi>=25?`At your weight, losing 10 lb could lower your top number by about 5 points. `:""}Changes add up: two or three together can equal a blood pressure medicine.</span>`;
   renderBPHistory();
   return {b,cat};
 }
