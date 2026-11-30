@@ -107,9 +107,14 @@ function renderSx(){
   }
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
-  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map(m=>{ const [ut,tone]=SX_URG[m.c.u];
-    return `<div class="cond" style="cursor:default"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note" style="grid-column:1/-1">${m.c.about}</span><span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1"><span class="pill ${tone}">${m.c.u===3?"Emergency":m.c.u===2?"Same day":m.c.u===1?"See a doctor":"Usually home care"}</span>${m.c.check?`<a class="back" href="#${m.c.check}">Open the ${SX_CHECK_NAMES[m.c.check]} →</a>`:""}</span></div>`; }).join("")
+  const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Emergency":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
+  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span><span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
     + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
+  // "Your next step": the detailed checks that fit the likeliest causes (one button per check)
+  const nextChecks=[...new Set(shown.filter(m=>m.c.check && m.p>=0.05).map(m=>m.c.check))].slice(0,3);
+  $("sxNext").innerHTML = (!none && nextChecks.length) ? `<div class="sxnext"><h3>${u.level===3?"After you've called 911":"Your next step"}</h3><p>${nextChecks.length===1?"This detailed check":"These detailed checks"} can look closer at what fits your symptoms best:</p><div class="row">${nextChecks.map(c=>`<a class="gocheck" href="#${c}">${SX_CHECK_NAMES[c]} ›</a>`).join("")}</div></div>` : "";
+  // emergencies show on the symptom screen right away, without waiting for "See my results"
+  $("sxLive").innerHTML = (!none && u.level===3 ? `<div class="alert bad"><strong>Call 911 now</strong><span>${u.reasons[3][0]||""} Don't wait to finish this check.</span></div>` : "") + (x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> any time. If you might act on these thoughts right now, call 911.</span></div>` : "");
   const top=matches[0];
   $("sxCare").innerHTML = (!none && u.level<=1) ? `<div style="display:flex;flex-direction:column;gap:8px"><h3>${u.level===0?"Looking after yourself":"Until you're seen"}</h3><ul class="tips">${top&&top.c.care?`<li>${top.c.care}</li>`:""}<li>Rest and drink plenty of fluids. Acetaminophen or ibuprofen can ease fever and aches if they're safe for you.</li><li>Get help sooner if you have trouble breathing, chest pain, confusion, can't keep fluids down, stop peeing, or a fever lasts more than 3 days or comes back after getting better.</li></ul></div>` : "";
   renderSxHistory();
@@ -146,8 +151,13 @@ $("sx_text").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefau
 $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }
   renderSx(); });
-$("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; renderSx(); });
-$("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x,u,top}=renderSx();
-  if(!x.on.length && !sxCustom.length){ $("sx_saveMsg").textContent="Add at least one symptom to save."; return; }
+$("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; $("sx_formMsg").textContent=""; renderSx(); });
+function sxScreen(results){ $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
+$("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x}=renderSx();
+  if(!x.on.length && !sxCustom.length){ $("sx_formMsg").textContent="Add at least one symptom first."; return; }
+  $("sx_formMsg").textContent=""; $("sx_saveMsg").textContent=""; sxScreen(true); });
+$("sx_edit").addEventListener("click",()=>sxScreen(false));
+$("sx_again").addEventListener("click",()=>{ $("sx_reset").click(); sxScreen(false); });
+$("sx_save").addEventListener("click",()=>{ const {x,u,top}=renderSx(); if(!x.on.length && !sxCustom.length) return;
   sxHist.push({date:fmtDate(new Date()), symptoms:[...x.on.filter(id=>SX[id]).map(id=>SX[id].label), ...sxCustom].join("; ").slice(0,200), advice:SX_URG[u.level][0], top:top?top.c.name:""});
   $("sx_saveMsg").textContent = saveList(SX_KEY, sxHist) ? "Saved. Show this to your doctor if you go." : "Saved for this visit only. This browser is blocking storage."; renderSxHistory(); });

@@ -148,6 +148,27 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
+/* symptom checker: two screens */
+.sxflow{display:flex;flex-direction:column;gap:20px;max-width:860px;width:100%;margin:0 auto}
+.sxsteps{display:flex;gap:8px;flex-wrap:wrap;font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em}
+.sxsteps span{padding:5px 12px;border-radius:999px;background:var(--line);color:var(--muted)}
+.sxsteps span.on{background:var(--accent);color:var(--on-accent)} .sxsteps span.done{background:var(--accent-soft);color:var(--ink)}
+.sxgo{font-size:1.05rem;padding:12px 22px}
+.sxrhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between} .sxrhead h2{margin:0} .sxrhead h2:focus{outline:none}
+.sxnext{display:flex;flex-direction:column;gap:10px;background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:#1f2a3d}
+.sxnext h3{margin:0;color:#1f2a3d} .sxnext p{margin:0}
+.sxnext .row{display:flex;flex-wrap:wrap;gap:10px}
+.sxnext .gocheck{background:#526281;color:#fff} .sxnext .gocheck:hover{background:#6279a3}
+.gocheck{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font:700 .98rem var(--display);padding:10px 16px;border-radius:9px}
+.gocheck:hover{background:var(--accent-2)} .gocheck:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gocheck.ghost{background:transparent;color:var(--link);border:1.5px solid var(--accent-3)}
+.sxopts{display:flex;flex-direction:column;gap:12px}
+.sxopt{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sxopt.top{border:2px solid var(--accent-3)}
+.sxopt .nm{font:700 1.05rem var(--display);color:var(--ink)} .sxopt .pct{font:700 1rem var(--display);color:var(--ink)}
+.sxopt .pb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden} .sxopt .pb i{display:block;height:100%;background:var(--accent-3)}
+.sxopt .about,.sxopt .act{grid-column:1/-1} .sxopt .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+@media (max-width:560px){.gocheck{flex:1 1 100%;justify-content:center}}
 </style>
 
 <header class="hero" id="hero">

@@ -32,7 +32,7 @@ const SX_GROUPS = [
     ["mole","A mole or spot that's new or changing",["changing mole","new mole","weird mole"]],["slowheal","Cuts or sores that heal slowly",["wounds not healing","slow healing"]],["breast","Breast or armpit lump or change",["breast lump","lump in breast","armpit lump"]]]],
   ["Muscles, joints and legs", [["legswell","One leg swollen, red or painful",["swollen calf","calf pain","leg swelling one side","blood clot"]],["ankles","Both ankles or feet swollen",["swollen ankles","swollen feet","puffy ankles"]],
     ["joint","Joint pain",["sore joints","joint pain","arthritis"]],["back","Back pain",["back hurts","lower back pain","back pain"]],["tremor","Shaking hands or tremor",["shaky hands","tremor","shaking"]],
-    ["slowmove","Moving slowly or stiff",["stiffness","slow movements","stiff muscles"]]]],
+    ["slowmove","Moving slowly or stiff",["stiffness","slow movements","stiff muscles","moving slowly","slow moving","slowness","shuffling","shuffling walk"]]]],
 ];
 const SX = {}; SX_GROUPS.forEach(([g, list]) => list.forEach(([id, label, words]) => SX[id] = { id, label, words, group: g }));
 

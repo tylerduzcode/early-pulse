@@ -936,6 +936,27 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
+/* symptom checker: two screens */
+.sxflow{display:flex;flex-direction:column;gap:20px;max-width:860px;width:100%;margin:0 auto}
+.sxsteps{display:flex;gap:8px;flex-wrap:wrap;font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em}
+.sxsteps span{padding:5px 12px;border-radius:999px;background:var(--line);color:var(--muted)}
+.sxsteps span.on{background:var(--accent);color:var(--on-accent)} .sxsteps span.done{background:var(--accent-soft);color:var(--ink)}
+.sxgo{font-size:1.05rem;padding:12px 22px}
+.sxrhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between} .sxrhead h2{margin:0} .sxrhead h2:focus{outline:none}
+.sxnext{display:flex;flex-direction:column;gap:10px;background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:#1f2a3d}
+.sxnext h3{margin:0;color:#1f2a3d} .sxnext p{margin:0}
+.sxnext .row{display:flex;flex-wrap:wrap;gap:10px}
+.sxnext .gocheck{background:#526281;color:#fff} .sxnext .gocheck:hover{background:#6279a3}
+.gocheck{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font:700 .98rem var(--display);padding:10px 16px;border-radius:9px}
+.gocheck:hover{background:var(--accent-2)} .gocheck:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gocheck.ghost{background:transparent;color:var(--link);border:1.5px solid var(--accent-3)}
+.sxopts{display:flex;flex-direction:column;gap:12px}
+.sxopt{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sxopt.top{border:2px solid var(--accent-3)}
+.sxopt .nm{font:700 1.05rem var(--display);color:var(--ink)} .sxopt .pct{font:700 1rem var(--display);color:var(--ink)}
+.sxopt .pb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden} .sxopt .pb i{display:block;height:100%;background:var(--accent-3)}
+.sxopt .about,.sxopt .act{grid-column:1/-1} .sxopt .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+@media (max-width:560px){.gocheck{flex:1 1 100%;justify-content:center}}
 </style>
 
 <header class="hero" id="hero">
@@ -1744,10 +1765,11 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
   <!-- ============ SYMPTOM CHECKER ("I feel sick") ============ -->
   <section id="view-symptoms" class="wrap" hidden>
     <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
-    <div class="grid">
+    <div class="sxflow">
       <form class="panel" id="sxform" novalidate>
+        <div class="sxsteps"><span class="on">1 Your symptoms</span><span>2 Your results</span></div>
         <h2>Symptom checker</h2>
-        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. You'll get a clear answer on whether to see a doctor and how soon.</p>
+        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. When you're done, press <strong>See my results</strong> to find out how soon to get care and which detailed check fits.</p>
         <fieldset>
           <h3>Add a symptom in your own words</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1769,16 +1791,22 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
           </div>
           <div class="chks"><label class="chk"><input type="checkbox" id="sx_preg"> Pregnant</label><label class="chk"><input type="checkbox" id="sx_immune"> Weakened immune system</label><label class="chk"><input type="checkbox" id="sx_chronic"> Heart, lung or kidney disease, or diabetes</label></div>
         </fieldset>
-        <div class="btns"><button class="primary" type="submit">Save this check</button><button id="sx_reset" type="button">Start over</button></div>
-        <p class="note" id="sx_saveMsg" role="status"></p>
+        <div id="sxLive" aria-live="assertive"></div>
+        <div class="btns"><button class="primary sxgo" type="submit">See my results ›</button><button id="sx_reset" type="button">Start over</button></div>
+        <p class="note" id="sx_formMsg" role="status"></p>
       </form>
-      <div class="panel" aria-live="polite">
+      <div class="panel" id="sxResults" aria-live="polite" hidden>
+        <div class="sxsteps"><span class="done">1 Your symptoms</span><span class="on">2 Your results</span></div>
+        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><button type="button" id="sx_edit">‹ Change my symptoms</button></div>
         <div id="sxSelected"></div>
         <div id="sxAlert"></div>
         <div id="sxCrisis"></div>
-        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><div class="conds" id="sxMatches"></div></div>
+        <div id="sxNext"></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><p class="note" style="margin:0">The causes that fit your symptoms best. Pick one to run its detailed check.</p><div class="sxopts" id="sxMatches"></div></div>
         <div id="sxCare"></div>
         <p class="disclaim">This is a guide to how soon to get care, not a diagnosis. If something feels seriously wrong, trust that and get help. <a href="#about">When to see a doctor</a></p>
+        <div class="btns"><button class="primary" type="button" id="sx_save">Save this check</button><button type="button" id="sx_again">Start a new check</button></div>
+        <p class="note" id="sx_saveMsg" role="status"></p>
       </div>
     </div>
     <section class="panel">
@@ -3507,7 +3535,7 @@ const SX_GROUPS = [
     ["mole","A mole or spot that's new or changing",["changing mole","new mole","weird mole"]],["slowheal","Cuts or sores that heal slowly",["wounds not healing","slow healing"]],["breast","Breast or armpit lump or change",["breast lump","lump in breast","armpit lump"]]]],
   ["Muscles, joints and legs", [["legswell","One leg swollen, red or painful",["swollen calf","calf pain","leg swelling one side","blood clot"]],["ankles","Both ankles or feet swollen",["swollen ankles","swollen feet","puffy ankles"]],
     ["joint","Joint pain",["sore joints","joint pain","arthritis"]],["back","Back pain",["back hurts","lower back pain","back pain"]],["tremor","Shaking hands or tremor",["shaky hands","tremor","shaking"]],
-    ["slowmove","Moving slowly or stiff",["stiffness","slow movements","stiff muscles"]]]],
+    ["slowmove","Moving slowly or stiff",["stiffness","slow movements","stiff muscles","moving slowly","slow moving","slowness","shuffling","shuffling walk"]]]],
 ];
 const SX = {}; SX_GROUPS.forEach(([g, list]) => list.forEach(([id, label, words]) => SX[id] = { id, label, words, group: g }));
 
@@ -3704,9 +3732,14 @@ function renderSx(){
   }
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
-  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map(m=>{ const [ut,tone]=SX_URG[m.c.u];
-    return `<div class="cond" style="cursor:default"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note" style="grid-column:1/-1">${m.c.about}</span><span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1"><span class="pill ${tone}">${m.c.u===3?"Emergency":m.c.u===2?"Same day":m.c.u===1?"See a doctor":"Usually home care"}</span>${m.c.check?`<a class="back" href="#${m.c.check}">Open the ${SX_CHECK_NAMES[m.c.check]} →</a>`:""}</span></div>`; }).join("")
+  const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Emergency":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
+  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span><span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
     + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
+  // "Your next step": the detailed checks that fit the likeliest causes (one button per check)
+  const nextChecks=[...new Set(shown.filter(m=>m.c.check && m.p>=0.05).map(m=>m.c.check))].slice(0,3);
+  $("sxNext").innerHTML = (!none && nextChecks.length) ? `<div class="sxnext"><h3>${u.level===3?"After you've called 911":"Your next step"}</h3><p>${nextChecks.length===1?"This detailed check":"These detailed checks"} can look closer at what fits your symptoms best:</p><div class="row">${nextChecks.map(c=>`<a class="gocheck" href="#${c}">${SX_CHECK_NAMES[c]} ›</a>`).join("")}</div></div>` : "";
+  // emergencies show on the symptom screen right away, without waiting for "See my results"
+  $("sxLive").innerHTML = (!none && u.level===3 ? `<div class="alert bad"><strong>Call 911 now</strong><span>${u.reasons[3][0]||""} Don't wait to finish this check.</span></div>` : "") + (x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> any time. If you might act on these thoughts right now, call 911.</span></div>` : "");
   const top=matches[0];
   $("sxCare").innerHTML = (!none && u.level<=1) ? `<div style="display:flex;flex-direction:column;gap:8px"><h3>${u.level===0?"Looking after yourself":"Until you're seen"}</h3><ul class="tips">${top&&top.c.care?`<li>${top.c.care}</li>`:""}<li>Rest and drink plenty of fluids. Acetaminophen or ibuprofen can ease fever and aches if they're safe for you.</li><li>Get help sooner if you have trouble breathing, chest pain, confusion, can't keep fluids down, stop peeing, or a fever lasts more than 3 days or comes back after getting better.</li></ul></div>` : "";
   renderSxHistory();
@@ -3743,9 +3776,14 @@ $("sx_text").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefau
 $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }
   renderSx(); });
-$("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; renderSx(); });
-$("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x,u,top}=renderSx();
-  if(!x.on.length && !sxCustom.length){ $("sx_saveMsg").textContent="Add at least one symptom to save."; return; }
+$("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; $("sx_formMsg").textContent=""; renderSx(); });
+function sxScreen(results){ $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
+$("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x}=renderSx();
+  if(!x.on.length && !sxCustom.length){ $("sx_formMsg").textContent="Add at least one symptom first."; return; }
+  $("sx_formMsg").textContent=""; $("sx_saveMsg").textContent=""; sxScreen(true); });
+$("sx_edit").addEventListener("click",()=>sxScreen(false));
+$("sx_again").addEventListener("click",()=>{ $("sx_reset").click(); sxScreen(false); });
+$("sx_save").addEventListener("click",()=>{ const {x,u,top}=renderSx(); if(!x.on.length && !sxCustom.length) return;
   sxHist.push({date:fmtDate(new Date()), symptoms:[...x.on.filter(id=>SX[id]).map(id=>SX[id].label), ...sxCustom].join("; ").slice(0,200), advice:SX_URG[u.level][0], top:top?top.c.name:""});
   $("sx_saveMsg").textContent = saveList(SX_KEY, sxHist) ? "Saved. Show this to your doctor if you go." : "Saved for this visit only. This browser is blocking storage."; renderSxHistory(); });
 

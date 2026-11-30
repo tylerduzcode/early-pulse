@@ -1,10 +1,11 @@
   <!-- ============ SYMPTOM CHECKER ("I feel sick") ============ -->
   <section id="view-symptoms" class="wrap" hidden>
     <div class="panel-head"><a class="back" href="#home">← All checks</a></div>
-    <div class="grid">
+    <div class="sxflow">
       <form class="panel" id="sxform" novalidate>
+        <div class="sxsteps"><span class="on">1 Your symptoms</span><span>2 Your results</span></div>
         <h2>Symptom checker</h2>
-        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. You'll get a clear answer on whether to see a doctor and how soon.</p>
+        <p class="note" style="margin:0">Not feeling well and not sure why? Tick everything that applies, or type it in your own words. When you're done, press <strong>See my results</strong> to find out how soon to get care and which detailed check fits.</p>
         <fieldset>
           <h3>Add a symptom in your own words</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -26,16 +27,22 @@
           </div>
           <div class="chks"><label class="chk"><input type="checkbox" id="sx_preg"> Pregnant</label><label class="chk"><input type="checkbox" id="sx_immune"> Weakened immune system</label><label class="chk"><input type="checkbox" id="sx_chronic"> Heart, lung or kidney disease, or diabetes</label></div>
         </fieldset>
-        <div class="btns"><button class="primary" type="submit">Save this check</button><button id="sx_reset" type="button">Start over</button></div>
-        <p class="note" id="sx_saveMsg" role="status"></p>
+        <div id="sxLive" aria-live="assertive"></div>
+        <div class="btns"><button class="primary sxgo" type="submit">See my results ›</button><button id="sx_reset" type="button">Start over</button></div>
+        <p class="note" id="sx_formMsg" role="status"></p>
       </form>
-      <div class="panel" aria-live="polite">
+      <div class="panel" id="sxResults" aria-live="polite" hidden>
+        <div class="sxsteps"><span class="done">1 Your symptoms</span><span class="on">2 Your results</span></div>
+        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><button type="button" id="sx_edit">‹ Change my symptoms</button></div>
         <div id="sxSelected"></div>
         <div id="sxAlert"></div>
         <div id="sxCrisis"></div>
-        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><div class="conds" id="sxMatches"></div></div>
+        <div id="sxNext"></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><h3>What it might be</h3><p class="note" style="margin:0">The causes that fit your symptoms best. Pick one to run its detailed check.</p><div class="sxopts" id="sxMatches"></div></div>
         <div id="sxCare"></div>
         <p class="disclaim">This is a guide to how soon to get care, not a diagnosis. If something feels seriously wrong, trust that and get help. <a href="#about">When to see a doctor</a></p>
+        <div class="btns"><button class="primary" type="button" id="sx_save">Save this check</button><button type="button" id="sx_again">Start a new check</button></div>
+        <p class="note" id="sx_saveMsg" role="status"></p>
       </div>
     </div>
     <section class="panel">
