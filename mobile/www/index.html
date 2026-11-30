@@ -11,28 +11,28 @@ body{margin:0;font:14px system-ui,sans-serif;-webkit-text-size-adjust:100%}img{m
 <title>Early Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: check-in form left, live readout right; full-width bands below for the symptom matcher, the model card and trends */
 /* Palette: "Green Cactus" — slate #526281, denim #6279A3, cornflower #738CB8, mist #C3DCE8, cactus #344D24, peach #F8CAB1 on warm off-white */
 :root{
   --bg:#f4f1f0; --surface:#ffffff; --ink:#2a3245; --muted:#5d6984; --line:#dde2ea;
-  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec;
+  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec; --hero-1:#3f4c6b; --hero-2:#526281; --hero-3:#6279a3; --notice-bg:#dfeaf3; --link:#3f5fa0;
   --ok:#344d24; --ok-soft:#dfe8d6; --warn:#9c4f26; --warn-soft:#fbe2d3; --bad:#b3261e; --bad-soft:#f8dcd9;
   --display:"Manrope",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
-.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  margin:0;padding-block:0 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:20px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 h1 svg{width:34px;height:22px}
@@ -125,7 +125,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)} th{co
 td{font-family:var(--mono)}
 .tablewrap{overflow-x:auto;min-width:0;max-width:100%}
 /* Each check is a .wrap inside the page .wrap: stretch it to the page width instead of sizing to its widest content */
-.wrap > .wrap{margin:0;width:100%;min-width:0}
+.wrap > .wrap{margin:0;width:100%;min-width:0;padding:0}
 .chart{min-width:0;max-width:100%}
 @media (prefers-reduced-motion:no-preference){.gauge circle.arc{transition:stroke-dasharray .5s ease}.cond .pb i{transition:width .3s ease}}
 [hidden]{display:none!important}
@@ -893,118 +893,101 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
 .sos strong{color:var(--bad);font-family:var(--display)}
 .tips{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .bmi{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+/* ---- Portal-style header and home ---- */
+.hero{background:linear-gradient(115deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);color:#fff;position:relative;overflow:hidden;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-10%;top:-60%;width:70%;height:220%;background:radial-gradient(closest-side,rgba(195,220,232,.18),transparent);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 22px;display:flex;flex-direction:column;gap:18px}
+.hero.home .hero-in{padding-bottom:84px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.25rem var(--display);letter-spacing:-.01em}
+.brand svg{width:30px;height:20px;stroke:var(--peach)}
+.hero .tabs{border-color:rgba(255,255,255,.28)} .hero:not(.home) .hero-top{border-bottom:0;padding-bottom:0}
+.greet h1{font:300 clamp(2rem,5vw,3rem) var(--display);letter-spacing:-.02em;margin:0;color:#fff} .greet h1 b{font-weight:800}
+.greet .tag{color:#dfe6f2;margin:6px 0 0;max-width:62ch}
+.notice{display:flex;align-items:center;gap:14px;background:var(--notice-bg);color:var(--ink);border-radius:10px;padding:16px 18px;margin-top:-58px;position:relative;z-index:2;box-shadow:0 6px 18px rgba(20,30,60,.10);font-size:1.02rem}
+.notice a{color:var(--link);font-weight:600} .nicon svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;display:block}
+.nclose{margin-left:auto;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--ink);padding:2px 6px;cursor:pointer}
+.serifh{font:700 clamp(1.7rem,4vw,2.4rem) "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:8px 0 0;color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:168px;padding:22px 20px;background:var(--surface);border-radius:8px;
+  box-shadow:0 1px 2px rgba(20,30,60,.06),0 4px 14px rgba(20,30,60,.06);color:var(--ink);text-decoration:none;min-width:0;border:1px solid transparent}
+a.hcard:hover{border-color:var(--accent-3);box-shadow:0 2px 4px rgba(20,30,60,.08),0 8px 22px rgba(20,30,60,.10)}
+a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.hicon svg{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.hicon svg.ribbon{fill:var(--ribbon);stroke:none}
+.htitle{font:700 1.12rem var(--display);line-height:1.25}
+.chev{color:var(--link);font-weight:800;margin-left:4px}
+.badge{position:absolute;top:18px;right:16px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:500;padding:5px 12px;border-radius:999px}
+.hcard.big{grid-column:span 2;grid-row:span 3;justify-content:flex-start}
+.bigtext h3{font:800 1.75rem var(--display);margin:0;letter-spacing:-.01em;text-transform:none;color:var(--ink)} .bigtext p{margin:6px 0 0;color:var(--ink);font-size:1.04rem}
+.biglinks{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+.biglinks a{display:flex;flex-direction:column;gap:2px;color:var(--ink);text-decoration:none} .biglinks strong{font:700 1.06rem var(--display)} .biglinks span{color:var(--muted)}
+.biglinks a:hover strong{text-decoration:underline}
+@media (max-width:900px){.hgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .hcard.big{grid-column:1/-1;grid-row:auto}}
+@media (max-width:560px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .hcard{min-height:138px;padding:18px 16px} .hero.home .hero-in{padding-bottom:76px} .notice{font-size:.94rem}}
 </style>
 
-<div class="wrap">
-  <header class="topbar">
-    <div>
-      <h1><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</h1>
-      <p class="tag" id="tagline">Health checks that catch warning signs early, built on models trained with real patient data.</p>
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <a class="brand" href="#home"><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</a>
+      <nav class="tabs" id="tabs" aria-label="Checks">
+        <a href="#symptoms" data-view="symptoms">Symptom checker</a>
+        <a href="#heart" data-view="heart">Heart</a>
+        <a href="#bp" data-view="bp">Blood pressure</a>
+        <a href="#diabetes" data-view="diabetes">Diabetes</a>
+        <a href="#lungs" data-view="lungs">Lungs</a>
+        <a href="#xray" data-view="xray">X-ray</a>
+        <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
+        <a href="#breast" data-view="breast">Breast</a>
+        <a href="#kidney" data-view="kidney">Kidney</a>
+        <a href="#thyroid" data-view="thyroid">Thyroid</a>
+        <a href="#stroke" data-view="stroke">Stroke</a>
+        <a href="#prevent" data-view="prevent">Prevention</a>
+        <a href="#distance" data-view="distance">Distance to care</a>
+        <a href="#about" data-view="about">When to see a doctor</a>
+      </nav>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Checks" hidden>
-      <a href="#symptoms" data-view="symptoms">Symptom checker</a>
-      <a href="#heart" data-view="heart">Heart</a>
-      <a href="#bp" data-view="bp">Blood pressure</a>
-      <a href="#diabetes" data-view="diabetes">Diabetes</a>
-      <a href="#lungs" data-view="lungs">Lungs</a>
-      <a href="#xray" data-view="xray">X-ray</a>
-      <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
-      <a href="#breast" data-view="breast">Breast</a>
-      <a href="#kidney" data-view="kidney">Kidney</a>
-      <a href="#thyroid" data-view="thyroid">Thyroid</a>
-      <a href="#stroke" data-view="stroke">Stroke</a>
-      <a href="#prevent" data-view="prevent">Prevention</a>
-      <a href="#distance" data-view="distance">Distance to care</a>
-      <a href="#about" data-view="about">When to see a doctor</a>
-    </nav>
-  </header>
+    <div class="greet" id="greet">
+      <h1 id="hello">Good afternoon</h1>
+      <p class="tag" id="tagline">Health checks that help you notice warning signs early and know when to see a doctor.</p>
+    </div>
+  </div>
+</header>
 
+<div class="wrap">
   <!-- ============ HOME: choose a check ============ -->
-  <section id="view-home" class="wrap" style="gap:16px">
-    <a class="purpose" href="#about">
-      <strong>Early Pulse helps you know when to see a doctor. It does not diagnose you.</strong>
-      <span>Each check explains your numbers and symptoms, flags warning signs, and tells you how soon to get care. Only a clinician can tell you what you have. <u>Read what this app is for →</u></span>
-    </a>
-    <a class="sxhero" href="#symptoms">
-      <div style="min-width:0"><h2>I don't feel well. Should I see a doctor?</h2><p>Pick your symptoms or type them in your own words. Get a clear answer on how soon to get care, and what it might be.</p></div>
-      <span class="go">Start symptom checker →</span>
-    </a>
-    <div class="infocards">
-      <a class="infocard" href="#prevent"><strong>How diseases develop as you age →</strong><span>The habits behind each disease, and what lowers your chances. Fact-checked, with sources.</span></a>
-      <a class="infocard" href="#distance"><strong>Far from a hospital? →</strong><span>How much earlier to act depending on your drive time to an emergency room.</span></a>
+  <section id="view-home" class="wrap home">
+    <div class="notice" id="homeNotice">
+      <span class="nicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+      <span>Not feeling well? <a href="#symptoms">Start the symptom checker</a> to find out how soon to get care.</span>
+      <button type="button" class="nclose" id="noticeClose" aria-label="Dismiss">×</button>
     </div>
-    <h2>Or run a specific check</h2>
-    <div class="picker">
-      <a class="pick heart" href="#heart">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-        <h2>Heart check</h2>
-        <p>Vitals, symptoms, chest pain and any clinic results. Flags emergencies and estimates heart disease.</p>
-        <ul><li>Model trained on 1,920 heart patients</li><li>Symptom matcher with research guides</li><li>Tracks your vitals over time</li></ul>
-        <span class="go">Start heart check →</span>
-      </a>
-      <a class="pick bp" href="#bp">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="var(--accent)" stroke-width="1.7"/><path d="M12 13l3.5-3.5M12 3.5v2M6.5 7.5l1 1M17.5 7.5l-1 1" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        <h2>Blood pressure check</h2>
-        <p>Enter 2–3 cuff readings for your category and what to do. No cuff? A model estimates whether you should get checked.</p>
-        <ul><li>American Heart Association categories</li><li>Model trained on 4,240 Framingham Heart Study participants</li><li>Shows how much each lifestyle change helps</li></ul>
-        <span class="go">Start blood pressure check →</span>
-      </a>
-      <a class="pick diab" href="#diabetes">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg></span>
-        <h2>Diabetes check</h2>
-        <p>Age, weight, blood pressure and smoking. Add an HbA1c or glucose result if you have one.</p>
-        <ul><li>Model trained on 100,000 patients</li><li>Works without a blood test</li><li>Explains lab results in plain words</li></ul>
-        <span class="go">Start diabetes check →</span>
-      </a>
-      <a class="pick lungs" href="#lungs">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>Lung disease check</h2>
-        <p>Cough, fever, breathing, oxygen level and exposures. Flags emergencies and ranks lung conditions that fit.</p>
-        <ul><li>Covers pneumonia, COVID-19, TB, asthma and COPD</li><li>Research guide for each condition</li><li>No X-ray needed</li></ul>
-        <span class="go">Start lung check →</span>
-      </a>
-      <a class="pick xray" href="#xray">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-        <h2>Lung X-ray check</h2>
-        <p>Upload a chest X-ray image. A neural network trained on 10,000 X-rays shows which pattern it resembles.</p>
-        <ul><li>Normal, TB, bacterial or viral pneumonia, COVID-19</li><li>Runs on your device; the image is never uploaded</li><li>Learning demo, not a radiologist</li></ul>
-        <span class="go">Start X-ray check →</span>
-      </a>
-      <a class="pick park" href="#parkinsons">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>Parkinson's check</h2>
-        <p>Tremor, slowness, stiffness and the early signs that can come years before. Tells you when to ask a doctor.</p>
-        <ul><li>Based on the signs neurologists look for</li><li>Separates Parkinson's from common look-alikes</li><li>Shows what voice-based AI can and can't do</li></ul>
-        <span class="go">Start Parkinson's check →</span>
-      </a>
-      <a class="pick breast" href="#breast">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z" fill="var(--ribbon)"/></svg></span>
-        <h2>Breast health check</h2>
-        <p>Lumps, skin and nipple changes, family history and screening. Tells you how soon to be seen.</p>
-        <ul><li>Screening advice for your age and risk</li><li>For women and men</li><li>Shows how AI reads biopsies (trained on 569)</li></ul>
-        <span class="go">Start breast check →</span>
-      </a>
-      <a class="pick kidney" href="#kidney">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C5.5 4 4 7.5 4 11s1.5 8 5 8c2 0 3-1.5 3-3.5 0-1.3-1.2-2-1.2-3.5S12 10 12 8.5C12 6 11 4 9 4zM15 4c3.5 0 5 3.5 5 7s-1.5 8-5 8c-2 0-3-1.5-3-3.5" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-        <h2>Kidney check</h2>
-        <p>Blood pressure, diabetes, swelling and any kidney labs. Calculates kidney function (eGFR) from a creatinine result.</p>
-        <ul><li>Models trained on 399 patients</li><li>Works with or without lab tests</li><li>Tells you which tests to ask for</li></ul>
-        <span class="go">Start kidney check →</span>
-      </a>
-      <a class="pick thyroid" href="#thyroid">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 11c-1-3-3.5-5-6-4.5C3.5 7 3 10 3.8 13c.7 2.5 2.7 4.5 5 4.5 1.8 0 3.2-1.3 3.2-3.5M12 11c1-3 3.5-5 6-4.5 2.5.5 3 3.5 2.2 6.5-.7 2.5-2.7 4.5-5 4.5-1.8 0-3.2-1.3-3.2-3.5" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>Thyroid check</h2>
-        <p>Signs of an underactive or overactive thyroid, plus your TSH result if you have one.</p>
-        <ul><li>Model trained on 3,760 patients</li><li>Explains TSH results in plain words</li><li>Flags thyroid emergencies</li></ul>
-        <span class="go">Start thyroid check →</span>
-      </a>
-      <a class="pick stroke" href="#stroke">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5C7 4.5 5 6.3 5 8.6c-1.2.6-2 1.8-2 3.2 0 1.6 1 2.9 2.5 3.4.3 2 2 3.3 4 3.3h1.5V4.5zM14.5 4.5c2.5 0 4.5 1.8 4.5 4.1 1.2.6 2 1.8 2 3.2 0 1.6-1 2.9-2.5 3.4-.3 2-2 3.3-4 3.3H13" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 9.5l-1.5 2.5h2l-1.5 2.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>Stroke check</h2>
-        <p>BE FAST warning signs, mini-stroke check, and your risk factors compared with people your age.</p>
-        <ul><li>Model trained on 5,109 people</li><li>Ranks the risk factors you can change</li><li>Built for fast action far from a hospital</li></ul>
-        <span class="go">Start stroke check →</span>
-      </a>
+    <h2 class="serifh">How can we help you today?</h2>
+    <div class="hgrid">
+      <div class="hcard big">
+        <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><path d="M5 21v-3.5A4.5 4.5 0 0 1 9.5 13h5a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M9 13v3.5a2 2 0 0 0 4 0M15 13v2.2"/><circle cx="15" cy="16.6" r="1.3"/></svg></span>
+        <div class="bigtext"><h3>Check my symptoms</h3><p>Not sure what's wrong? Tell us how you feel and get a clear answer on how soon to get care.</p></div>
+        <div class="biglinks">
+          <a href="#symptoms"><strong>Start the symptom checker<span class="chev" aria-hidden="true">›</span></strong><span>Pick symptoms or type them in your own words.</span></a>
+          <a href="#distance"><strong>Find the nearest emergency room<span class="chev" aria-hidden="true">›</span></strong><span>Map of ERs near you and how far each one is.</span></a>
+          <a href="#about"><strong>When to see a doctor<span class="chev" aria-hidden="true">›</span></strong><span>What this app is for, and how soon to get care.</span></a>
+        </div>
+      </div>
+      <a class="hcard" href="#heart"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12"/></svg></span><span class="badge" data-key="earlypulse.history.v1" hidden></span><span class="htitle">Heart check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#bp"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 13l3.5-3.5M12 3.5v2M6.5 7.5l1 1M17.5 7.5l-1 1"/></svg></span><span class="badge" data-key="earlypulse.bp.v1" hidden></span><span class="htitle">Blood pressure<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#diabetes"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/></svg></span><span class="badge" data-key="earlypulse.diabetes.v1" hidden></span><span class="htitle">Diabetes check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#lungs"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10"/></svg></span><span class="badge" data-key="earlypulse.lungs.v1" hidden></span><span class="htitle">Lung disease check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#xray"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8"/></svg></span><span class="htitle">Lung X-ray check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#stroke"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5C7 4.5 5 6.3 5 8.6c-1.2.6-2 1.8-2 3.2 0 1.6 1 2.9 2.5 3.4.3 2 2 3.3 4 3.3h1.5V4.5zM14.5 4.5c2.5 0 4.5 1.8 4.5 4.1 1.2.6 2 1.8 2 3.2 0 1.6-1 2.9-2.5 3.4-.3 2-2 3.3-4 3.3H13"/><path d="M14.5 9.5l-1.5 2.5h2l-1.5 2.5"/></svg></span><span class="badge" data-key="earlypulse.stroke.v1" hidden></span><span class="htitle">Stroke check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#kidney"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C5.5 4 4 7.5 4 11s1.5 8 5 8c2 0 3-1.5 3-3.5 0-1.3-1.2-2-1.2-3.5S12 10 12 8.5C12 6 11 4 9 4zM15 4c3.5 0 5 3.5 5 7s-1.5 8-5 8c-2 0-3-1.5-3-3.5"/></svg></span><span class="badge" data-key="earlypulse.kidney.v1" hidden></span><span class="htitle">Kidney check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#thyroid"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 11c-1-3-3.5-5-6-4.5C3.5 7 3 10 3.8 13c.7 2.5 2.7 4.5 5 4.5 1.8 0 3.2-1.3 3.2-3.5M12 11c1-3 3.5-5 6-4.5 2.5.5 3 3.5 2.2 6.5-.7 2.5-2.7 4.5-5 4.5-1.8 0-3.2-1.3-3.2-3.5"/></svg></span><span class="badge" data-key="earlypulse.thyroid.v1" hidden></span><span class="htitle">Thyroid check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#breast"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true" class="ribbon"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z"/></svg></span><span class="badge" data-key="earlypulse.breast.v1" hidden></span><span class="htitle">Breast health<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#parkinsons"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15"/></svg></span><span class="badge" data-key="earlypulse.parkinsons.v1" hidden></span><span class="htitle">Parkinson's check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#prevent"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="htitle">Prevention & aging<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="hcard" href="#distance"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/></svg></span><span class="badge" id="erBadge" hidden></span><span class="htitle">Distance to care<span class="chev" aria-hidden="true">›</span></span></a>
     </div>
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
     <p class="note">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device.</p>
@@ -4152,7 +4135,8 @@ let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
-  $("tabs").hidden = v==="home";
+  $("greet").hidden = v!=="home"; $("hero").className = v==="home" ? "hero home" : "hero";
+  if(v==="home") renderHome();
   document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="heart") startHeart();
   if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
@@ -4169,6 +4153,15 @@ function route(){
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
+// Home: greeting by time of day, "saved" badges from each check's history, dismissible notice
+function renderHome(){
+  const h=new Date().getHours(); $("hello").innerHTML = "Good <b>"+(h<12?"morning":h<18?"afternoon":"evening")+"</b>";
+  document.querySelectorAll(".badge[data-key]").forEach(b=>{ const n=loadList(b.dataset.key).length; b.hidden=!n; b.textContent=n+" saved"; });
+  const er=$("erBadge"); let m=null; try{ m=parseInt(localStorage.getItem("earlypulse.erMinutes"),10); }catch(e){} er.hidden=!(m>0); if(m>0) er.textContent=m+" min to ER";
+  let gone=false; try{ gone=localStorage.getItem("earlypulse.noticeClosed")==="1"; }catch(e){}
+  $("homeNotice").hidden=gone;
+}
+$("noticeClose").addEventListener("click",()=>{ $("homeNotice").hidden=true; try{ localStorage.setItem("earlypulse.noticeClosed","1"); }catch(e){} });
 window.addEventListener("hashchange", route);
 route();
 </script>

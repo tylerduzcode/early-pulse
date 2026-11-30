@@ -1,28 +1,28 @@
 <title>Early Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&family=Source+Serif+4:opsz,wght@8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: check-in form left, live readout right; full-width bands below for the symptom matcher, the model card and trends */
 /* Palette: "Green Cactus" — slate #526281, denim #6279A3, cornflower #738CB8, mist #C3DCE8, cactus #344D24, peach #F8CAB1 on warm off-white */
 :root{
   --bg:#f4f1f0; --surface:#ffffff; --ink:#2a3245; --muted:#5d6984; --line:#dde2ea;
-  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec;
+  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec; --hero-1:#3f4c6b; --hero-2:#526281; --hero-3:#6279a3; --notice-bg:#dfeaf3; --link:#3f5fa0;
   --ok:#344d24; --ok-soft:#dfe8d6; --warn:#9c4f26; --warn-soft:#fbe2d3; --bad:#b3261e; --bad-soft:#f8dcd9;
   --display:"Manrope",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a;
+  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
-.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  margin:0;padding-block:0 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:20px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 h1 svg{width:34px;height:22px}
@@ -115,7 +115,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)} th{co
 td{font-family:var(--mono)}
 .tablewrap{overflow-x:auto;min-width:0;max-width:100%}
 /* Each check is a .wrap inside the page .wrap: stretch it to the page width instead of sizing to its widest content */
-.wrap > .wrap{margin:0;width:100%;min-width:0}
+.wrap > .wrap{margin:0;width:100%;min-width:0;padding:0}
 .chart{min-width:0;max-width:100%}
 @media (prefers-reduced-motion:no-preference){.gauge circle.arc{transition:stroke-dasharray .5s ease}.cond .pb i{transition:width .3s ease}}
 [hidden]{display:none!important}
