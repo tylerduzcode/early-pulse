@@ -894,7 +894,7 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
 .tips{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .bmi{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
 /* ---- Portal-style header and home ---- */
-.hero{background:linear-gradient(115deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);color:#fff;position:relative;overflow:hidden;
+.hero{display:block;background:linear-gradient(115deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);color:#fff;position:relative;overflow:hidden;
   margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
 .hero::after{content:"";position:absolute;right:-10%;top:-60%;width:70%;height:220%;background:radial-gradient(closest-side,rgba(195,220,232,.18),transparent);pointer-events:none}
@@ -933,22 +933,6 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
   <div class="hero-in">
     <div class="hero-top">
       <a class="brand" href="#home"><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</a>
-      <nav class="tabs" id="tabs" aria-label="Checks">
-        <a href="#symptoms" data-view="symptoms">Symptom checker</a>
-        <a href="#heart" data-view="heart">Heart</a>
-        <a href="#bp" data-view="bp">Blood pressure</a>
-        <a href="#diabetes" data-view="diabetes">Diabetes</a>
-        <a href="#lungs" data-view="lungs">Lungs</a>
-        <a href="#xray" data-view="xray">X-ray</a>
-        <a href="#parkinsons" data-view="parkinsons">Parkinson's</a>
-        <a href="#breast" data-view="breast">Breast</a>
-        <a href="#kidney" data-view="kidney">Kidney</a>
-        <a href="#thyroid" data-view="thyroid">Thyroid</a>
-        <a href="#stroke" data-view="stroke">Stroke</a>
-        <a href="#prevent" data-view="prevent">Prevention</a>
-        <a href="#distance" data-view="distance">Distance to care</a>
-        <a href="#about" data-view="about">When to see a doctor</a>
-      </nav>
     </div>
     <div class="greet" id="greet">
       <h1 id="hello">Good afternoon</h1>
@@ -4137,7 +4121,6 @@ function route(){
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
   $("greet").hidden = v!=="home"; $("hero").className = v==="home" ? "hero home" : "hero";
   if(v==="home") renderHome();
-  document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="heart") startHeart();
   if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
   if(v==="lungs" && !lungStarted){ lungStarted=true; renderLung(); }

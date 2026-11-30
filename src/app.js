@@ -6,7 +6,6 @@ function route(){
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
   $("greet").hidden = v!=="home"; $("hero").className = v==="home" ? "hero home" : "hero";
   if(v==="home") renderHome();
-  document.querySelectorAll("#tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="heart") startHeart();
   if(v==="diabetes" && !diabStarted){ diabStarted=true; renderDiabCard(); renderDiab(); }
   if(v==="lungs" && !lungStarted){ lungStarted=true; renderLung(); }
