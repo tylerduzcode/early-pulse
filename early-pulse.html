@@ -56,7 +56,7 @@ button.link{border:0;background:none;padding:0;color:var(--accent);text-decorati
 button:hover{filter:brightness(1.06)}
 .alert{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border:1px solid}
 .alert strong{font-family:var(--display);font-size:1.05rem}
-.alert.bad{background:var(--bad-soft);border-color:var(--bad)} .alert.bad strong{color:var(--bad)}
+.alert.bad{background:var(--bad-soft);border-color:var(--bad)} .alert.bad strong{color:var(--bad)} .alert .farnote{font-weight:600}
 .alert.warn{background:var(--warn-soft);border-color:var(--warn)} .alert.warn strong{color:var(--warn)}
 .alert.ok{background:var(--ok-soft);border-color:var(--ok)} .alert.ok strong{color:var(--ok)}
 .alert ul{margin:4px 0 0;padding-left:18px}
@@ -943,10 +943,10 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .sxsteps span.on{background:var(--accent);color:var(--on-accent)} .sxsteps span.done{background:var(--accent-soft);color:var(--ink)}
 .sxgo{font-size:1.05rem;padding:12px 22px}
 .sxrhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between} .sxrhead h2{margin:0} .sxrhead h2:focus{outline:none}
-.sxnext{display:flex;flex-direction:column;gap:10px;background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:#1f2a3d}
-.sxnext h3{margin:0;color:#1f2a3d} .sxnext p{margin:0}
+.sxnext{display:flex;flex-direction:column;gap:10px;background:var(--accent-soft);border-radius:12px;padding:16px 18px;color:var(--ink)}
+.sxnext h3{margin:0;color:var(--ink)} .sxnext p{margin:0}
 .sxnext .row{display:flex;flex-wrap:wrap;gap:10px}
-.sxnext .gocheck{background:#526281;color:#fff} .sxnext .gocheck:hover{background:#6279a3}
+
 .gocheck{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font:700 .98rem var(--display);padding:10px 16px;border-radius:9px}
 .gocheck:hover{background:var(--accent-2)} .gocheck:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .gocheck.ghost{background:transparent;color:var(--link);border:1.5px solid var(--accent-3)}
@@ -3620,7 +3620,7 @@ const SX_CONDITIONS = [
   { id:"strain", name:"Muscle strain or joint pain", u:0, check:null, prior:.05, p:{back:.7,joint:.6,aches:.4},
     about:"Most back and joint pain improves in a few weeks.", care:"Stay gently active, use heat or ice, and a pain reliever. See a doctor if there's numbness, weakness, or loss of bladder control." },
 ];
-const SX_URG = [["Home care is probably fine","ok"],["Make an appointment in the next few days","warn"],["See a doctor today","warn"],["Call 911 now","bad"]];
+const SX_URG = [["Home care is probably fine","ok"],["Make an appointment in the next few days","warn"],["See a doctor today","warn"],["These symptoms warrant calling 911","bad"]];
 const SX_CHECK_NAMES = { heart:"Heart check", lungs:"Lung disease check", stroke:"Stroke check", kidney:"Kidney check", diabetes:"Diabetes check", thyroid:"Thyroid check", parkinsons:"Parkinson's check", breast:"Breast health check", bp:"Blood pressure check" };
 
 /* ================= SYMPTOM CHECKER: logic ================= */
@@ -3668,17 +3668,17 @@ function sxMatch(x){
 function sxUrgency(x, matches){
   const h=x.has, R=[[],[],[],[]], add=(lvl,msg)=>R[lvl].push(msg);
   const fever = h("fever");
-  if(h("facedroop")||h("speech")||h("numb")) add(3,"Face drooping, slurred speech or one-sided weakness can be a stroke. Note the time it started.");
-  if(h("worsthead")) add(3,"A sudden, severe 'worst ever' headache can be bleeding in the brain.");
-  if(h("severesob")) add(3,"Struggling to breathe is an emergency.");
-  if(h("throatswell")) add(3,"Swelling of the lips, tongue or throat can block the airway. Use an epinephrine auto-injector if you have one.");
-  if(h("chestpain")) (x.age>=30||h("sob")||h("coldsweat")||h("nausea")||h("faint")||h("dizzy")) ? add(3,"Chest pain or pressure can be a heart attack, especially with sweating, nausea, breathlessness or dizziness.") : add(2,"New chest pain should be checked today.");
-  if(h("confusion")) (fever||x.age>=65||h("dizzy")) ? add(3,"New confusion with fever, dizziness or in an older adult can be a serious infection or stroke.") : add(2,"New confusion or unusual drowsiness should be checked today.");
-  if(h("vomitblood")) add(3,"Vomiting blood can mean bleeding inside the stomach.");
-  if(h("blackstool")) (h("dizzy")||h("faint")) ? add(3,"Black or bloody stools with dizziness can mean serious internal bleeding.") : add(2,"Black, tarry or bloody stools should be checked today.");
-  if(h("stiffneck") && (fever||h("headache"))) add(3,"Fever or headache with a stiff neck can be meningitis.");
-  if(fever && (h("confusion")||h("littlepee")) && (h("palp")||h("sob"))) add(3,"Fever with confusion or little urine plus a racing heart or fast breathing can be sepsis.");
-  if(h("faint")) (h("chestpain")||h("palp")) ? add(3,"Fainting with chest pain or a racing heart can be a heart rhythm problem.") : add(2,"Fainting should be checked today.");
+  if(h("facedroop")||h("speech")||h("numb")) add(3,"Face drooping, slurred speech or weakness on one side are possible signs of a stroke. Stroke treatment works best when it starts early, so it helps to note the time these began.");
+  if(h("worsthead")) add(3,"A sudden, severe 'worst ever' headache should be checked right away, to rule out bleeding in the brain.");
+  if(h("severesob")) add(3,"Having a hard time breathing is something to get help with right away.");
+  if(h("throatswell")) add(3,"Swelling of the lips, tongue or throat can affect breathing. If you have an epinephrine auto-injector, use it.");
+  if(h("chestpain")) (x.age>=30||h("sob")||h("coldsweat")||h("nausea")||h("faint")||h("dizzy")) ? add(3,"Chest pain or pressure, especially with sweating, nausea, breathlessness or dizziness, should be checked right away to rule out a heart attack.") : add(2,"New chest pain should be checked today.");
+  if(h("confusion")) (fever||x.age>=65||h("dizzy")) ? add(3,"New confusion with fever or dizziness, or in an older adult, should be checked right away for an infection or stroke.") : add(2,"New confusion or unusual drowsiness should be checked today.");
+  if(h("vomitblood")) add(3,"Vomiting blood should be checked right away for bleeding in the stomach.");
+  if(h("blackstool")) (h("dizzy")||h("faint")) ? add(3,"Black or bloody stools with dizziness should be checked right away for bleeding inside the gut.") : add(2,"Black, tarry or bloody stools should be checked today.");
+  if(h("stiffneck") && (fever||h("headache"))) add(3,"Fever or headache with a stiff neck should be checked right away to rule out meningitis.");
+  if(fever && (h("confusion")||h("littlepee")) && (h("palp")||h("sob"))) add(3,"Fever with confusion or little urine, plus a racing heart or fast breathing, should be checked right away for sepsis (a strong reaction to an infection).");
+  if(h("faint")) (h("chestpain")||h("palp")) ? add(3,"Fainting with chest pain or a racing heart should be checked right away for a heart rhythm problem.") : add(2,"Fainting should be checked today.");
   if(h("rlq")) add(2,"Severe lower-right belly pain can be appendicitis. Go to an emergency department or urgent care today.");
   if(h("legswell")) add(2,"One swollen, painful leg can be a blood clot. Get it checked today.");
   if(h("spreadred")) fever ? add(2,"Spreading redness with fever is a skin infection that needs antibiotics today.") : add(1,"Draw a line around the red area. If it spreads, get seen today.");
@@ -3719,27 +3719,27 @@ function renderSx(){
   if(none) $("sxAlert").innerHTML=`<div class="alert ok"><strong>Tell me what's going on</strong><span>Tick your symptoms on the left or type them in. If you think it's an emergency, call 911 now.</span></div>`;
   else {
     const [title,tone]=SX_URG[u.level], list=[...u.reasons[u.level], ...(u.level<3?[]:u.reasons[2])];
-    const sub = u.level===3?"Don't drive yourself. Tell the dispatcher your symptoms and when they started."
+    const sub = u.level===3?"This isn't a diagnosis, and it doesn't mean the worst is happening. These are signs doctors want to see right away, and paramedics can start helping on the way. Tell the dispatcher your symptoms and when they started, and let someone else do the driving."
       : u.level===2?"Call your doctor's office now. If it's closed, go to urgent care, or the emergency department if symptoms are getting worse. Far from care? A nurse line or telehealth visit can tell you where to go."
       : u.level===1?"Call your clinic for an appointment, or book a telehealth visit. Go sooner if things get worse."
       : "Rest and look after yourself at home. Get help if any of the warning signs below appear.";
     // Use the drive time saved on the "Distance to care" page
     let erMin=NaN; try{ erMin=+localStorage.getItem("earlypulse.erMinutes"); }catch(e){}
-    const far = isFinite(erMin) && erMin>=30 ? (u.level===3 ? `You're about ${erMin} minutes from an ER: call 911 now rather than driving, so care starts on the way.`
+    const far = isFinite(erMin) && erMin>=30 ? (u.level===3 ? `You're about ${erMin} minutes from an ER, so calling 911 is better than driving there: care can start on the way.`
       : u.level===2 ? `You're about ${erMin} minutes from an ER, so set off early. Don't wait for it to get worse or for evening.`
       : u.level===1 && erMin>=60 ? `You live about ${erMin} minutes from an ER: if anything gets worse, act sooner than you would in town.` : "") : "";
-    $("sxAlert").innerHTML=`<div class="alert ${tone}"><strong>${title}</strong><span>${sub}</span>${far?`<span><strong>${far}</strong></span>`:""}${list.length?`<ul>${list.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}<a class="back" href="#distance">${isFinite(erMin)&&erMin>0?"Update":"Set"} your distance to the nearest ER →</a></div>`;
+    $("sxAlert").innerHTML=`<div class="alert ${tone}"><strong>${title}</strong><span>${sub}</span>${far?`<span class="farnote">${far}</span>`:""}${list.length?`<ul>${list.map(r=>`<li>${r}</li>`).join("")}</ul>`:""}<a class="back" href="#distance">${isFinite(erMin)&&erMin>0?"Update":"Set"} your distance to the nearest ER →</a></div>`;
   }
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
-  const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Emergency":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
+  const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Call 911":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
   $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span><span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
     + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
   // "Your next step": the detailed checks that fit the likeliest causes (one button per check)
   const nextChecks=[...new Set(shown.filter(m=>m.c.check && m.p>=0.05).map(m=>m.c.check))].slice(0,3);
   $("sxNext").innerHTML = (!none && nextChecks.length) ? `<div class="sxnext"><h3>${u.level===3?"After you've called 911":"Your next step"}</h3><p>${nextChecks.length===1?"This detailed check":"These detailed checks"} can look closer at what fits your symptoms best:</p><div class="row">${nextChecks.map(c=>`<a class="gocheck" href="#${c}">${SX_CHECK_NAMES[c]} ›</a>`).join("")}</div></div>` : "";
   // emergencies show on the symptom screen right away, without waiting for "See my results"
-  $("sxLive").innerHTML = (!none && u.level===3 ? `<div class="alert bad"><strong>Call 911 now</strong><span>${u.reasons[3][0]||""} Don't wait to finish this check.</span></div>` : "") + (x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> any time. If you might act on these thoughts right now, call 911.</span></div>` : "");
+  $("sxLive").innerHTML = (!none && u.level===3 ? `<div class="alert bad"><strong>These symptoms warrant calling 911</strong><span>${u.reasons[3][0]||""} You can call now and come back to this later.</span></div>` : "") + (x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> any time. If you might act on these thoughts right now, call 911.</span></div>` : "");
   const top=matches[0];
   $("sxCare").innerHTML = (!none && u.level<=1) ? `<div style="display:flex;flex-direction:column;gap:8px"><h3>${u.level===0?"Looking after yourself":"Until you're seen"}</h3><ul class="tips">${top&&top.c.care?`<li>${top.c.care}</li>`:""}<li>Rest and drink plenty of fluids. Acetaminophen or ibuprofen can ease fever and aches if they're safe for you.</li><li>Get help sooner if you have trouble breathing, chest pain, confusion, can't keep fluids down, stop peeing, or a fever lasts more than 3 days or comes back after getting better.</li></ul></div>` : "";
   renderSxHistory();

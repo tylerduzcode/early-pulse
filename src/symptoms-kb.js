@@ -117,5 +117,5 @@ const SX_CONDITIONS = [
   { id:"strain", name:"Muscle strain or joint pain", u:0, check:null, prior:.05, p:{back:.7,joint:.6,aches:.4},
     about:"Most back and joint pain improves in a few weeks.", care:"Stay gently active, use heat or ice, and a pain reliever. See a doctor if there's numbness, weakness, or loss of bladder control." },
 ];
-const SX_URG = [["Home care is probably fine","ok"],["Make an appointment in the next few days","warn"],["See a doctor today","warn"],["Call 911 now","bad"]];
+const SX_URG = [["Home care is probably fine","ok"],["Make an appointment in the next few days","warn"],["See a doctor today","warn"],["These symptoms warrant calling 911","bad"]];
 const SX_CHECK_NAMES = { heart:"Heart check", lungs:"Lung disease check", stroke:"Stroke check", kidney:"Kidney check", diabetes:"Diabetes check", thyroid:"Thyroid check", parkinsons:"Parkinson's check", breast:"Breast health check", bp:"Blood pressure check" };
