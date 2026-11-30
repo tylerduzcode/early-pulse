@@ -17,17 +17,17 @@ body{margin:0;font:14px system-ui,sans-serif;-webkit-text-size-adjust:100%}img{m
 /* Palette: "Green Cactus" — slate #526281, denim #6279A3, cornflower #738CB8, mist #C3DCE8, cactus #344D24, peach #F8CAB1 on warm off-white */
 :root{
   --bg:#f4f1f0; --surface:#ffffff; --ink:#2a3245; --muted:#5d6984; --line:#dde2ea;
-  --accent:#526281; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec; --hero-1:#3f4c6b; --hero-2:#526281; --hero-3:#6279a3; --notice-bg:#dfeaf3; --link:#3f5fa0;
+  --accent:#526281; --on-accent:#ffffff; --accent-2:#6279a3; --accent-3:#738cb8; --accent-soft:#c3dce8; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#e0577f; --ribbon-soft:#fde4ec; --hero-1:#3f4c6b; --hero-2:#526281; --hero-3:#6279a3; --notice-bg:#dfeaf3; --link:#3f5fa0;
   --ok:#344d24; --ok-soft:#dfe8d6; --warn:#9c4f26; --warn-soft:#fbe2d3; --bad:#b3261e; --bad-soft:#f8dcd9;
   --display:"Manrope",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
+  --accent:#c3dce8; --on-accent:#1f2a3d; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c2130; --surface:#252c3d; --ink:#e9edf4; --muted:#a6b1c7; --line:#38425a;
-  --accent:#c3dce8; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
+  --accent:#c3dce8; --on-accent:#1f2a3d; --accent-2:#9fb3d6; --accent-3:#738cb8; --accent-soft:#344262; --peach:#f8cab1; --band:#526281; --on-band:#ffffff; --ribbon:#f28aa8; --ribbon-soft:#43263a; --hero-1:#262f45; --hero-2:#354260; --hero-3:#465a83; --notice-bg:#2c3a55; --link:#c3dce8;
   --ok:#9cc483; --ok-soft:#26341d; --warn:#f8cab1; --warn-soft:#4a3226; --bad:#ff8a80; --bad-soft:#47221f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
@@ -927,6 +927,25 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .biglinks a:hover strong{text-decoration:underline}
 @media (max-width:900px){.hgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .hcard.big{grid-column:1/-1;grid-row:auto}}
 @media (max-width:560px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .hcard{min-height:138px;padding:18px 16px} .hero.home .hero-in{padding-bottom:76px} .notice{font-size:.94rem}}
+.start{background:var(--surface);border-radius:12px;padding:22px 24px;margin-top:-58px;position:relative;z-index:2;box-shadow:0 6px 22px rgba(20,30,60,.12);display:flex;flex-direction:column;gap:14px}
+.startrow{display:flex;gap:16px;align-items:flex-start} .startrow .hicon svg{width:44px;height:44px}
+.bigtext h2{font:800 clamp(1.5rem,4vw,1.9rem) var(--display);margin:0;letter-spacing:-.01em;color:var(--ink);text-transform:none} .bigtext p{margin:6px 0 0;color:var(--ink);font-size:1.04rem;max-width:62ch}
+.startbtn{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font:700 1.08rem var(--display);padding:13px 22px;border-radius:10px}
+.startbtn:hover{background:var(--accent-2)} .startbtn:focus-visible,.more summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.steph{display:flex;align-items:center;gap:12px;margin-top:12px} .start .steph{margin-top:0}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 .95rem var(--display)}
+.stepl{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.steph .serifh{margin:0}
+.stepsub{margin:-10px 0 0 42px;color:var(--muted)}
+.hgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--accent-3);color:var(--ink);border-radius:10px;padding:14px 18px;font:700 1.04rem var(--display)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"›";color:var(--link);font-size:1.3rem;line-height:1;transition:transform .15s}
+.more[open] summary::before{transform:rotate(90deg)}
+.more .saved{background:var(--accent-soft);color:var(--ink);font:500 .82rem var(--body);padding:4px 11px;border-radius:999px}
+.moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
+@media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
 </style>
 
 <header class="hero" id="hero">
@@ -944,35 +963,53 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 <div class="wrap">
   <!-- ============ HOME: choose a check ============ -->
   <section id="view-home" class="wrap home">
-    <div class="notice" id="homeNotice">
-      <span class="nicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
-      <span>Not feeling well? <a href="#symptoms">Start the symptom checker</a> to find out how soon to get care.</span>
-      <button type="button" class="nclose" id="noticeClose" aria-label="Dismiss">×</button>
-    </div>
-    <h2 class="serifh">How can we help you today?</h2>
-    <div class="hgrid">
-      <div class="hcard big">
+    <div class="start">
+      <div class="steph"><span class="num">1</span><span class="stepl">Start here</span></div>
+      <div class="startrow">
         <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><path d="M5 21v-3.5A4.5 4.5 0 0 1 9.5 13h5a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M9 13v3.5a2 2 0 0 0 4 0M15 13v2.2"/><circle cx="15" cy="16.6" r="1.3"/></svg></span>
-        <div class="bigtext"><h3>Check my symptoms</h3><p>Not sure what's wrong? Tell us how you feel and get a clear answer on how soon to get care.</p></div>
-        <div class="biglinks">
-          <a href="#symptoms"><strong>Start the symptom checker<span class="chev" aria-hidden="true">›</span></strong><span>Pick symptoms or type them in your own words.</span></a>
-          <a href="#distance"><strong>Find the nearest emergency room<span class="chev" aria-hidden="true">›</span></strong><span>Map of ERs near you and how far each one is.</span></a>
-          <a href="#about"><strong>When to see a doctor<span class="chev" aria-hidden="true">›</span></strong><span>What this app is for, and how soon to get care.</span></a>
-        </div>
+        <div class="bigtext"><h2>Check my symptoms</h2><p>Not feeling well? Tell us how you feel, in your own words, and get a clear answer on how soon to get care. It will also point you to the detailed check that fits.</p></div>
       </div>
-      <a class="hcard" href="#heart"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12"/></svg></span><span class="badge" data-key="earlypulse.history.v1" hidden></span><span class="htitle">Heart check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#bp"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 13l3.5-3.5M12 3.5v2M6.5 7.5l1 1M17.5 7.5l-1 1"/></svg></span><span class="badge" data-key="earlypulse.bp.v1" hidden></span><span class="htitle">Blood pressure<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#diabetes"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/></svg></span><span class="badge" data-key="earlypulse.diabetes.v1" hidden></span><span class="htitle">Diabetes check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#lungs"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10"/></svg></span><span class="badge" data-key="earlypulse.lungs.v1" hidden></span><span class="htitle">Lung disease check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#xray"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8"/></svg></span><span class="htitle">Lung X-ray check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#stroke"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5C7 4.5 5 6.3 5 8.6c-1.2.6-2 1.8-2 3.2 0 1.6 1 2.9 2.5 3.4.3 2 2 3.3 4 3.3h1.5V4.5zM14.5 4.5c2.5 0 4.5 1.8 4.5 4.1 1.2.6 2 1.8 2 3.2 0 1.6-1 2.9-2.5 3.4-.3 2-2 3.3-4 3.3H13"/><path d="M14.5 9.5l-1.5 2.5h2l-1.5 2.5"/></svg></span><span class="badge" data-key="earlypulse.stroke.v1" hidden></span><span class="htitle">Stroke check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#kidney"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C5.5 4 4 7.5 4 11s1.5 8 5 8c2 0 3-1.5 3-3.5 0-1.3-1.2-2-1.2-3.5S12 10 12 8.5C12 6 11 4 9 4zM15 4c3.5 0 5 3.5 5 7s-1.5 8-5 8c-2 0-3-1.5-3-3.5"/></svg></span><span class="badge" data-key="earlypulse.kidney.v1" hidden></span><span class="htitle">Kidney check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#thyroid"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 11c-1-3-3.5-5-6-4.5C3.5 7 3 10 3.8 13c.7 2.5 2.7 4.5 5 4.5 1.8 0 3.2-1.3 3.2-3.5M12 11c1-3 3.5-5 6-4.5 2.5.5 3 3.5 2.2 6.5-.7 2.5-2.7 4.5-5 4.5-1.8 0-3.2-1.3-3.2-3.5"/></svg></span><span class="badge" data-key="earlypulse.thyroid.v1" hidden></span><span class="htitle">Thyroid check<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#breast"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true" class="ribbon"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z"/></svg></span><span class="badge" data-key="earlypulse.breast.v1" hidden></span><span class="htitle">Breast health<span class="chev" aria-hidden="true">›</span></span></a>
-      <a class="hcard" href="#parkinsons"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15"/></svg></span><span class="badge" data-key="earlypulse.parkinsons.v1" hidden></span><span class="htitle">Parkinson's check<span class="chev" aria-hidden="true">›</span></span></a>
+      <a class="startbtn" href="#symptoms">Start the symptom checker<span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="steph"><span class="num">2</span><h2 class="serifh">General health</h2></div>
+    <p class="stepsub">For everyone, no symptoms needed.</p>
+    <div class="hgrid three">
+      <a class="hcard" href="#about"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></span><span class="htitle">When to see a doctor<span class="chev" aria-hidden="true">›</span></span></a>
       <a class="hcard" href="#prevent"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="htitle">Prevention & aging<span class="chev" aria-hidden="true">›</span></span></a>
       <a class="hcard" href="#distance"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/></svg></span><span class="badge" id="erBadge" hidden></span><span class="htitle">Distance to care<span class="chev" aria-hidden="true">›</span></span></a>
     </div>
+
+    <div class="steph"><span class="num">3</span><h2 class="serifh">Detailed checks</h2></div>
+    <p class="stepsub">For a specific worry, like your heart or blood sugar. These ask more questions and can use numbers from a cuff, watch or lab test.</p>
+    <details class="more" id="moreChecks">
+      <summary><span id="moreLabel">Show all 10 detailed checks</span><span class="saved" id="moreSaved" hidden></span></summary>
+      <div class="moreb">
+        <h3 class="ghead">Heart and circulation</h3>
+        <div class="hgrid">
+        <a class="hcard" href="#heart"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><polyline points="6,12 9,12 10.5,9.5 12.5,14 14,12 18,12"/></svg></span><span class="badge" data-key="earlypulse.history.v1" hidden></span><span class="htitle">Heart check<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#bp"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 13l3.5-3.5M12 3.5v2M6.5 7.5l1 1M17.5 7.5l-1 1"/></svg></span><span class="badge" data-key="earlypulse.bp.v1" hidden></span><span class="htitle">Blood pressure<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#stroke"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5C7 4.5 5 6.3 5 8.6c-1.2.6-2 1.8-2 3.2 0 1.6 1 2.9 2.5 3.4.3 2 2 3.3 4 3.3h1.5V4.5zM14.5 4.5c2.5 0 4.5 1.8 4.5 4.1 1.2.6 2 1.8 2 3.2 0 1.6-1 2.9-2.5 3.4-.3 2-2 3.3-4 3.3H13"/><path d="M14.5 9.5l-1.5 2.5h2l-1.5 2.5"/></svg></span><span class="badge" data-key="earlypulse.stroke.v1" hidden></span><span class="htitle">Stroke check<span class="chev" aria-hidden="true">›</span></span></a>
+        </div>
+        <h3 class="ghead">Lungs</h3>
+        <div class="hgrid">
+        <a class="hcard" href="#lungs"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M12 9c-1 1.5-3 2-3 2M12 9c1 1.5 3 2 3 2M9 7.5C6 7 3.5 11 3.5 15.5 3.5 18.5 5 20 7 20c2 0 3-1.2 3-3.5V10M15 7.5C18 7 20.5 11 20.5 15.5 20.5 18.5 19 20 17 20c-2 0-3-1.2-3-3.5V10"/></svg></span><span class="badge" data-key="earlypulse.lungs.v1" hidden></span><span class="htitle">Lung disease check<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#xray"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8"/></svg></span><span class="htitle">Lung X-ray check<span class="chev" aria-hidden="true">›</span></span></a>
+        </div>
+        <h3 class="ghead">Blood sugar, kidneys and thyroid</h3>
+        <div class="hgrid">
+        <a class="hcard" href="#diabetes"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/></svg></span><span class="badge" data-key="earlypulse.diabetes.v1" hidden></span><span class="htitle">Diabetes check<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#kidney"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C5.5 4 4 7.5 4 11s1.5 8 5 8c2 0 3-1.5 3-3.5 0-1.3-1.2-2-1.2-3.5S12 10 12 8.5C12 6 11 4 9 4zM15 4c3.5 0 5 3.5 5 7s-1.5 8-5 8c-2 0-3-1.5-3-3.5"/></svg></span><span class="badge" data-key="earlypulse.kidney.v1" hidden></span><span class="htitle">Kidney check<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#thyroid"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 11c-1-3-3.5-5-6-4.5C3.5 7 3 10 3.8 13c.7 2.5 2.7 4.5 5 4.5 1.8 0 3.2-1.3 3.2-3.5M12 11c1-3 3.5-5 6-4.5 2.5.5 3 3.5 2.2 6.5-.7 2.5-2.7 4.5-5 4.5-1.8 0-3.2-1.3-3.2-3.5"/></svg></span><span class="badge" data-key="earlypulse.thyroid.v1" hidden></span><span class="htitle">Thyroid check<span class="chev" aria-hidden="true">›</span></span></a>
+        </div>
+        <h3 class="ghead">Other</h3>
+        <div class="hgrid">
+        <a class="hcard" href="#breast"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true" class="ribbon"><path d="M12 2.5c-2.3 0-3.7 1.8-3.7 3.9 0 1.8 1 3.8 2.5 6L6 20l2.6 1.4 3.4-5.8 3.4 5.8L18 20l-4.8-7.6c1.5-2.2 2.5-4.2 2.5-6 0-2.1-1.4-3.9-3.7-3.9zm0 2.3c1 0 1.6.8 1.6 1.7 0 1-.6 2.4-1.6 3.8-1-1.4-1.6-2.8-1.6-3.8 0-.9.6-1.7 1.6-1.7z"/></svg></span><span class="badge" data-key="earlypulse.breast.v1" hidden></span><span class="htitle">Breast health<span class="chev" aria-hidden="true">›</span></span></a>
+        <a class="hcard" href="#parkinsons"><span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3.2L4 14.5a1.4 1.4 0 0 1 2.3-1.6L8 15"/></svg></span><span class="badge" data-key="earlypulse.parkinsons.v1" hidden></span><span class="htitle">Parkinson's check<span class="chev" aria-hidden="true">›</span></span></a>
+        </div>
+      </div>
+    </details>
+
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
     <p class="note">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device.</p>
   </section>
@@ -4136,15 +4173,18 @@ function route(){
   if(v==="parkinsons" && !parkStarted){ parkStarted=true; renderParkStats(); renderPark(); }
   window.scrollTo(0,0);
 }
-// Home: greeting by time of day, "saved" badges from each check's history, dismissible notice
+// Home: greeting by time of day, "saved" badges from each check's history, folded detailed checks
 function renderHome(){
   const h=new Date().getHours(); $("hello").innerHTML = "Good <b>"+(h<12?"morning":h<18?"afternoon":"evening")+"</b>";
   document.querySelectorAll(".badge[data-key]").forEach(b=>{ const n=loadList(b.dataset.key).length; b.hidden=!n; b.textContent=n+" saved"; });
   const er=$("erBadge"); let m=null; try{ m=parseInt(localStorage.getItem("earlypulse.erMinutes"),10); }catch(e){} er.hidden=!(m>0); if(m>0) er.textContent=m+" min to ER";
-  let gone=false; try{ gone=localStorage.getItem("earlypulse.noticeClosed")==="1"; }catch(e){}
-  $("homeNotice").hidden=gone;
+  // step 3 stays folded; it shows how many checks have saved results, and remembers if you opened it
+  const keys=["earlypulse.history.v1","earlypulse.bp.v1","earlypulse.stroke.v1","earlypulse.lungs.v1","earlypulse.diabetes.v1","earlypulse.kidney.v1","earlypulse.thyroid.v1","earlypulse.breast.v1","earlypulse.parkinsons.v1"];
+  const used=keys.filter(k=>loadList(k).length).length; $("moreSaved").hidden=!used; $("moreSaved").textContent=used+(used===1?" check":" checks")+" with saved results";
+  let open=false; try{ open=localStorage.getItem("earlypulse.moreOpen")==="1"; }catch(e){} $("moreChecks").open=open; moreLabel();
 }
-$("noticeClose").addEventListener("click",()=>{ $("homeNotice").hidden=true; try{ localStorage.setItem("earlypulse.noticeClosed","1"); }catch(e){} });
+function moreLabel(){ $("moreLabel").textContent=$("moreChecks").open?"Hide detailed checks":"Show all 10 detailed checks"; }
+$("moreChecks").addEventListener("toggle",()=>{ moreLabel(); try{ localStorage.setItem("earlypulse.moreOpen",$("moreChecks").open?"1":"0"); }catch(e){} });
 window.addEventListener("hashchange", route);
 route();
 </script>
