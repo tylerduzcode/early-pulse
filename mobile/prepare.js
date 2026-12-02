@@ -87,6 +87,10 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put("index.html", c)); return res; }).catch(() => caches.match("index.html")));
     return;
   }
+  if (url.pathname.endsWith("/i18n-es.json")) {                              // translations change often: newest when online, saved copy offline
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put("i18n-es.json", c)); } return res; }).catch(() => caches.match("i18n-es.json")));
+    return;
+  }
   e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => hit || fetch(r).then(res => {   // data: saved copy first
     if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); }
     return res;

@@ -32,7 +32,7 @@ function renderBP(){
   const b=readBP(), sym=BPSYM.filter(([k])=>b[k]);
   const cat = b.n ? bpCategory(b.sys,b.dia) : null;
   let alert;
-  if(cat && cat[2]===4 && sym.length) alert=["bad","Call 911 now",`A blood pressure of ${b.sys}/${b.dia} with ${sym.map(([,l])=>l.toLowerCase()).join(", ")} can mean organ damage (a hypertensive emergency). Don't drive yourself.`];
+  if(cat && cat[2]===4 && sym.length) alert=["bad","Call 911 now",`A blood pressure of ${b.sys}/${b.dia} with ${tlist(sym.map(([,l])=>l.toLowerCase()))} can mean organ damage (a hypertensive emergency). Don't drive yourself.`];
   else if(sym.some(([k])=>["numb","speech","vision"].includes(k))) alert=["bad","Call 911 now","Numbness, weakness, trouble speaking or vision changes can be a stroke, whatever your blood pressure. Note the time they started."];
   else if(cat && cat[2]===4) alert=["warn","Recheck in 5 minutes",`${b.sys}/${b.dia} is in the crisis range. Sit quietly and measure again. If it's still above 180/120, contact your clinician today. Call 911 if any symptoms start.`];
   else if(cat && cat[2]===3) alert=["warn","See a clinician soon",`An average of ${b.sys}/${b.dia} is stage 2 high blood pressure. Make an appointment within a month${b.meds?" to review your treatment":""}; most people at this level need medicine as well as lifestyle changes.`];

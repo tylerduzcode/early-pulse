@@ -110,7 +110,10 @@ const CONDITIONS = {
 function matchConditions(r, modelP){
   const sym={}; SYMPTOMS.forEach(([k])=>sym[k]=r["s_"+k]);
   sym.hiBP = r.sbp>=180||r.dbp>=120; sym.loO2 = r.spo2<92; sym.tachy = r.hr>=110; sym.fever = r.temp>=100.4;
-  const any = Object.values(sym).some(Boolean);
+  // Clinic results showing angina (chest-pain type, or chest pain on the exercise test) are strong evidence of
+  // coronary artery disease. Counted only when entered, so leaving clinic results blank changes nothing.
+  const clinAngina = r.exang==="TRUE" || r.cp==="typical angina" || r.cp==="atypical angina";
+  const any = Object.values(sym).some(Boolean) || clinAngina;
   const scores = Object.entries(CONDITIONS).map(([id,c])=>{
     let prior=c.prior;
     // The trained heart model is evidence about coronary artery disease, so scale by its odds vs. the data's base rate (45% → odds 0.82)
@@ -121,6 +124,7 @@ function matchConditions(r, modelP){
     if(r.smoke && ["mi","stroke","pe","pneu"].includes(id)) prior*=1.5;
     let ll=Math.log(prior);
     Object.keys(sym).forEach(s=>{ const p=c.p[s]??.03; ll+=Math.log(sym[s]?p:1-p); });
+    if(clinAngina) ll+=Math.log(({cad:.8, mi:.3, gerd:.1, well:.02})[id] ?? .05);
     return {id, ll};
   });
   const m=Math.max(...scores.map(s=>s.ll)), t=scores.reduce((a,s)=>a+Math.exp(s.ll-m),0);

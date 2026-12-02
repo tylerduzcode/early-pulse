@@ -1,0 +1,70 @@
+[
+ {
+  "key": "A blood pressure of {0}/{1} with {2} can mean organ damage (a hypertensive emergency). Don't drive yourself.",
+  "file": "bp-ui.js"
+ },
+ {
+  "key": "Learned from {0} patients. Red raises the chance, green lowers it (log-odds). \\{1} answers count as average.",
+  "file": "diabetes-ui.js"
+ },
+ {
+  "key": "Blood pressure {0} is in the hypertensive-crisis range.",
+  "file": "heart.js"
+ },
+ {
+  "key": "Fatigue with sweating, nausea or breathlessness can be a heart attack without chest pain7.",
+  "file": "heart.js"
+ },
+ {
+  "key": "Also using your readings: {0}.",
+  "file": "heart.js"
+ },
+ {
+  "key": "A cough lasting {0} weeks or more should be checked7.",
+  "file": "lung-ui.js"
+ },
+ {
+  "key": "TSH of {0} is high, which usually means an underactive thyroid7.",
+  "file": "more-ui.js"
+ },
+ {
+  "key": "TSH of {0} is very low, which usually means an overactive thyroid7.",
+  "file": "more-ui.js"
+ },
+ {
+  "key": "Map data: US Census Bureau, Natural Earth",
+  "file": "prevent-ui.js"
+ },
+ {
+  "key": "Distances are straight-line from the center of {0} to the hospital's ZIP code, so they're approximate. Drive times assume roads about {1}% longer than a straight line at {2} mph. Check directions for the real time. From the CMS hospital list (hospitals that report offering emergency services) and Census ZIP code data.",
+  "file": "prevent-ui.js"
+ },
+ {
+  "key": "Lasting {0} fits a longer-term condition like this one.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "This usually clears up sooner than {0}.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "A cough lasting {0} fits this.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "A temperature of {0}°F is high7.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "Fever {0} should be checked today.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "Symptoms lasting more than {0} weeks should be checked7.",
+  "file": "symptoms-ui.js"
+ },
+ {
+  "key": "Call or text",
+  "file": "symptoms-ui.js"
+ }
+]

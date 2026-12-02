@@ -103,7 +103,7 @@ function sxUrgency(x, matches){
   if(sxCustom.length && x.sev!=="mild") add(1,"Some of your symptoms aren't in this checker's list. If they're new or worrying, get them looked at.");
   // The best-matching condition can raise the level too (soft matches never trigger 911 on their own)
   const top = matches[0];
-  if(top && top.p>=0.25 && x.on.length) { const u=Math.min(top.c.u, 2); if(u>0 && !R.slice(u).some(r=>r.length)) add(u, `Your symptoms fit ${top.c.name.toLowerCase()} best, which usually needs ${u===2?"a doctor today":"a visit in the next few days"}.`); }
+  if(top && top.p>=0.25 && x.on.length) { const u=Math.min(top.c.u, 2); if(u>0 && !R.slice(u).some(r=>r.length)) add(u, `<span data-t>Best fit for your symptoms:</span> <span data-t>${top.c.name}</span>. <span data-t>${u===2?"This usually needs a doctor today.":"This usually needs a visit in the next few days."}</span>`); }
   const level = [3,2,1,0].find(l=>R[l].length) ?? 0;
   return { level, reasons:R };
 }
@@ -113,7 +113,7 @@ function renderSx(){
   $("sxSelected").innerHTML = chips.length ? `<div class="factors"><h3>Your symptoms (${chips.length})</h3><div class="chips">${chips.join("")}</div>${sxCustom.length?`<span class="note">Grey ones aren't in the checker's list, but they still count toward whether to see a doctor.</span>`:""}</div>` : "";
   const none = !x.on.length && !sxCustom.length;
   const matches = none ? [] : sxMatch(x), u = sxUrgency(x, matches);
-  if(none) $("sxAlert").innerHTML=`<div class="alert ok"><strong>Tell me what's going on</strong><span>Tick your symptoms on the left or type them in. If you think it's an emergency, call 911 now.</span></div>`;
+  if(none) $("sxAlert").innerHTML=`<div class="alert ok"><strong>Tell me what's going on</strong><span>Tick your symptoms or type them in. If you think it's an emergency, call 911 now.</span></div>`;
   else {
     const [title,tone]=SX_URG[u.level], list=[...u.reasons[u.level], ...(u.level<3?[]:u.reasons[2])];
     const sub = u.level===3?"This isn't a diagnosis, and it doesn't mean the worst is happening. These are signs doctors want to see right away, and paramedics can start helping on the way. Tell the dispatcher your symptoms and when they started, and let someone else do the driving."

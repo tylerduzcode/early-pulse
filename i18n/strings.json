@@ -1691,6 +1691,14 @@
   ]
  },
  {
+  "key": "Out of range",
+  "ex": "Out of range",
+  "n": 1124,
+  "where": [
+   "diabetes"
+  ]
+ },
+ {
   "key": "Very tired or weak",
   "ex": "Very tired or weak",
   "n": 1085,
@@ -2214,8 +2222,8 @@
   ]
  },
  {
-  "key": "<0>Out of range</0> HbA1c {0}% is in the diabetes range ({1}% or higher).",
-  "ex": "<0>Out of range</0> HbA1c 8.4% is in the diabetes range (6.5% or higher).",
+  "key": "HbA1c {0}% is in the diabetes range ({1}% or higher).",
+  "ex": "HbA1c 8.4% is in the diabetes range (6.5% or higher).",
   "n": 515,
   "where": [
    "diabetes"
@@ -2621,16 +2629,16 @@
   ]
  },
  {
-  "key": "<0>Out of range</0> Fasting glucose {0} mg/dL is in the diabetes range ({1} or higher).",
-  "ex": "<0>Out of range</0> Fasting glucose 535.8 mg/dL is in the diabetes range (126 or higher).",
+  "key": "Fasting glucose {0} mg/dL is in the diabetes range ({1} or higher).",
+  "ex": "Fasting glucose 535.8 mg/dL is in the diabetes range (126 or higher).",
   "n": 198,
   "where": [
    "diabetes"
   ]
  },
  {
-  "key": "<0>Out of range</0> Random glucose {0} mg/dL is in the diabetes range ({1} or higher).",
-  "ex": "<0>Out of range</0> Random glucose 201.2 mg/dL is in the diabetes range (200 or higher).",
+  "key": "Random glucose {0} mg/dL is in the diabetes range ({1} or higher).",
+  "ex": "Random glucose 201.2 mg/dL is in the diabetes range (200 or higher).",
   "n": 191,
   "where": [
    "diabetes"
@@ -2682,16 +2690,16 @@
   ]
  },
  {
-  "key": "<0>Out of range</0> Glucose {0} mg/dL is in the diabetes range even for a random test ({1} or higher).",
-  "ex": "<0>Out of range</0> Glucose 468.2 mg/dL is in the diabetes range even for a random test (200 or higher).",
+  "key": "Glucose {0} mg/dL is in the diabetes range even for a random test ({1} or higher).",
+  "ex": "Glucose 468.2 mg/dL is in the diabetes range even for a random test (200 or higher).",
   "n": 167,
   "where": [
    "diabetes"
   ]
  },
  {
-  "key": "<0>Normal</0> HbA1c {0}% is normal (below {1}%).",
-  "ex": "<0>Normal</0> HbA1c 5.4% is normal (below 5.7%).",
+  "key": "HbA1c {0}% is normal (below {1}%).",
+  "ex": "HbA1c 5.4% is normal (below 5.7%).",
   "n": 151,
   "where": [
    "diabetes"
@@ -2786,6 +2794,14 @@
   "where": [
    "diabetes",
    "parkinsons"
+  ]
+ },
+ {
+  "key": "Borderline",
+  "ex": "Borderline",
+  "n": 117,
+  "where": [
+   "diabetes"
   ]
  },
  {
@@ -3019,8 +3035,8 @@
   ]
  },
  {
-  "key": "<0>Out of range</0> Glucose {0} mg/dL is low.",
-  "ex": "<0>Out of range</0> Glucose 33.8 mg/dL is low.",
+  "key": "Glucose {0} mg/dL is low.",
+  "ex": "Glucose 33.8 mg/dL is low.",
   "n": 53,
   "where": [
    "diabetes"
@@ -3052,16 +3068,16 @@
   ]
  },
  {
-  "key": "<0>Normal</0> Random glucose {0} mg/dL is in the usual range. It can't rule out diabetes by itself.",
-  "ex": "<0>Normal</0> Random glucose 101.8 mg/dL is in the usual range. It can't rule out diabetes by itself.",
+  "key": "Random glucose {0} mg/dL is in the usual range. It can't rule out diabetes by itself.",
+  "ex": "Random glucose 101.8 mg/dL is in the usual range. It can't rule out diabetes by itself.",
   "n": 46,
   "where": [
    "diabetes"
   ]
  },
  {
-  "key": "<0>Borderline</0> HbA1c {0}% is in the prediabetes range ({1}–{2}%).",
-  "ex": "<0>Borderline</0> HbA1c 6% is in the prediabetes range (5.7–6.4%).",
+  "key": "HbA1c {0}% is in the prediabetes range ({1}–{2}%).",
+  "ex": "HbA1c 6% is in the prediabetes range (5.7–6.4%).",
   "n": 40,
   "where": [
    "diabetes"
@@ -3120,16 +3136,16 @@
   ]
  },
  {
-  "key": "<0>Borderline</0> Glucose {0} mg/dL would be in the diabetes range if fasting ({1} or higher).",
-  "ex": "<0>Borderline</0> Glucose 153.1 mg/dL would be in the diabetes range if fasting (126 or higher).",
+  "key": "Glucose {0} mg/dL would be in the diabetes range if fasting ({1} or higher).",
+  "ex": "Glucose 153.1 mg/dL would be in the diabetes range if fasting (126 or higher).",
   "n": 32,
   "where": [
    "diabetes"
   ]
  },
  {
-  "key": "<0>Borderline</0> Random glucose {0} mg/dL is higher than usual. An HbA1c test gives a clearer answer.",
-  "ex": "<0>Borderline</0> Random glucose 182.9 mg/dL is higher than usual. An HbA1c test gives a clearer answer.",
+  "key": "Random glucose {0} mg/dL is higher than usual. An HbA1c test gives a clearer answer.",
+  "ex": "Random glucose 182.9 mg/dL is higher than usual. An HbA1c test gives a clearer answer.",
   "n": 29,
   "where": [
    "diabetes"
@@ -3196,8 +3212,8 @@
   ]
  },
  {
-  "key": "<0>Normal</0> Glucose {0} mg/dL is normal.",
-  "ex": "<0>Normal</0> Glucose 95.5 mg/dL is normal.",
+  "key": "Glucose {0} mg/dL is normal.",
+  "ex": "Glucose 95.5 mg/dL is normal.",
   "n": 16,
   "where": [
    "diabetes"
@@ -3229,16 +3245,16 @@
   ]
  },
  {
-  "key": "<0>Normal</0> Fasting glucose {0} mg/dL is normal.",
-  "ex": "<0>Normal</0> Fasting glucose 99.9 mg/dL is normal.",
+  "key": "Fasting glucose {0} mg/dL is normal.",
+  "ex": "Fasting glucose 99.9 mg/dL is normal.",
   "n": 14,
   "where": [
    "diabetes"
   ]
  },
  {
-  "key": "<0>Borderline</0> Glucose {0} mg/dL would be prediabetes if fasting ({1}–{2}).",
-  "ex": "<0>Borderline</0> Glucose 119.2 mg/dL would be prediabetes if fasting (100–125).",
+  "key": "Glucose {0} mg/dL would be prediabetes if fasting ({1}–{2}).",
+  "ex": "Glucose 119.2 mg/dL would be prediabetes if fasting (100–125).",
   "n": 13,
   "where": [
    "diabetes"
@@ -3332,8 +3348,8 @@
   ]
  },
  {
-  "key": "<0>Borderline</0> Fasting glucose {0} mg/dL is in the prediabetes range ({1}–{2}).",
-  "ex": "<0>Borderline</0> Fasting glucose 111.5 mg/dL is in the prediabetes range (100–125).",
+  "key": "Fasting glucose {0} mg/dL is in the prediabetes range ({1}–{2}).",
+  "ex": "Fasting glucose 111.5 mg/dL is in the prediabetes range (100–125).",
   "n": 3,
   "where": [
    "diabetes"
@@ -6505,7 +6521,7 @@
  {
   "key": "Asthma or COPD flare",
   "ex": "Asthma or COPD flare",
-  "n": 1372,
+  "n": 1374,
   "where": [
    "lungs",
    "symptoms"
@@ -7585,6 +7601,17 @@
   ]
  },
  {
+  "key": "Normal",
+  "ex": "Normal",
+  "n": 569,
+  "where": [
+   "markup",
+   "xray",
+   "thyroid",
+   "diabetes"
+  ]
+ },
+ {
   "key": "Both",
   "ex": "Both",
   "n": 549,
@@ -7637,17 +7664,6 @@
    "markup",
    "diabetes",
    "heart"
-  ]
- },
- {
-  "key": "Normal",
-  "ex": "Normal",
-  "n": 342,
-  "where": [
-   "markup",
-   "xray",
-   "thyroid",
-   "bp"
   ]
  },
  {
@@ -13182,7 +13198,7 @@
  {
   "key": "Flu or COVID-19",
   "ex": "Flu or COVID-19",
-  "n": 522,
+  "n": 524,
   "where": [
    "symptoms"
   ]
@@ -13262,7 +13278,7 @@
  {
   "key": "Sepsis (body-wide reaction to infection)",
   "ex": "Sepsis (body-wide reaction to infection)",
-  "n": 296,
+  "n": 297,
   "where": [
    "symptoms"
   ]
@@ -13470,7 +13486,7 @@
  {
   "key": "Sinus infection",
   "ex": "Sinus infection",
-  "n": 154,
+  "n": 155,
   "where": [
    "symptoms"
   ]
@@ -13564,6 +13580,14 @@
   ]
  },
  {
+  "key": "Anxiety or panic attacks",
+  "ex": "Anxiety or panic attacks",
+  "n": 140,
+  "where": [
+   "symptoms"
+  ]
+ },
+ {
   "key": "Peeing very little or not at all ×",
   "ex": "Peeing very little or not at all ×",
   "n": 140,
@@ -13575,14 +13599,6 @@
   "key": "Peeing very little or not at all can mean dehydration or a kidney problem.",
   "ex": "Peeing very little or not at all can mean dehydration or a kidney problem.",
   "n": 140,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Anxiety or panic attacks",
-  "ex": "Anxiety or panic attacks",
-  "n": 139,
   "where": [
    "symptoms"
   ]
@@ -13604,6 +13620,14 @@
   ]
  },
  {
+  "key": "Underactive thyroid",
+  "ex": "Underactive thyroid",
+  "n": 136,
+  "where": [
+   "symptoms"
+  ]
+ },
+ {
   "key": "Migraine or tension headache",
   "ex": "Migraine or tension headache",
   "n": 135,
@@ -13614,14 +13638,6 @@
  {
   "key": "One leg swollen, red or painful ×",
   "ex": "One leg swollen, red or painful ×",
-  "n": 135,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Underactive thyroid",
-  "ex": "Underactive thyroid",
   "n": 135,
   "where": [
    "symptoms"
@@ -14599,7 +14615,7 @@
  {
   "key": "Irregular heart rhythm (atrial fibrillation)",
   "ex": "Irregular heart rhythm (atrial fibrillation)",
-  "n": 34,
+  "n": 35,
   "where": [
    "symptoms"
   ]
@@ -14909,6 +14925,14 @@
   ]
  },
  {
+  "key": "Best fit for your symptoms:",
+  "ex": "Best fit for your symptoms:",
+  "n": 9,
+  "where": [
+   "symptoms"
+  ]
+ },
+ {
   "key": "Breast health check ›",
   "ex": "Breast health check ›",
   "n": 8,
@@ -14949,6 +14973,22 @@
   ]
  },
  {
+  "key": "This usually needs a visit in the next few days.",
+  "ex": "This usually needs a visit in the next few days.",
+  "n": 5,
+  "where": [
+   "symptoms"
+  ]
+ },
+ {
+  "key": "This usually needs a doctor today.",
+  "ex": "This usually needs a doctor today.",
+  "n": 4,
+  "where": [
+   "symptoms"
+  ]
+ },
+ {
   "key": "Any new breast or armpit lump should be examined within {0}–{1} weeks.",
   "ex": "Any new breast or armpit lump should be examined within 1–2 weeks.",
   "n": 4,
@@ -14981,9 +15021,9 @@
   ]
  },
  {
-  "key": "Your symptoms fit asthma or copd flare best, which usually needs a doctor today.",
-  "ex": "Your symptoms fit asthma or copd flare best, which usually needs a doctor today.",
-  "n": 2,
+  "key": "Added {0}.",
+  "ex": "Added \"Vomiting\".",
+  "n": 3,
   "where": [
    "symptoms"
   ]
@@ -15189,14 +15229,6 @@
   ]
  },
  {
-  "key": "Your symptoms fit flu or covid-19 best, which usually needs a visit in the next few days.",
-  "ex": "Your symptoms fit flu or covid-19 best, which usually needs a visit in the next few days.",
-  "n": 2,
-  "where": [
-   "symptoms"
-  ]
- },
- {
   "key": "Tell me what's going on",
   "ex": "Tell me what's going on",
   "n": 1,
@@ -15205,8 +15237,8 @@
   ]
  },
  {
-  "key": "Tick your symptoms on the left or type them in. If you think it's an emergency, call {0} now.",
-  "ex": "Tick your symptoms on the left or type them in. If you think it's an emergency, call 911 now.",
+  "key": "Tick your symptoms or type them in. If you think it's an emergency, call {0} now.",
+  "ex": "Tick your symptoms or type them in. If you think it's an emergency, call 911 now.",
   "n": 1,
   "where": [
    "symptoms"
@@ -15223,14 +15255,6 @@
  {
   "key": "Saved checks help you tell a doctor how your symptoms changed.",
   "ex": "Saved checks help you tell a doctor how your symptoms changed.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Added {0}.",
-  "ex": "Added \"Vomiting\".",
   "n": 1,
   "where": [
    "symptoms"
@@ -15255,14 +15279,6 @@
  {
   "key": "Call or text <0>{0}</0> (Suicide & Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call {1} or go to the nearest emergency department.",
   "ex": "Call or text <0>988</0> (Suicide & Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Added {0}. Added {1}.",
-  "ex": "Added \"Headache\". Added \"Fever or feeling feverish\".",
   "n": 1,
   "where": [
    "symptoms"
@@ -15309,14 +15325,6 @@
   ]
  },
  {
-  "key": "Your symptoms fit anxiety or panic attacks best, which usually needs a visit in the next few days.",
-  "ex": "Your symptoms fit anxiety or panic attacks best, which usually needs a visit in the next few days.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
   "key": "Slow breathing (in for {0}, out for {1}) helps during an attack. Counseling works well, including by video.",
   "ex": "Slow breathing (in for 4, out for 6) helps during an attack. Counseling works well, including by video.",
   "n": 1,
@@ -15341,14 +15349,6 @@
   ]
  },
  {
-  "key": "Your symptoms fit irregular heart rhythm (atrial fibrillation) best, which usually needs a doctor today.",
-  "ex": "Your symptoms fit irregular heart rhythm (atrial fibrillation) best, which usually needs a doctor today.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
   "key": "Home care is probably fine",
   "ex": "Home care is probably fine",
   "n": 1,
@@ -15359,14 +15359,6 @@
  {
   "key": "Rest and look after yourself at home. Get help if any of the warning signs below appear.",
   "ex": "Rest and look after yourself at home. Get help if any of the warning signs below appear.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Your symptoms fit sinus infection best, which usually needs a visit in the next few days.",
-  "ex": "Your symptoms fit sinus infection best, which usually needs a visit in the next few days.",
   "n": 1,
   "where": [
    "symptoms"
@@ -15405,14 +15397,6 @@
   ]
  },
  {
-  "key": "Your symptoms fit underactive thyroid best, which usually needs a visit in the next few days.",
-  "ex": "Your symptoms fit underactive thyroid best, which usually needs a visit in the next few days.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
   "key": "Sip water or an oral rehydration drink. Get help if you can't keep fluids down or stop peeing.",
   "ex": "Sip water or an oral rehydration drink. Get help if you can't keep fluids down or stop peeing.",
   "n": 1,
@@ -15431,14 +15415,6 @@
  {
   "key": "A fever lasting several days should be checked.",
   "ex": "A fever lasting several days should be checked.",
-  "n": 1,
-  "where": [
-   "symptoms"
-  ]
- },
- {
-  "key": "Your symptoms fit sepsis (body-wide reaction to infection) best, which usually needs a doctor today.",
-  "ex": "Your symptoms fit sepsis (body-wide reaction to infection) best, which usually needs a doctor today.",
   "n": 1,
   "where": [
    "symptoms"

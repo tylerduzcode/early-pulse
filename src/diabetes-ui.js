@@ -74,7 +74,7 @@ function renderDiab(){
   const d=readDiab();
   $("d_bmi").textContent = isFinite(d.bmi) ? `BMI ${d.bmi.toFixed(1)}${d.bmi>=30?" (obese range)":d.bmi>=25?" (overweight range)":d.bmi<18.5?" (underweight range)":" (healthy range)"}` : "Enter height and weight to calculate BMI.";
   const labs=labVerdict(d);
-  $("dLabs").innerHTML = labs.length ? `<div class="factors"><h3>Your lab results</h3>${labs.map(([c,t])=>`<span><span class="pill ${c}">${c==="ok"?"Normal":c==="warn"?"Borderline":"Out of range"}</span> ${t}</span>`).join("")}</div>` : "";
+  $("dLabs").innerHTML = labs.length ? `<div class="factors"><h3>Your lab results</h3>${labs.map(([c,t])=>`<span><span class="pill ${c}">${c==="ok"?"Normal":c==="warn"?"Borderline":"Out of range"}</span> <span data-t>${t}</span></span>`).join("")}</div>` : "";
   let p=null;
   if(d.diag){
     $("dNum").textContent="—"; $("dPill").textContent="Already diagnosed"; $("dPill").className="pill info";
