@@ -155,6 +155,12 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
+/* privacy and terms */
+.legal-lead{font-size:1.06rem;background:var(--accent-soft);color:#1f2a3d;border-radius:10px;padding:12px 14px}
+.prose h3{margin:18px 0 4px;font:700 1.02rem var(--display);color:var(--ink);text-transform:none;letter-spacing:0}
+button.danger{background:var(--bad-soft);color:var(--bad);border:1.5px solid var(--bad);font-weight:700}
+button.danger[data-armed="1"]{background:var(--bad);color:#fff}
+.footlinks a{color:var(--link);font-weight:600}
 /* symptom checker: two screens */
 .sxrbtns{display:flex;flex-wrap:wrap;gap:8px}
 .why{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px}
@@ -253,7 +259,7 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
     </details>
 
     <div class="sos"><strong>Chest pain, trouble breathing, or signs of stroke?</strong><span>Call 911 now. Don't wait to finish a check.</span></div>
-    <p class="note">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device.</p>
+    <p class="note footlinks">Early Pulse is a learning prototype, not a medical device. Your entries stay on this device. <a href="#privacy">Privacy</a> · <a href="#terms">Terms of use</a></p>
   </section>
 
   <!-- ============ HEART CHECK ============ -->

@@ -47,6 +47,8 @@ const assets = ["i18n-es.json", "data/heart-combined.csv", "data/er-locations.js
 for (const a of assets) fs.copyFileSync(path.join(root, a), path.join(www, a));
 fs.copyFileSync(path.join(__dirname, "node_modules", "leaflet", "dist", "leaflet.js"), path.join(www, "leaflet.js"));   // offline map library
 fs.mkdirSync(path.join(www, "data", "map"), { recursive: true });
+fs.mkdirSync(path.join(www, "fonts"), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, "fonts"))) fs.copyFileSync(path.join(root, "fonts", f), path.join(www, "fonts", f));   // self-hosted fonts
 for (const f of fs.readdirSync(path.join(root, "data", "map"))) fs.copyFileSync(path.join(root, "data", "map", f), path.join(www, "data", "map", f));   // offline road map
 
 // ---- Website install files: icons, manifest, service worker ----
@@ -71,7 +73,7 @@ fs.writeFileSync(path.join(www,"manifest.webmanifest"), JSON.stringify({ name:"E
 // Files saved for offline use on install; state road maps are saved the first time they're opened.
 const precache=["./","index.html","i18n-es.json","leaflet.js","lung-model.json","lung-weights.json","data/heart-combined.csv","data/er-locations.json",
   ...["states","places","water","parks","urban"].map(f=>"data/map/"+f+".json"), ...fs.readdirSync(path.join(www,"samples")).map(f=>"samples/"+f),
-  "manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"];
+  "manifest.webmanifest","icon.svg","icon-192.png","icon-512.png", ...fs.readdirSync(path.join(www,"fonts")).map(f=>"fonts/"+f)];
 // The version changes whenever any saved file changes (a new translation, model or map), so phones pick up updates
 const vh=crypto.createHash("sha1").update(page).update(precache.join());
 for(const f of precache){ const fp=path.join(www,f); if(f!=="./" && fs.existsSync(fp) && fs.statSync(fp).isFile()) vh.update(fs.readFileSync(fp)); }

@@ -53,6 +53,10 @@ recurrence, not early detection), UCI lung cancer (32 patients), BUPA liver diso
 A "When to see a doctor" page explains what the app is for and how soon to get care.
 This is a learning prototype, not a medical device.
 
+## Privacy
+
+No accounts, cookies, ads or analytics, and no health information leaves the device: saved checks live in the browser or phone app storage, and a "Delete all my data" button on the Privacy page removes everything Early Pulse saved. The fonts (`fonts/`, SIL Open Font License, Latin subset fetched once by `train/fetch_fonts.js`), map library, hospital list, maps and models all ship with the app, so opening it makes no outside requests. Outside services are used only when a person chooses a feature that needs them: the OpenStreetMap street map, voice input (Chrome sends audio to Google), and links to Google Maps or sources. The Privacy and Terms of use pages (`src/views-legal.html`, English and Spanish) describe exactly this; have them reviewed by someone qualified if the app ever stores data on a server or is offered by an organization.
+
 ## Languages
 
 English and Spanish, switched with the flag buttons in the header (the choice is remembered; Spanish is picked automatically when the browser is set to Spanish). `src/i18n.js` swaps every piece of text on screen for its translation in `i18n-es.json`, including results rendered later. `train/i18n_collect.js` lists every string the app can show by rendering every check with random inputs (1,932 strings); the translations in `i18n/es-*.json` follow `i18n/GLOSSARY.md` (formal usted, consistent medical terms, cited source titles left in English), and `train/i18n_merge.js` rejects any translation that drops a number or tag. The symptom checker understands everyday Spanish (`i18n/sx-es.json`, accents ignored), and voice input and read-aloud switch to Spanish. A native speaker review of the emergency wording is still recommended.
