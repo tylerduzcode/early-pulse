@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#526281">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 body{margin:0;font:14px system-ui,sans-serif;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -903,6 +906,7 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
 .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.25rem var(--display);letter-spacing:-.01em}
 .brand svg{width:30px;height:20px;stroke:var(--peach)}
+.installbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:700 .85rem var(--display);cursor:pointer} .installbtn:hover{background:rgba(255,255,255,.24)}
 .hero .tabs{border-color:rgba(255,255,255,.28)} .hero:not(.home) .hero-top{border-bottom:0;padding-bottom:0}
 .greet h1{font:300 clamp(2rem,5vw,3rem) var(--display);letter-spacing:-.02em;margin:0;color:#fff} .greet h1 b{font-weight:800}
 .greet .tag{color:#dfe6f2;margin:6px 0 0;max-width:62ch}
@@ -947,6 +951,16 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
 /* symptom checker: two screens */
+.sxrbtns{display:flex;flex-wrap:wrap;gap:8px}
+.why{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px}
+.why summary{cursor:pointer;color:var(--link);font:700 .9rem var(--display);width:max-content}
+.why summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.whyb{display:flex;flex-direction:column;gap:6px;padding:8px 0 2px}
+.whyb .wh{margin:4px 0 0;font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.whyb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.whyb li{display:flex;gap:10px;align-items:baseline;color:var(--ink)}
+.wt{flex:none;min-width:82px;text-align:center;font:700 .72rem var(--display);padding:2px 8px;border-radius:999px}
+.wt.w3{background:var(--accent);color:var(--on-accent)} .wt.w2{background:var(--accent-3);color:#fff} .wt.w1{background:var(--accent-soft);color:#1f2a3d} .wt.w0{background:var(--line);color:var(--muted)}
 .sxflow{display:flex;flex-direction:column;gap:20px;max-width:860px;width:100%;margin:0 auto}
 .sxsteps{display:flex;gap:8px;flex-wrap:wrap;font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em}
 .sxsteps span{padding:5px 12px;border-radius:999px;background:var(--line);color:var(--muted)}
@@ -1785,9 +1799,11 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="sx_text" type="text" list="sxWords" placeholder="e.g. throwing up, tummy ache, can't sleep" autocomplete="off" style="flex:1 1 200px;min-width:0;font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px">
             <button id="sx_add" type="button">Add</button>
+            <button id="sx_mic" type="button" hidden aria-label="Say your symptoms out loud">🎤 Speak</button>
           </div>
           <datalist id="sxWords"></datalist>
           <p class="note" id="sx_addMsg" role="status" style="margin:0"></p>
+          <p class="note" id="sx_micNote" hidden style="margin:0">Voice uses your browser's speech service. In Chrome, the recording goes to Google to be turned into text; nothing else leaves your device.</p>
         </fieldset>
         <div id="sxGroups" style="display:flex;flex-direction:column;gap:14px"></div>
         <fieldset>
@@ -1807,7 +1823,7 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
       </form>
       <div class="panel" id="sxResults" aria-live="polite" hidden>
         <div class="sxsteps"><span class="done">1 Your symptoms</span><span class="on">2 Your results</span></div>
-        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><button type="button" id="sx_edit">‹ Change my symptoms</button></div>
+        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><span class="sxrbtns"><button type="button" id="sx_speak" hidden>🔊 Read aloud</button><button type="button" id="sx_edit">‹ Change my symptoms</button></span></div>
         <div id="sxSelected"></div>
         <div id="sxAlert"></div>
         <div id="sxCrisis"></div>
@@ -3657,17 +3673,35 @@ function readSx(){
   if(isFinite(x.temp) && x.temp>=100.4 && !x.has("fever")) x.on.push("fever");     // a measured fever counts as the symptom
   return x;
 }
+// How common a condition is before looking at symptoms, adjusted for how long, age, sex and health. Notes explain each change.
+const SX_DUR_TXT={ today:"started today", days:"1–3 days", week:"4–7 days", weeks:"1–3 weeks", long:"more than 3 weeks" };
+function sxPrior(c,x){
+  let prior=c.prior; const notes=[], up=t=>notes.push({up:true,t}), down=t=>notes.push({up:false,t});
+  if(x.dur==="long" || x.dur==="weeks"){
+    if(CHRONIC.includes(c.id)){ prior*=3; up(`Lasting ${SX_DUR_TXT[x.dur]} fits a longer-term condition like this one.`); }
+    if(ACUTE.includes(c.id)){ prior*=x.dur==="long"?0.2:0.5; down(`This usually clears up sooner than ${SX_DUR_TXT[x.dur]}.`); } }
+  if(x.dur==="today" || x.dur==="days"){ if(CHRONIC.includes(c.id)){ prior*=0.5; down("This usually builds up slowly, and your symptoms are recent."); } }
+  if(c.longCough && x.has("cough")){ const f=x.dur==="long"?20:(x.dur==="weeks"?3:0.05); prior*=f; f>1 ? up(`A cough lasting ${SX_DUR_TXT[x.dur]} fits this.`) : down("This causes a cough that lasts weeks, and yours is recent."); }
+  if(x.age>=65 && ["mi","stroke","pneu","afib","hf","sepsis"].includes(c.id)){ prior*=2; up("This is more common after 65."); }
+  if(x.age<40 && ["mi","stroke","afib","hf","parkinsons"].includes(c.id)){ prior*=0.3; down("This is uncommon under 40."); }
+  if(x.sex==="M" && c.id==="uti"){ prior*=0.3; down("This is less common in men."); }
+  if(x.chronic && ["pneu","hf","ckd","sepsis"].includes(c.id)){ prior*=1.5; up("Heart, lung or kidney disease or diabetes raises the chance of this."); }
+  return { prior, notes };
+}
+// Why a condition ranked where it did: each symptom's weight is how much more often it comes with this condition than in general.
+function sxWhy(c,x){
+  const lab=s=>SX[s]?SX[s].label.toLowerCase():s, fits=[], against=[];
+  x.on.forEach(s=>{ const r=(c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03;
+    if(r>=1.5) fits.push([r, `<li><span class="wt ${r>=20?"w3":r>=8?"w2":"w1"}">${r>=20?"Strong":r>=8?"Good":"Some"}</span>${esc(lab(s))}</li>`]);
+    else against.push(`<li><span class="wt w0">Unusual</span>${esc(lab(s))} isn't typical of this</li>`); });
+  const missing=Object.entries(c.p).filter(([s,p])=>p>=0.7 && !x.has(s)).map(([s])=>`<li><span class="wt w0">Missing</span>it usually comes with ${esc(lab(s))}, which you didn't mention</li>`);
+  const pr=sxPrior(c,x).notes.map(n=>`<li><span class="wt ${n.up?"w1":"w0"}">${n.up?"More likely":"Less likely"}</span>${n.t}</li>`);
+  const unk=sxCustom.length?`<p class="note">Words the checker doesn't know (${sxCustom.map(t=>"“"+esc(t)+"”").join(", ")}) don't change this ranking, only the advice on how soon to get care.</p>`:"";
+  return `<details class="why"><summary>Why this?</summary><div class="whyb">${fits.length?`<p class="wh">What fits</p><ul>${fits.sort((a,b)=>b[0]-a[0]).map(f=>f[1]).join("")}</ul>`:""}${against.length+missing.length?`<p class="wh">What doesn't fit</p><ul>${against.join("")}${missing.join("")}</ul>`:""}${pr.length?`<p class="wh">Your age, health and timing</p><ul>${pr.join("")}</ul>`:""}${unk}<p class="note">“Strong” means the symptom is over 20 times more common with this condition than in general.</p></div></details>`;
+}
 function sxMatch(x){
   const scores = SX_CONDITIONS.map(c=>{
-    let prior=c.prior;
-    if(x.dur==="long" || x.dur==="weeks"){ if(CHRONIC.includes(c.id)) prior*=3; if(ACUTE.includes(c.id)) prior*=x.dur==="long"?0.2:0.5; }
-    if(x.dur==="today" || x.dur==="days"){ if(CHRONIC.includes(c.id)) prior*=0.5; }
-    if(c.longCough && x.has("cough")) prior*= x.dur==="long"?20:(x.dur==="weeks"?3:0.05);
-    if(x.age>=65 && ["mi","stroke","pneu","afib","hf","sepsis"].includes(c.id)) prior*=2;
-    if(x.age<40 && ["mi","stroke","afib","hf","parkinsons"].includes(c.id)) prior*=0.3;
-    if(x.sex==="M" && c.id==="uti") prior*=0.3;
-    if(x.chronic && ["pneu","hf","ckd","sepsis"].includes(c.id)) prior*=1.5;
-    let ll=Math.log(prior);
+    let ll=Math.log(sxPrior(c,x).prior);
     x.on.forEach(s=>{ ll+=Math.log((c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03); });
     Object.entries(c.p).forEach(([s,p])=>{ if(p>=0.7 && !x.has(s)) ll+=Math.log(1-p); });
     return {c, ll};
@@ -3743,7 +3777,7 @@ function renderSx(){
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
   const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Call 911":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
-  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span><span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
+  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${Math.min(99,Math.round(m.p*100))}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span>${sxWhy(m.c,x)}<span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
     + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
   // "Your next step": the detailed checks that fit the likeliest causes (one button per check)
   const nextChecks=[...new Set(shown.filter(m=>m.c.check && m.p>=0.05).map(m=>m.c.check))].slice(0,3);
@@ -3787,7 +3821,38 @@ $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button")
   if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }
   renderSx(); });
 $("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; $("sx_formMsg").textContent=""; renderSx(); });
-function sxScreen(results){ $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
+// Voice: speak symptoms (Web Speech API where the browser has it) and hear the results read out (works offline)
+const SXW = typeof window!=="undefined" ? window : {};
+const SpeechRec = SXW.SpeechRecognition || SXW.webkitSpeechRecognition;
+let sxRec=null;
+if(SpeechRec){ $("sx_mic").hidden=false; $("sx_micNote").hidden=false; }
+$("sx_mic").addEventListener("click",()=>{
+  if(sxRec){ sxRec.stop(); return; }
+  sxRec=new SpeechRec(); sxRec.lang="en-US"; sxRec.interimResults=true; let heard="";
+  sxRec.onresult=e=>{ heard=[...e.results].map(r=>r[0].transcript).join(" "); $("sx_text").value=heard; };
+  sxRec.onerror=e=>{ $("sx_addMsg").textContent = e.error==="not-allowed"||e.error==="service-not-allowed" ? "Microphone access was blocked. You can type your symptoms instead." : e.error==="network" ? "Voice needs an internet connection. You can type your symptoms instead." : e.error==="no-speech" ? "Didn't hear anything. Tap Speak and try again." : "Voice didn't work this time. You can type your symptoms instead."; };
+  sxRec.onend=()=>{ sxRec=null; $("sx_mic").textContent="🎤 Speak"; if(heard.trim()) sxAdd(); };
+  $("sx_mic").textContent="■ Stop listening"; $("sx_addMsg").textContent="Listening… say your symptoms, like “sore throat and a fever”.";
+  try{ sxRec.start(); }catch(e){ sxRec=null; $("sx_mic").textContent="🎤 Speak"; }
+});
+const sxSynth = SXW.speechSynthesis;
+if(sxSynth && SXW.SpeechSynthesisUtterance) $("sx_speak").hidden=false;
+function sxStopSpeaking(){ if(sxSynth) sxSynth.cancel(); $("sx_speak").textContent="🔊 Read aloud"; }
+$("sx_speak").addEventListener("click",()=>{
+  if(sxSynth.speaking){ sxStopSpeaking(); return; }
+  const txt=el=>el?el.textContent.trim():"", alert=$("sxAlert").querySelector(".alert");
+  const parts=[txt(alert&&alert.querySelector("strong")), ...[...(alert?alert.querySelectorAll("span, li"):[])].map(txt)];
+  const opts=[...$("sxMatches").querySelectorAll(".sxopt")].slice(0,3).map(o=>txt(o.querySelector(".nm"))+", "+txt(o.querySelector(".pct")).replace("%"," percent"));
+  if(opts.length) parts.push("What it might be: "+opts.join(". ")+".");
+  const next=[...$("sxNext").querySelectorAll(".gocheck")].map(a=>txt(a).replace("›",""));
+  if(next.length) parts.push("Your next step: "+next.join(", or ")+".");
+  parts.push("This is a guide to how soon to get care, not a diagnosis.");
+  const u=new SXW.SpeechSynthesisUtterance(parts.filter(Boolean).join(" ")); u.lang="en-US"; u.rate=0.95;
+  u.onend=u.onerror=()=>{ $("sx_speak").textContent="🔊 Read aloud"; };
+  sxSynth.cancel(); sxSynth.speak(u); $("sx_speak").textContent="■ Stop reading";
+});
+if(SXW.addEventListener) SXW.addEventListener("hashchange",()=>{ if(sxSynth) sxStopSpeaking(); if(sxRec) sxRec.abort(); });
+function sxScreen(results){ if(!results && sxSynth) sxStopSpeaking(); $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
 $("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x}=renderSx();
   if(!x.on.length && !sxCustom.length){ $("sx_formMsg").textContent="Add at least one symptom first."; return; }
   $("sx_formMsg").textContent=""; $("sx_saveMsg").textContent=""; sxScreen(true); });
@@ -4227,5 +4292,21 @@ window.addEventListener("hashchange", route);
 route();
 </script>
 
+<script>
+// Installable and offline on the website (not inside the iOS/Android apps, which already have everything)
+if ("serviceWorker" in navigator && !window.Capacitor && /^https?:$/.test(location.protocol)) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  let ask = null;
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); ask = e;
+    const top = document.querySelector(".hero-top"); if (!top || document.getElementById("installBtn")) return;
+    const b = document.createElement("button"); b.id = "installBtn"; b.type = "button"; b.className = "installbtn"; b.textContent = "Install app";
+    b.title = "Add Early Pulse to your home screen so it works without internet";
+    b.onclick = async () => { b.remove(); ask.prompt(); ask = null; };
+    top.appendChild(b);
+  });
+  addEventListener("appinstalled", () => { const b = document.getElementById("installBtn"); if (b) b.remove(); });
+}
+</script>
 </body>
 </html>

@@ -22,17 +22,35 @@ function readSx(){
   if(isFinite(x.temp) && x.temp>=100.4 && !x.has("fever")) x.on.push("fever");     // a measured fever counts as the symptom
   return x;
 }
+// How common a condition is before looking at symptoms, adjusted for how long, age, sex and health. Notes explain each change.
+const SX_DUR_TXT={ today:"started today", days:"1–3 days", week:"4–7 days", weeks:"1–3 weeks", long:"more than 3 weeks" };
+function sxPrior(c,x){
+  let prior=c.prior; const notes=[], up=t=>notes.push({up:true,t}), down=t=>notes.push({up:false,t});
+  if(x.dur==="long" || x.dur==="weeks"){
+    if(CHRONIC.includes(c.id)){ prior*=3; up(`Lasting ${SX_DUR_TXT[x.dur]} fits a longer-term condition like this one.`); }
+    if(ACUTE.includes(c.id)){ prior*=x.dur==="long"?0.2:0.5; down(`This usually clears up sooner than ${SX_DUR_TXT[x.dur]}.`); } }
+  if(x.dur==="today" || x.dur==="days"){ if(CHRONIC.includes(c.id)){ prior*=0.5; down("This usually builds up slowly, and your symptoms are recent."); } }
+  if(c.longCough && x.has("cough")){ const f=x.dur==="long"?20:(x.dur==="weeks"?3:0.05); prior*=f; f>1 ? up(`A cough lasting ${SX_DUR_TXT[x.dur]} fits this.`) : down("This causes a cough that lasts weeks, and yours is recent."); }
+  if(x.age>=65 && ["mi","stroke","pneu","afib","hf","sepsis"].includes(c.id)){ prior*=2; up("This is more common after 65."); }
+  if(x.age<40 && ["mi","stroke","afib","hf","parkinsons"].includes(c.id)){ prior*=0.3; down("This is uncommon under 40."); }
+  if(x.sex==="M" && c.id==="uti"){ prior*=0.3; down("This is less common in men."); }
+  if(x.chronic && ["pneu","hf","ckd","sepsis"].includes(c.id)){ prior*=1.5; up("Heart, lung or kidney disease or diabetes raises the chance of this."); }
+  return { prior, notes };
+}
+// Why a condition ranked where it did: each symptom's weight is how much more often it comes with this condition than in general.
+function sxWhy(c,x){
+  const lab=s=>SX[s]?SX[s].label.toLowerCase():s, fits=[], against=[];
+  x.on.forEach(s=>{ const r=(c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03;
+    if(r>=1.5) fits.push([r, `<li><span class="wt ${r>=20?"w3":r>=8?"w2":"w1"}">${r>=20?"Strong":r>=8?"Good":"Some"}</span>${esc(lab(s))}</li>`]);
+    else against.push(`<li><span class="wt w0">Unusual</span>${esc(lab(s))} isn't typical of this</li>`); });
+  const missing=Object.entries(c.p).filter(([s,p])=>p>=0.7 && !x.has(s)).map(([s])=>`<li><span class="wt w0">Missing</span>it usually comes with ${esc(lab(s))}, which you didn't mention</li>`);
+  const pr=sxPrior(c,x).notes.map(n=>`<li><span class="wt ${n.up?"w1":"w0"}">${n.up?"More likely":"Less likely"}</span>${n.t}</li>`);
+  const unk=sxCustom.length?`<p class="note">Words the checker doesn't know (${sxCustom.map(t=>"“"+esc(t)+"”").join(", ")}) don't change this ranking, only the advice on how soon to get care.</p>`:"";
+  return `<details class="why"><summary>Why this?</summary><div class="whyb">${fits.length?`<p class="wh">What fits</p><ul>${fits.sort((a,b)=>b[0]-a[0]).map(f=>f[1]).join("")}</ul>`:""}${against.length+missing.length?`<p class="wh">What doesn't fit</p><ul>${against.join("")}${missing.join("")}</ul>`:""}${pr.length?`<p class="wh">Your age, health and timing</p><ul>${pr.join("")}</ul>`:""}${unk}<p class="note">“Strong” means the symptom is over 20 times more common with this condition than in general.</p></div></details>`;
+}
 function sxMatch(x){
   const scores = SX_CONDITIONS.map(c=>{
-    let prior=c.prior;
-    if(x.dur==="long" || x.dur==="weeks"){ if(CHRONIC.includes(c.id)) prior*=3; if(ACUTE.includes(c.id)) prior*=x.dur==="long"?0.2:0.5; }
-    if(x.dur==="today" || x.dur==="days"){ if(CHRONIC.includes(c.id)) prior*=0.5; }
-    if(c.longCough && x.has("cough")) prior*= x.dur==="long"?20:(x.dur==="weeks"?3:0.05);
-    if(x.age>=65 && ["mi","stroke","pneu","afib","hf","sepsis"].includes(c.id)) prior*=2;
-    if(x.age<40 && ["mi","stroke","afib","hf","parkinsons"].includes(c.id)) prior*=0.3;
-    if(x.sex==="M" && c.id==="uti") prior*=0.3;
-    if(x.chronic && ["pneu","hf","ckd","sepsis"].includes(c.id)) prior*=1.5;
-    let ll=Math.log(prior);
+    let ll=Math.log(sxPrior(c,x).prior);
     x.on.forEach(s=>{ ll+=Math.log((c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03); });
     Object.entries(c.p).forEach(([s,p])=>{ if(p>=0.7 && !x.has(s)) ll+=Math.log(1-p); });
     return {c, ll};
@@ -108,7 +126,7 @@ function renderSx(){
   $("sxCrisis").innerHTML = x.has("selfharm") ? `<div class="alert bad"><strong>You don't have to go through this alone</strong><span>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you might act on these thoughts right now, call 911 or go to the nearest emergency department.</span></div>` : "";
   const shown = matches.filter(m=>m.p>=0.02).slice(0,6);
   const pill=c=>{ const tone=SX_URG[c.u][1]; return `<span class="pill ${tone}">${c.u===3?"Call 911":c.u===2?"Same day":c.u===1?"See a doctor":"Usually home care"}</span>`; };
-  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${(m.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span><span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
+  $("sxMatches").innerHTML = none ? `<p class="note">Possible causes will appear here.</p>` : shown.map((m,i)=>`<div class="sxopt${i===0?" top":""}"><span class="nm">${m.c.name}</span><span class="pct">${Math.min(99,Math.round(m.p*100))}%</span><span class="pb"><i style="width:${(m.p*100).toFixed(1)}%"></i></span><span class="note about">${m.c.about}</span>${sxWhy(m.c,x)}<span class="act">${pill(m.c)}${m.c.check?`<a class="gocheck${i===0?"":" ghost"}" href="#${m.c.check}">Take the ${SX_CHECK_NAMES[m.c.check]} ›</a>`:`<span class="note">No detailed check for this one. Follow the advice above.</span>`}</span></div>`).join("")
     + (shown.length?`<p class="note">How well each fits your symptoms compared with the others listed. Not a diagnosis.</p>`:"");
   // "Your next step": the detailed checks that fit the likeliest causes (one button per check)
   const nextChecks=[...new Set(shown.filter(m=>m.c.check && m.p>=0.05).map(m=>m.c.check))].slice(0,3);
@@ -152,7 +170,38 @@ $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button")
   if(b.dataset.rm){ $("sx_"+b.dataset.rm).checked=false; } else if(b.dataset.rmc!=null){ sxCustom.splice(+b.dataset.rmc,1); }
   renderSx(); });
 $("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; $("sx_formMsg").textContent=""; renderSx(); });
-function sxScreen(results){ $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
+// Voice: speak symptoms (Web Speech API where the browser has it) and hear the results read out (works offline)
+const SXW = typeof window!=="undefined" ? window : {};
+const SpeechRec = SXW.SpeechRecognition || SXW.webkitSpeechRecognition;
+let sxRec=null;
+if(SpeechRec){ $("sx_mic").hidden=false; $("sx_micNote").hidden=false; }
+$("sx_mic").addEventListener("click",()=>{
+  if(sxRec){ sxRec.stop(); return; }
+  sxRec=new SpeechRec(); sxRec.lang="en-US"; sxRec.interimResults=true; let heard="";
+  sxRec.onresult=e=>{ heard=[...e.results].map(r=>r[0].transcript).join(" "); $("sx_text").value=heard; };
+  sxRec.onerror=e=>{ $("sx_addMsg").textContent = e.error==="not-allowed"||e.error==="service-not-allowed" ? "Microphone access was blocked. You can type your symptoms instead." : e.error==="network" ? "Voice needs an internet connection. You can type your symptoms instead." : e.error==="no-speech" ? "Didn't hear anything. Tap Speak and try again." : "Voice didn't work this time. You can type your symptoms instead."; };
+  sxRec.onend=()=>{ sxRec=null; $("sx_mic").textContent="🎤 Speak"; if(heard.trim()) sxAdd(); };
+  $("sx_mic").textContent="■ Stop listening"; $("sx_addMsg").textContent="Listening… say your symptoms, like “sore throat and a fever”.";
+  try{ sxRec.start(); }catch(e){ sxRec=null; $("sx_mic").textContent="🎤 Speak"; }
+});
+const sxSynth = SXW.speechSynthesis;
+if(sxSynth && SXW.SpeechSynthesisUtterance) $("sx_speak").hidden=false;
+function sxStopSpeaking(){ if(sxSynth) sxSynth.cancel(); $("sx_speak").textContent="🔊 Read aloud"; }
+$("sx_speak").addEventListener("click",()=>{
+  if(sxSynth.speaking){ sxStopSpeaking(); return; }
+  const txt=el=>el?el.textContent.trim():"", alert=$("sxAlert").querySelector(".alert");
+  const parts=[txt(alert&&alert.querySelector("strong")), ...[...(alert?alert.querySelectorAll("span, li"):[])].map(txt)];
+  const opts=[...$("sxMatches").querySelectorAll(".sxopt")].slice(0,3).map(o=>txt(o.querySelector(".nm"))+", "+txt(o.querySelector(".pct")).replace("%"," percent"));
+  if(opts.length) parts.push("What it might be: "+opts.join(". ")+".");
+  const next=[...$("sxNext").querySelectorAll(".gocheck")].map(a=>txt(a).replace("›",""));
+  if(next.length) parts.push("Your next step: "+next.join(", or ")+".");
+  parts.push("This is a guide to how soon to get care, not a diagnosis.");
+  const u=new SXW.SpeechSynthesisUtterance(parts.filter(Boolean).join(" ")); u.lang="en-US"; u.rate=0.95;
+  u.onend=u.onerror=()=>{ $("sx_speak").textContent="🔊 Read aloud"; };
+  sxSynth.cancel(); sxSynth.speak(u); $("sx_speak").textContent="■ Stop reading";
+});
+if(SXW.addEventListener) SXW.addEventListener("hashchange",()=>{ if(sxSynth) sxStopSpeaking(); if(sxRec) sxRec.abort(); });
+function sxScreen(results){ if(!results && sxSynth) sxStopSpeaking(); $("sxform").hidden=results; $("sxResults").hidden=!results; window.scrollTo(0,0); if(results && $("sxResTitle").focus) $("sxResTitle").focus(); }
 $("sxform").addEventListener("submit",e=>{ e.preventDefault(); const {x}=renderSx();
   if(!x.on.length && !sxCustom.length){ $("sx_formMsg").textContent="Add at least one symptom first."; return; }
   $("sx_formMsg").textContent=""; $("sx_saveMsg").textContent=""; sxScreen(true); });

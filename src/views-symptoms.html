@@ -11,9 +11,11 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="sx_text" type="text" list="sxWords" placeholder="e.g. throwing up, tummy ache, can't sleep" autocomplete="off" style="flex:1 1 200px;min-width:0;font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px">
             <button id="sx_add" type="button">Add</button>
+            <button id="sx_mic" type="button" hidden aria-label="Say your symptoms out loud">🎤 Speak</button>
           </div>
           <datalist id="sxWords"></datalist>
           <p class="note" id="sx_addMsg" role="status" style="margin:0"></p>
+          <p class="note" id="sx_micNote" hidden style="margin:0">Voice uses your browser's speech service. In Chrome, the recording goes to Google to be turned into text; nothing else leaves your device.</p>
         </fieldset>
         <div id="sxGroups" style="display:flex;flex-direction:column;gap:14px"></div>
         <fieldset>
@@ -33,7 +35,7 @@
       </form>
       <div class="panel" id="sxResults" aria-live="polite" hidden>
         <div class="sxsteps"><span class="done">1 Your symptoms</span><span class="on">2 Your results</span></div>
-        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><button type="button" id="sx_edit">‹ Change my symptoms</button></div>
+        <div class="sxrhead"><h2 id="sxResTitle" tabindex="-1">Your results</h2><span class="sxrbtns"><button type="button" id="sx_speak" hidden>🔊 Read aloud</button><button type="button" id="sx_edit">‹ Change my symptoms</button></span></div>
         <div id="sxSelected"></div>
         <div id="sxAlert"></div>
         <div id="sxCrisis"></div>

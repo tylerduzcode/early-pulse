@@ -5,7 +5,9 @@ symptoms and **know when to see a doctor**. It does not diagnose. It starts with
 70 grouped by body area or type them in everyday words, add how long and how bad, and get one of four answers
 (call 911, see a doctor today, appointment in a few days, home care) plus the conditions that fit best, each
 linking to the detailed check. Emergency rules run first; about 40 conditions are ranked with Naive Bayes.
-`test_symptoms.js` runs 22 realistic scenarios against it.
+`test_symptoms.js` runs 26 realistic scenarios against it.
+
+Results open on their own screen: how soon to get care, a "Your next step" box with the detailed checks that fit, and each likely cause with a button to its check. Every cause has a **Why this?** panel that shows exactly what drove the ranking: how strongly each symptom points to it (its likelihood ratio from the Naive Bayes model), expected symptoms that are missing, and how age, health and timing shifted it. Symptoms can be spoken (Web Speech API, where the browser has it) and results read aloud (speech synthesis, works offline). Signs that warrant calling 911 show right away, worded calmly: what to do and why early care helps.
 
 Two information pages:
 - **How diseases develop as you age**: for each disease, what happens in your 20s–30s, 40s–50s and 60s+, the habits
@@ -50,6 +52,10 @@ recurrence, not early detection), UCI lung cancer (32 patients), BUPA liver diso
 
 A "When to see a doctor" page explains what the app is for and how soon to get care.
 This is a learning prototype, not a medical device.
+
+## Website
+
+The GitHub Pages site (`mobile/www`, deployed by `.github/workflows/pages.yml`) is an installable app: `mobile/prepare.js` adds a web manifest, icons and a service worker that saves the app and its data on first visit, so every check and the ER finder work without internet. State road maps are saved the first time they are opened.
 
 ## Layout
 
