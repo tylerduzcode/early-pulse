@@ -155,6 +155,20 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
+/* one-time "Before you start" card */
+.gate{position:fixed;inset:0;z-index:5000;background:rgba(12,18,32,.6);display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gatecard{background:var(--surface);color:var(--ink);border-radius:14px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.gatehead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.gatelang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.gatelang button{background:transparent;border:0;border-radius:999px;padding:4px 10px;font:700 .8rem var(--display);color:var(--muted);cursor:pointer}
+.gatelang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.gatecard h2{font:800 1.45rem var(--display);margin:0;text-transform:none;letter-spacing:-.01em}
+.gatelist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:1rem}
+.gate911{color:var(--bad)} .gate911 a{color:var(--bad);font-weight:800}
+.gatenote{margin:0} .gatenote a{color:var(--link);font-weight:600}
+.gatecard .btns{display:flex;flex-wrap:wrap;gap:10px}
+body.gated{overflow:hidden}
 /* privacy and terms */
 .legal-lead{font-size:1.06rem;background:var(--accent-soft);color:#1f2a3d;border-radius:10px;padding:12px 14px}
 .prose h3{margin:18px 0 4px;font:700 1.02rem var(--display);color:var(--ink);text-transform:none;letter-spacing:0}

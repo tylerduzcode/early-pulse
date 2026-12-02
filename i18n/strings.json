@@ -11023,6 +11023,70 @@
   ]
  },
  {
+  "key": "Before you start",
+  "ex": "Before you start",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "Early Pulse doesn't diagnose. It helps you notice warning signs and decide when to see a doctor.",
+  "ex": "Early Pulse doesn't diagnose. It helps you notice warning signs and decide when to see a doctor.",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "<0>In an emergency, <1>call {0}</1> now.</0> Don't wait to finish a check.",
+  "ex": "<0>In an emergency, <1>call 911</1> now.</0> Don't wait to finish a check.",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "Results can be wrong. Never delay care or change a medicine because of them.",
+  "ex": "Results can be wrong. Never delay care or change a medicine because of them.",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "Your answers stay on this device.",
+  "ex": "Your answers stay on this device.",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "By continuing, you agree to the <0>Terms of use</0> and have read the <1>Privacy</1> page.",
+  "ex": "By continuing, you agree to the <0>Terms of use</0> and have read the <1>Privacy</1> page.",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "I understand, continue",
+  "ex": "I understand, continue",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
+  "key": "Not now",
+  "ex": "Not now",
+  "n": 1,
+  "where": [
+   "markup"
+  ]
+ },
+ {
   "key": "Movement sign",
   "ex": "Movement sign",
   "n": 322,

@@ -4,6 +4,7 @@ let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
+  gateCheck(v);
   $("greet").hidden = v!=="home"; $("hero").className = v==="home" ? "hero home" : "hero";
   if(v==="home") renderHome();
   if(v==="heart") startHeart();

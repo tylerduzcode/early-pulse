@@ -179,5 +179,13 @@
  "Use offline map": "Usar mapa sin conexión",
  "Open in Google Maps": "Abrir en Google Maps",
  "Directions": "Cómo llegar",
- "as is": "tal cual"
+ "as is": "tal cual",
+ "Before you start": "Antes de empezar",
+ "Early Pulse doesn't diagnose. It helps you notice warning signs and decide when to see a doctor.": "Early Pulse no diagnostica. Le ayuda a notar señales de alerta y a decidir cuándo ver a un médico.",
+ "<0>In an emergency, <1>call {0}</1> now.</0> Don't wait to finish a check.": "<0>En una emergencia, <1>llame al {0}</1> ahora.</0> No espere a terminar una revisión.",
+ "Results can be wrong. Never delay care or change a medicine because of them.": "Los resultados pueden estar equivocados. Nunca retrase la atención ni cambie un medicamento por ellos.",
+ "Your answers stay on this device.": "Sus respuestas se quedan en este dispositivo.",
+ "By continuing, you agree to the <0>Terms of use</0> and have read the <1>Privacy</1> page.": "Al continuar, acepta los <0>Términos de uso</0> y confirma que leyó la página de <1>Privacidad</1>.",
+ "I understand, continue": "Entiendo, continuar",
+ "Not now": "Ahora no"
 }

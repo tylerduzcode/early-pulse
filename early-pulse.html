@@ -1026,6 +1026,20 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .moreb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 .ghead{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 0 0}
 @media (max-width:560px){.hgrid,.hgrid.three{grid-template-columns:1fr;gap:10px} .hcard{flex-direction:row;align-items:center;min-height:0;padding:14px 16px;gap:14px} .hcard .hicon svg{width:30px;height:30px} .hcard .badge{position:static;order:3;white-space:nowrap} .htitle{flex:1} .start{padding:18px 16px} .stepsub{margin-left:0} .startbtn{align-self:stretch;justify-content:center}}
+/* one-time "Before you start" card */
+.gate{position:fixed;inset:0;z-index:5000;background:rgba(12,18,32,.6);display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gatecard{background:var(--surface);color:var(--ink);border-radius:14px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.gatehead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.gatelang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.gatelang button{background:transparent;border:0;border-radius:999px;padding:4px 10px;font:700 .8rem var(--display);color:var(--muted);cursor:pointer}
+.gatelang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.gatecard h2{font:800 1.45rem var(--display);margin:0;text-transform:none;letter-spacing:-.01em}
+.gatelist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:1rem}
+.gate911{color:var(--bad)} .gate911 a{color:var(--bad);font-weight:800}
+.gatenote{margin:0} .gatenote a{color:var(--link);font-weight:600}
+.gatecard .btns{display:flex;flex-wrap:wrap;gap:10px}
+body.gated{overflow:hidden}
 /* privacy and terms */
 .legal-lead{font-size:1.06rem;background:var(--accent-soft);color:#1f2a3d;border-radius:10px;padding:12px 14px}
 .prose h3{margin:18px 0 4px;font:700 1.02rem var(--display);color:var(--ink);text-transform:none;letter-spacing:0}
@@ -2077,6 +2091,21 @@ button.danger[data-armed="1"]{background:var(--bad);color:#fff}
       </div>
     </section>
   </section>
+
+  <!-- ============ BEFORE YOU START (one-time agreement before the checks) ============ -->
+  <div class="gate" id="termsGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+    <div class="gatecard">
+      <div class="gatehead"><h2 id="gateTitle">Before you start</h2><div class="gatelang" role="group" aria-label="Language / Idioma" translate="no"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button></div></div>
+      <ul class="gatelist">
+        <li>Early Pulse doesn't diagnose. It helps you notice warning signs and decide when to see a doctor.</li>
+        <li class="gate911"><strong>In an emergency, <a href="tel:911">call 911</a> now.</strong> Don't wait to finish a check.</li>
+        <li>Results can be wrong. Never delay care or change a medicine because of them.</li>
+        <li>Your answers stay on this device.</li>
+      </ul>
+      <p class="note gatenote">By continuing, you agree to the <a href="#terms">Terms of use</a> and have read the <a href="#privacy">Privacy</a> page.</p>
+      <div class="btns"><button type="button" class="primary" id="gateYes">I understand, continue</button><button type="button" id="gateNo">Not now</button></div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -4456,12 +4485,42 @@ function legalDeleteAll(){
 }
 $("delAll").addEventListener("click", legalDeleteAll);
 
+/* ================= BEFORE YOU START: one-time agreement before the checks ================= */
+// Shown before the checks and the symptom checker until accepted. Never shown on the home page, the 911 advice,
+// "When to see a doctor", the ER finder, prevention, or the Privacy and Terms pages, so nothing blocks emergency help.
+// Accepting is remembered on this device with the terms version, so a change to the terms asks again.
+const TERMS_VERSION = "2026-12-02";
+const GATED = ["heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","symptoms"];
+let gateOkThisVisit = false;          // if storage is blocked, accepting still counts until the page is closed
+function termsAccepted(){ if(gateOkThisVisit) return true; try{ return localStorage.getItem("earlypulse.terms")===TERMS_VERSION; }catch(e){ return false; } }
+function gateCheck(v){
+  const show = GATED.includes(v) && !termsAccepted(), g=$("termsGate");
+  if(g.hidden===!show) return;
+  g.hidden = !show;
+  if(typeof document!=="undefined" && document.body && document.body.classList) document.body.classList.toggle("gated", show);
+  if(show && $("gateYes").focus) setTimeout(()=>$("gateYes").focus(), 0);
+}
+$("gateYes").addEventListener("click",()=>{
+  gateOkThisVisit = true; try{ localStorage.setItem("earlypulse.terms", TERMS_VERSION); }catch(e){}
+  gateCheck("");
+});
+$("gateNo").addEventListener("click",()=>{ gateCheck(""); location.hash = "#home"; });
+// keyboard: Esc means "Not now"; Tab stays inside the card
+$("termsGate").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ e.preventDefault(); $("gateNo").click(); return; }
+  if(e.key!=="Tab") return;
+  const f=[...$("termsGate").querySelectorAll("a[href],button")]; if(!f.length) return;
+  const first=f[0], last=f[f.length-1], a=document.activeElement;
+  if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+});
+
 /* ================= Router: home picker and the separate checks ================= */
 const VIEWS = ["home","heart","diabetes","lungs","xray","parkinsons","breast","kidney","thyroid","stroke","bp","symptoms","prevent","distance","about","privacy","terms"];
 let diabStarted = false, lungStarted = false, parkStarted = false, breastStarted = false, kidneyStarted = false, thyStarted = false, strokeStarted = false, bpStarted = false, sxStarted = false, pvStarted = false, dtStarted = false;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   VIEWS.forEach(n=>$("view-"+n).hidden = n!==v);
+  gateCheck(v);
   $("greet").hidden = v!=="home"; $("hero").className = v==="home" ? "hero home" : "hero";
   if(v==="home") renderHome();
   if(v==="heart") startHeart();
