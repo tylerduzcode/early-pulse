@@ -3064,7 +3064,7 @@ function analyzeImage(img, trueLabel){
   const probs=XNET.predictBytes(bytes), order=probs.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]);
   const [pTop,iTop]=order[0], cls=LUNG.CLASSES[iTop], adv=XADVICE[cls], unsure=pTop<0.55;
   $("xResult").innerHTML = `
-    <div class="alert ${unsure?"warn":adv[0]}"><strong>${unsure?"The model isn't sure":`Most like: ${cls} (${(pTop*100).toFixed(0)}%)`}</strong>
+    <div class="alert ${unsure?"warn":adv[0]}"><strong>${unsure?"The model isn't sure":`Most like: ${cls} (${Math.min(99,Math.round(pTop*100))}%)`}</strong>
       <span>${unsure?`Its best guess is ${cls} at ${(pTop*100).toFixed(0)}%, which is too low to lean on. Image quality, angle or a condition it wasn't trained on can cause this.`:adv[1]}</span></div>
     ${trueLabel?`<p class="note">This sample's real label: <strong>${trueLabel}</strong>. The model was ${trueLabel===cls?"right":"wrong"}.</p>`:""}
     <div class="factors"><h3>How closely it matches each pattern</h3>${order.map(([p,i])=>`<div class="erow"><span>${LUNG.CLASSES[i]}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%;background:${i===iTop?"var(--accent)":"var(--accent-3)"}"></i></span><span class="v">${(p*100).toFixed(1)}%</span></div>`).join("")}</div>
