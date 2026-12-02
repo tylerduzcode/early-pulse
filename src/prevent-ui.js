@@ -218,15 +218,15 @@ function erShow(pt, label){
   const shown=[...(unv?[unv]:[]), ...top, ...(va && va.d < top[top.length-1].d*1.5 ? [va] : [])];
   $("er_results").innerHTML = shown.map(({h,d})=>{ const road=d*ROAD_FACTOR, mins=Math.max(2,Math.round(road/AVG_MPH*60));
     const dest=encodeURIComponent(`${h[0]}, ${h[1]}, ${h[2]}, ${h[3]} ${h[4]}`);
-    return `<div class="cond" style="cursor:default"><span class="nm">${esc(h[0])}</span><span class="pct">${d<1?"<1":d.toFixed(0)} mi</span>
-      <span class="note" style="grid-column:1/-1">${h[9]?'<strong style="color:var(--warn)">Emergency services not listed in federal data: call before going.</strong> ':''}${esc(ER.types[h[6]])} · ${esc(h[2])}, ${esc(h[3])} · about ${mins} min drive (estimate) · <span style="font-family:var(--mono)">${esc(h[5])}</span></span>
+    return `<div class="cond" style="cursor:default"><span class="nm" translate="no">${esc(h[0])}</span><span class="pct">${d<1?"<1":d.toFixed(0)} mi</span>
+      <span class="note" style="grid-column:1/-1">${h[9]?'<strong style="color:var(--warn)">Emergency services not listed in federal data: call before going.</strong> ':''}<span data-t>${esc(ER.types[h[6]])}</span> · <span translate="no">${esc(h[2])}, ${esc(h[3])}</span> · <span data-t>about ${mins} min drive (estimate)</span> · <span style="font-family:var(--mono)">${esc(h[5])}</span></span>
       <span style="grid-column:1/-1"><a class="back" href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">Directions →</a></span></div>`; }).join("")
     + `<p class="note">Distances are straight-line from the center of ${esc(label)} to the hospital's ZIP code, so they're approximate. Drive times assume roads about 30% longer than a straight line at 40 mph. Check directions for the real time. From the CMS hospital list (hospitals that report offering emergency services) and Census ZIP code data.</p>`;
   top.forEach((x,i)=>x.rank=i+1);
   erDrawMap(pt, label, list);
   const nearest=top[0], mins=Math.max(2,Math.round(nearest.d*ROAD_FACTOR/AVG_MPH*60));
   $("dt_min").value=mins; $("dt_miles").value=""; renderDistance();
-  $("er_status").textContent=`Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.${unv?` ${unv.h[0]} is closer, but federal data doesn't list emergency services there: call ${unv.h[5]} to check, and if it does have an ER, enter its drive time above.`:""}`;
+  $("er_status").innerHTML=`<span data-t>Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.</span>${unv?` <span translate="no">${esc(unv.h[0])}</span> <span data-t>is closer, but federal data doesn't list emergency services there. Call to check, and if it does have an ER, enter its drive time above:</span> <span translate="no">${esc(unv.h[5])}</span>`:""}`;
 }
 async function erFind(){
   const z=$("er_zip").value.replace(/D/g,"").slice(0,5);
@@ -361,11 +361,11 @@ function erDrawMap(pt, label, list){
   near.slice().reverse().forEach(x=>{ const h=x.h, col=h[9]?c.U:(c[h[6]]||c.A), mins=Math.max(2,Math.round(x.d*ROAD_FACTOR/AVG_MPH*60));
     const dest=encodeURIComponent(h[0]+", "+h[1]+", "+h[2]+", "+h[3]+" "+h[4]);
     const m=L.circleMarker([h[7],h[8]],{ radius:x.rank?9:5.5, color:"#ffffff", weight:x.rank?2.5:1.5, fillColor:col, fillOpacity:h[9]?.45:.95, dashArray:h[9]?"2 3":null })
-      .bindPopup("<strong>"+esc(h[0])+"</strong><br>"+esc(ER.types[h[6]])+(h[9]?"<br><em>Emergency services not listed in federal data: call first.</em>":"")+"<br>"+esc(h[2])+", "+esc(h[3])+" · "+(x.d<1?"under 1":x.d.toFixed(0))+" mi straight line · about "+mins+" min<br>"+esc(h[5])+'<br><a href="https://www.google.com/maps/dir/?api=1&destination='+dest+'" target="_blank" rel="noopener">Directions →</a>').addTo(erLayer);
+      .bindPopup("<strong translate=\"no\">"+esc(h[0])+"</strong><br><span data-t>"+esc(ER.types[h[6]])+"</span>"+(h[9]?"<br><em>Emergency services not listed in federal data: call first.</em>":"")+"<br><span translate=\"no\">"+esc(h[2])+", "+esc(h[3])+"</span> · <span data-t>"+(x.d<1?"under 1":x.d.toFixed(0))+" mi straight line · about "+mins+" min</span><br><span translate=\"no\">"+esc(h[5])+"</span>"+'<br><a href="https://www.google.com/maps/dir/?api=1&destination='+dest+'" target="_blank" rel="noopener">Directions →</a>').addTo(erLayer);
     if(x.rank) m.bindTooltip(String(x.rank),{permanent:true, direction:"right", className:"rank-label", offset:[8,0]});
   });
   // you
-  L.circleMarker(pt,{radius:8, color:"#ffffff", weight:3, fillColor:c.you, fillOpacity:1}).bindPopup(esc(label==="your location"?"You are here (approximate)":"Center of "+label)).addTo(erLayer);
+  L.circleMarker(pt,{radius:8, color:"#ffffff", weight:3, fillColor:c.you, fillOpacity:1}).bindPopup(label==="your location"?"You are here (approximate)":"<span data-t>Center of ZIP code</span> <span translate=\"no\">"+esc(String(label).replace(/^ZIP\s*/i,""))+"</span>").addTo(erLayer);
   // start zoomed in on the town (about a 10-mile view) plus the nearest confirmed ER; zoom out for the wider rings
   const b=L.latLng(pt).toBounds(10*MILE), first=list.find(x=>x.rank===1);
   if(first) b.extend([first.h[7],first.h[8]]);

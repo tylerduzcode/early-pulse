@@ -53,6 +53,10 @@ recurrence, not early detection), UCI lung cancer (32 patients), BUPA liver diso
 A "When to see a doctor" page explains what the app is for and how soon to get care.
 This is a learning prototype, not a medical device.
 
+## Languages
+
+English and Spanish, switched with the flag buttons in the header (the choice is remembered; Spanish is picked automatically when the browser is set to Spanish). `src/i18n.js` swaps every piece of text on screen for its translation in `i18n-es.json`, including results rendered later. `train/i18n_collect.js` lists every string the app can show by rendering every check with random inputs (1,932 strings); the translations in `i18n/es-*.json` follow `i18n/GLOSSARY.md` (formal usted, consistent medical terms, cited source titles left in English), and `train/i18n_merge.js` rejects any translation that drops a number or tag. The symptom checker understands everyday Spanish (`i18n/sx-es.json`, accents ignored), and voice input and read-aloud switch to Spanish. A native speaker review of the emergency wording is still recommended.
+
 ## Website
 
 The GitHub Pages site (`mobile/www`, deployed by `.github/workflows/pages.yml`) is an installable app: `mobile/prepare.js` adds a web manifest, icons and a service worker that saves the app and its data on first visit, so every check and the ER finder work without internet. State road maps are saved the first time they are opened.

@@ -125,7 +125,7 @@ function renderLung(){
   if(!lungSelected || !top.find(c=>c.id===lungSelected)) lungSelected=top[0].id;
   const readings=Object.entries(LSIGNS).filter(([k])=>res.signs[k] && !["coughShort","coughLong"].includes(k)).map(([,v])=>v);
   $("lConds").innerHTML = (res.any?"":`<p class="note">Nothing selected yet. Tick your symptoms to rank conditions.</p>`)
-    + (readings.length?`<p class="note">Also using your readings: ${readings.join(", ")}.</p>`:"")
+    + (readings.length?`<p class="note">Also using your readings: ${tlist(readings)}.</p>`:"")
     + top.map(c=>{ const C=LCOND[c.id]; return `<button type="button" class="cond" data-id="${c.id}" aria-pressed="${c.id===lungSelected}"><span class="nm">${C.name}</span><span class="pct">${(c.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(c.p*100).toFixed(1)}%"></i></span><span><span class="pill ${C.urgency}">${C.urgencyText}</span></span></button>`; }).join("");
   renderLungResearch(lungSelected, res.signs);
   renderLungHistory();
@@ -138,7 +138,7 @@ function renderLungResearch(id, signs){
   $("lResearch").innerHTML = `
     <div class="panel-head"><h2>${C.name}</h2><span class="pill ${C.urgency}">${C.urgencyText}</span></div>
     <p>${C.summary}</p>
-    ${matched.length?`<p class="note">Matches what you entered: ${matched.join(", ")}.</p>`:""}
+    ${matched.length?`<p class="note">Matches what you entered: ${tlist(matched)}.</p>`:""}
     <div class="rgrid">
       <div><h3>Warning signs</h3><ul>${C.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>
       <div><h3>Risk factors</h3><ul>${C.risk.map(x=>`<li>${x}</li>`).join("")}</ul></div>

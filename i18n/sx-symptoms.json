@@ -1,0 +1,636 @@
+[
+ {
+  "id": "fever",
+  "label": "Fever or feeling feverish",
+  "english_words": [
+   "temperature",
+   "hot",
+   "feverish",
+   "fever"
+  ]
+ },
+ {
+  "id": "chills",
+  "label": "Chills or shaking",
+  "english_words": [
+   "shivering",
+   "chills"
+  ]
+ },
+ {
+  "id": "fatigue",
+  "label": "Very tired or weak",
+  "english_words": [
+   "tired",
+   "exhausted",
+   "no energy",
+   "weak",
+   "fatigue",
+   "drained"
+  ]
+ },
+ {
+  "id": "aches",
+  "label": "Body or muscle aches",
+  "english_words": [
+   "body aches",
+   "sore muscles",
+   "achy",
+   "aches"
+  ]
+ },
+ {
+  "id": "coldsweat",
+  "label": "Cold sweat or clammy",
+  "english_words": [
+   "clammy",
+   "sweaty",
+   "cold sweat"
+  ]
+ },
+ {
+  "id": "nightsweats",
+  "label": "Drenching night sweats",
+  "english_words": [
+   "night sweats",
+   "sweating at night"
+  ]
+ },
+ {
+  "id": "weightloss",
+  "label": "Losing weight without trying",
+  "english_words": [
+   "weight loss",
+   "losing weight"
+  ]
+ },
+ {
+  "id": "weightgain",
+  "label": "Gaining weight without eating more",
+  "english_words": [
+   "weight gain",
+   "gaining weight"
+  ]
+ },
+ {
+  "id": "thirst",
+  "label": "Very thirsty",
+  "english_words": [
+   "thirsty",
+   "dry mouth"
+  ]
+ },
+ {
+  "id": "dizzy",
+  "label": "Dizzy or lightheaded",
+  "english_words": [
+   "dizziness",
+   "lightheaded",
+   "light headed",
+   "woozy",
+   "room spinning",
+   "vertigo"
+  ]
+ },
+ {
+  "id": "faint",
+  "label": "Fainted or nearly fainted",
+  "english_words": [
+   "passed out",
+   "fainted",
+   "blacked out",
+   "fainting"
+  ]
+ },
+ {
+  "id": "glands",
+  "label": "Swollen glands in the neck",
+  "english_words": [
+   "swollen glands",
+   "swollen lymph nodes",
+   "lumps in neck"
+  ]
+ },
+ {
+  "id": "feelcold",
+  "label": "Feel cold when others don't",
+  "english_words": [
+   "always cold",
+   "cold all the time"
+  ]
+ },
+ {
+  "id": "feelhot",
+  "label": "Feel hot and sweaty when others don't",
+  "english_words": [
+   "always hot",
+   "overheating"
+  ]
+ },
+ {
+  "id": "headache",
+  "label": "Headache",
+  "english_words": [
+   "headache",
+   "head hurts",
+   "head pain",
+   "migraine"
+  ]
+ },
+ {
+  "id": "worsthead",
+  "label": "Sudden, severe headache (worst ever)",
+  "english_words": [
+   "worst headache",
+   "thunderclap headache",
+   "sudden bad headache"
+  ]
+ },
+ {
+  "id": "stiffneck",
+  "label": "Stiff neck (can't touch chin to chest)",
+  "english_words": [
+   "stiff neck",
+   "neck stiffness"
+  ]
+ },
+ {
+  "id": "confusion",
+  "label": "Confused or unusually drowsy",
+  "english_words": [
+   "confused",
+   "confusion",
+   "disoriented",
+   "not making sense",
+   "drowsy"
+  ]
+ },
+ {
+  "id": "facedroop",
+  "label": "Face drooping on one side",
+  "english_words": [
+   "face drooping",
+   "droopy face",
+   "face droop"
+  ]
+ },
+ {
+  "id": "speech",
+  "label": "Slurred speech or trouble finding words",
+  "english_words": [
+   "slurred speech",
+   "can't talk",
+   "trouble speaking"
+  ]
+ },
+ {
+  "id": "numb",
+  "label": "Weakness or numbness on one side",
+  "english_words": [
+   "numbness",
+   "one side weak",
+   "numb arm",
+   "numb leg",
+   "tingling one side"
+  ]
+ },
+ {
+  "id": "vision",
+  "label": "Vision changes",
+  "english_words": [
+   "blurry vision",
+   "double vision",
+   "vision loss",
+   "seeing spots",
+   "blurred vision"
+  ]
+ },
+ {
+  "id": "anxiety",
+  "label": "Anxious, panicky or on edge",
+  "english_words": [
+   "anxious",
+   "panic",
+   "panic attack",
+   "nervous",
+   "worried",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "lowmood",
+  "label": "Low mood or lost interest in things",
+  "english_words": [
+   "sad",
+   "depressed",
+   "hopeless",
+   "down",
+   "depression"
+  ]
+ },
+ {
+  "id": "selfharm",
+  "label": "Thoughts of hurting yourself or not wanting to live",
+  "english_words": [
+   "suicidal",
+   "want to die",
+   "hurt myself",
+   "self harm",
+   "kill myself"
+  ]
+ },
+ {
+  "id": "sorethroat",
+  "label": "Sore throat",
+  "english_words": [
+   "sore throat",
+   "throat hurts",
+   "scratchy throat"
+  ]
+ },
+ {
+  "id": "runnynose",
+  "label": "Runny or stuffy nose",
+  "english_words": [
+   "runny nose",
+   "stuffy nose",
+   "congested",
+   "congestion",
+   "sneezing",
+   "blocked nose"
+  ]
+ },
+ {
+  "id": "itchyeyes",
+  "label": "Itchy, watery eyes or sneezing",
+  "english_words": [
+   "itchy eyes",
+   "watery eyes",
+   "allergies",
+   "hay fever"
+  ]
+ },
+ {
+  "id": "earache",
+  "label": "Earache",
+  "english_words": [
+   "ear pain",
+   "ear hurts",
+   "ear infection"
+  ]
+ },
+ {
+  "id": "sinus",
+  "label": "Pain or pressure in the face or forehead",
+  "english_words": [
+   "sinus",
+   "sinus pressure",
+   "face pain"
+  ]
+ },
+ {
+  "id": "smell",
+  "label": "Lost sense of smell or taste",
+  "english_words": [
+   "can't smell",
+   "can't taste",
+   "lost taste",
+   "lost smell"
+  ]
+ },
+ {
+  "id": "swallow",
+  "label": "Trouble swallowing",
+  "english_words": [
+   "hard to swallow",
+   "can't swallow",
+   "painful swallowing"
+  ]
+ },
+ {
+  "id": "throatswell",
+  "label": "Swelling of lips, tongue or throat",
+  "english_words": [
+   "swollen lips",
+   "swollen tongue",
+   "throat closing",
+   "throat swelling",
+   "tongue swelling"
+  ]
+ },
+ {
+  "id": "chestpain",
+  "label": "Chest pain, pressure or tightness",
+  "english_words": [
+   "chest pain",
+   "chest pressure",
+   "chest tightness",
+   "tight chest",
+   "heart pain"
+  ]
+ },
+ {
+  "id": "sob",
+  "label": "Short of breath",
+  "english_words": [
+   "short of breath",
+   "shortness of breath",
+   "out of breath",
+   "breathless",
+   "hard to breathe"
+  ]
+ },
+ {
+  "id": "severesob",
+  "label": "Struggling to breathe or can't speak full sentences",
+  "english_words": [
+   "can't breathe",
+   "gasping",
+   "struggling to breathe"
+  ]
+ },
+ {
+  "id": "cough",
+  "label": "Cough",
+  "english_words": [
+   "coughing",
+   "cough"
+  ]
+ },
+ {
+  "id": "coughblood",
+  "label": "Coughing up blood",
+  "english_words": [
+   "blood in cough",
+   "coughing blood"
+  ]
+ },
+ {
+  "id": "wheeze",
+  "label": "Wheezing",
+  "english_words": [
+   "wheezy",
+   "whistling breath",
+   "wheeze"
+  ]
+ },
+ {
+  "id": "palp",
+  "label": "Racing, pounding or fluttering heartbeat",
+  "english_words": [
+   "heart racing",
+   "palpitations",
+   "pounding heart",
+   "fast heartbeat",
+   "heart fluttering",
+   "irregular heartbeat"
+  ]
+ },
+ {
+  "id": "nausea",
+  "label": "Nausea",
+  "english_words": [
+   "nauseous",
+   "sick to my stomach",
+   "queasy",
+   "nausea"
+  ]
+ },
+ {
+  "id": "vomit",
+  "label": "Vomiting",
+  "english_words": [
+   "throwing up",
+   "puking",
+   "throw up",
+   "vomiting",
+   "vomit"
+  ]
+ },
+ {
+  "id": "diarrhea",
+  "label": "Diarrhea",
+  "english_words": [
+   "loose stools",
+   "runs",
+   "diarrhea",
+   "diarrhoea"
+  ]
+ },
+ {
+  "id": "abdpain",
+  "label": "Stomach or belly pain",
+  "english_words": [
+   "stomach ache",
+   "belly pain",
+   "tummy ache",
+   "stomach pain",
+   "abdominal pain",
+   "cramps",
+   "stomach cramps"
+  ]
+ },
+ {
+  "id": "rlq",
+  "label": "Severe pain in the lower right belly",
+  "english_words": [
+   "lower right pain",
+   "appendix",
+   "right side belly pain"
+  ]
+ },
+ {
+  "id": "heartburn",
+  "label": "Heartburn or burning after meals",
+  "english_words": [
+   "heartburn",
+   "acid reflux",
+   "indigestion",
+   "reflux"
+  ]
+ },
+ {
+  "id": "constip",
+  "label": "Constipation",
+  "english_words": [
+   "constipated",
+   "can't poop"
+  ]
+ },
+ {
+  "id": "blackstool",
+  "label": "Black, tarry or bloody stools",
+  "english_words": [
+   "blood in stool",
+   "black stool",
+   "bloody poop",
+   "rectal bleeding"
+  ]
+ },
+ {
+  "id": "vomitblood",
+  "label": "Vomiting blood or what looks like coffee grounds",
+  "english_words": [
+   "throwing up blood",
+   "vomiting blood"
+  ]
+ },
+ {
+  "id": "burnpee",
+  "label": "Burning or pain when peeing",
+  "english_words": [
+   "burning when i pee",
+   "painful urination",
+   "burns to pee",
+   "uti"
+  ]
+ },
+ {
+  "id": "freqpee",
+  "label": "Peeing more often than usual",
+  "english_words": [
+   "peeing a lot",
+   "frequent urination",
+   "always need to pee"
+  ]
+ },
+ {
+  "id": "bloodpee",
+  "label": "Blood in urine",
+  "english_words": [
+   "blood in pee",
+   "bloody urine",
+   "pink urine"
+  ]
+ },
+ {
+  "id": "flank",
+  "label": "Pain in the back or side, below the ribs",
+  "english_words": [
+   "kidney pain",
+   "side pain",
+   "flank pain"
+  ]
+ },
+ {
+  "id": "littlepee",
+  "label": "Peeing very little or not at all",
+  "english_words": [
+   "not peeing",
+   "can't pee",
+   "dark urine"
+  ]
+ },
+ {
+  "id": "rash",
+  "label": "Rash",
+  "english_words": [
+   "spots",
+   "rash",
+   "red spots"
+  ]
+ },
+ {
+  "id": "spreadred",
+  "label": "Red, warm, swollen skin that's spreading",
+  "english_words": [
+   "skin infection",
+   "red swollen skin",
+   "cellulitis"
+  ]
+ },
+ {
+  "id": "hives",
+  "label": "Hives (raised itchy welts)",
+  "english_words": [
+   "hives",
+   "welts"
+  ]
+ },
+ {
+  "id": "mole",
+  "label": "A mole or spot that's new or changing",
+  "english_words": [
+   "changing mole",
+   "new mole",
+   "weird mole"
+  ]
+ },
+ {
+  "id": "slowheal",
+  "label": "Cuts or sores that heal slowly",
+  "english_words": [
+   "wounds not healing",
+   "slow healing"
+  ]
+ },
+ {
+  "id": "breast",
+  "label": "Breast or armpit lump or change",
+  "english_words": [
+   "breast lump",
+   "lump in breast",
+   "armpit lump"
+  ]
+ },
+ {
+  "id": "legswell",
+  "label": "One leg swollen, red or painful",
+  "english_words": [
+   "swollen calf",
+   "calf pain",
+   "leg swelling one side",
+   "blood clot"
+  ]
+ },
+ {
+  "id": "ankles",
+  "label": "Both ankles or feet swollen",
+  "english_words": [
+   "swollen ankles",
+   "swollen feet",
+   "puffy ankles"
+  ]
+ },
+ {
+  "id": "joint",
+  "label": "Joint pain",
+  "english_words": [
+   "sore joints",
+   "joint pain",
+   "arthritis"
+  ]
+ },
+ {
+  "id": "back",
+  "label": "Back pain",
+  "english_words": [
+   "back hurts",
+   "lower back pain",
+   "back pain"
+  ]
+ },
+ {
+  "id": "tremor",
+  "label": "Shaking hands or tremor",
+  "english_words": [
+   "shaky hands",
+   "tremor",
+   "shaking"
+  ]
+ },
+ {
+  "id": "slowmove",
+  "label": "Moving slowly or stiff",
+  "english_words": [
+   "stiffness",
+   "slow movements",
+   "stiff muscles",
+   "moving slowly",
+   "slow moving",
+   "slowness",
+   "shuffling",
+   "shuffling walk"
+  ]
+ }
+]

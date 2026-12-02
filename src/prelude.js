@@ -10,5 +10,7 @@ const num = id => {
 };
 const on = id => $(id).checked;
 // Escape text before putting it into HTML (typed symptoms, saved history read back from storage)
+// Joins list items so each one is translated on its own (see src/i18n.js)
+const tlist = arr => arr.map(s=>`<span data-t>${s}</span>`).join(", ");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 let MODEL = null;   // heart model, trained when the heart check is first opened

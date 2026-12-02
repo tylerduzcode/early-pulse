@@ -5,12 +5,16 @@ let sxCustom = [];          // symptoms typed in that the app doesn't recognize
 const CHRONIC = ["diab","hypothy","hyperthy","ckd","depress","parkinsons","hf","tb"], ACUTE = ["cold","flu","gastro","strep","ear","sinus","uti","pneu","append","kidinf","mening","anaph"];
 
 // Returns {s} for one clear match, {options:[...]} when a word fits several symptoms, {negated:true} for "no fever", or {}.
+// Everyday words for each symptom: English, plus Spanish (SX_ES, from i18n/sx-es.json). Accents are ignored.
+const sxNorm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+const sxWordsOf = s => [...s.words, ...((typeof SX_ES!=="undefined" && SX_ES[s.id]) || [])].map(sxNorm);
 function sxFind(text){
-  const t = text.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+  const t = sxNorm(text);
   if(!t) return {};
-  if(/^(no|not|without|never|don't have|dont have)\b/.test(t)) return { negated:true };
-  for(const s of Object.values(SX)) if(s.label.toLowerCase()===t || s.words.includes(t)) return { s };
-  const hits = Object.values(SX).filter(s=>s.words.some(w=>w.length>=4 && (t.includes(w) || (t.length>=5 && w.includes(t)))));
+  // an exact everyday phrase wins first, so "no puedo respirar" (can't breathe) isn't read as "no ..."
+  for(const s of Object.values(SX)) if(sxNorm(s.label)===t || sxWordsOf(s).includes(t)) return { s };
+  if(/^(no|not|without|never|don't have|dont have|sin|nunca|no tengo|no he tenido|tampoco)\b/.test(t)) return { negated:true };
+  const hits = Object.values(SX).filter(s=>sxWordsOf(s).some(w=>w.length>=4 && (t.includes(w) || (t.length>=5 && w.includes(t)))));
   if(hits.length===1) return { s:hits[0] };
   if(hits.length>1) return { options:hits.slice(0,4) };
   return {};
@@ -39,11 +43,11 @@ function sxPrior(c,x){
 }
 // Why a condition ranked where it did: each symptom's weight is how much more often it comes with this condition than in general.
 function sxWhy(c,x){
-  const lab=s=>SX[s]?SX[s].label.toLowerCase():s, fits=[], against=[];
+  const lab=s=>SX[s]?SX[s].label:s, fits=[], against=[];
   x.on.forEach(s=>{ const r=(c.p[s] ?? (c.absent&&c.absent[s]) ?? 0.02)/0.03;
-    if(r>=1.5) fits.push([r, `<li><span class="wt ${r>=20?"w3":r>=8?"w2":"w1"}">${r>=20?"Strong":r>=8?"Good":"Some"}</span>${esc(lab(s))}</li>`]);
-    else against.push(`<li><span class="wt w0">Unusual</span>${esc(lab(s))} isn't typical of this</li>`); });
-  const missing=Object.entries(c.p).filter(([s,p])=>p>=0.7 && !x.has(s)).map(([s])=>`<li><span class="wt w0">Missing</span>it usually comes with ${esc(lab(s))}, which you didn't mention</li>`);
+    if(r>=1.5) fits.push([r, `<li><span class="wt ${r>=20?"w3":r>=8?"w2":"w1"}">${r>=20?"Strong":r>=8?"Good":"Some"}</span><span data-t>${esc(lab(s))}</span></li>`]);
+    else against.push(`<li><span class="wt w0">Unusual</span><span data-t>${esc(lab(s))}</span><span data-t>isn't typical of this</span></li>`); });
+  const missing=Object.entries(c.p).filter(([s,p])=>p>=0.7 && !x.has(s)).map(([s])=>`<li><span class="wt w0">Missing</span><span data-t>Usually comes with:</span><span data-t>${esc(lab(s))}</span><span data-t>(you didn't mention it)</span></li>`);
   const pr=sxPrior(c,x).notes.map(n=>`<li><span class="wt ${n.up?"w1":"w0"}">${n.up?"More likely":"Less likely"}</span>${n.t}</li>`);
   const unk=sxCustom.length?`<p class="note">Words the checker doesn't know (${sxCustom.map(t=>"“"+esc(t)+"”").join(", ")}) don't change this ranking, only the advice on how soon to get care.</p>`:"";
   return `<details class="why"><summary>Why this?</summary><div class="whyb">${fits.length?`<p class="wh">What fits</p><ul>${fits.sort((a,b)=>b[0]-a[0]).map(f=>f[1]).join("")}</ul>`:""}${against.length+missing.length?`<p class="wh">What doesn't fit</p><ul>${against.join("")}${missing.join("")}</ul>`:""}${pr.length?`<p class="wh">Your age, health and timing</p><ul>${pr.join("")}</ul>`:""}${unk}<p class="note">“Strong” means the symptom is over 20 times more common with this condition than in general.</p></div></details>`;
@@ -140,7 +144,7 @@ function renderSx(){
 }
 function sxAdd(){
   const raw=$("sx_text").value.trim(); if(!raw) return;
-  const parts=raw.split(/,| and |;/).map(s=>s.trim()).filter(Boolean), msgs=[];
+  const parts=raw.split(/,| and | y |;/i).map(s=>s.trim()).filter(Boolean), msgs=[];
   const ask=[];
   parts.forEach(p=>{ const f=sxFind(p);
     if(f.negated) msgs.push(`Skipped "${p}" (nothing to add for a symptom you don't have)`);
@@ -150,7 +154,7 @@ function sxAdd(){
   });
   $("sx_text").value="";
   // Ambiguous words ("blood") ask which symptom was meant instead of guessing
-  $("sx_addMsg").innerHTML = esc(msgs.length?msgs.join(". ")+".":"") + ask.map(([p,opts])=>` Which did you mean by "${esc(p)}"? ${opts.map(s=>`<button type="button" class="chip" data-pick="${s.id}">${esc(s.label)}</button>`).join(" ")}`).join("");
+  $("sx_addMsg").innerHTML = msgs.map(m=>`<span data-t>${esc(m)}.</span>`).join(" ") + ask.map(([p,opts])=>` Which did you mean by "${esc(p)}"? ${opts.map(s=>`<button type="button" class="chip" data-pick="${s.id}">${esc(s.label)}</button>`).join(" ")}`).join("");
   renderSx();
 }
 function renderSxHistory(){
@@ -160,7 +164,12 @@ function renderSxHistory(){
     : `<tr><td class="note" style="font-family:var(--body)">Saved checks help you tell a doctor how your symptoms changed.</td></tr>`;
 }
 $("sxGroups").innerHTML = SX_GROUPS.map(([g,list])=>`<fieldset><h3>${g}</h3><div class="chks">${list.map(([id,label])=>`<label class="chk${["facedroop","speech","numb","worsthead","severesob","throatswell","chestpain","selfharm","vomitblood","confusion"].includes(id)?" sym":""}"><input type="checkbox" id="sx_${id}"> ${label}</label>`).join("")}</div></fieldset>`).join("");
-$("sxWords").innerHTML = [...new Set(Object.values(SX).flatMap(s=>[s.label.toLowerCase(), ...s.words]))].sort().map(w=>`<option value="${w}"></option>`).join("");
+// typing suggestions in the current language
+function sxSuggest(){ const es = typeof I18N!=="undefined" && I18N.lang==="es";
+  const words = es ? Object.values(SX).flatMap(s=>(typeof SX_ES!=="undefined" && SX_ES[s.id]) || []) : Object.values(SX).flatMap(s=>[s.label.toLowerCase(), ...s.words]);
+  $("sxWords").innerHTML = [...new Set(words)].sort().map(w=>`<option value="${esc(w)}"></option>`).join(""); }
+sxSuggest();
+if(typeof document!=="undefined" && document.addEventListener) document.addEventListener("langchange", sxSuggest);
 $("sxform").addEventListener("input",e=>{ if(e.target.id!=="sx_text") renderSx(); });
 $("sxform").addEventListener("change",e=>{ if(e.target.id!=="sx_text") renderSx(); });
 $("sx_add").addEventListener("click",sxAdd);
@@ -172,12 +181,13 @@ $("sxSelected").addEventListener("click",e=>{ const b=e.target.closest("button")
 $("sx_reset").addEventListener("click",()=>{ Object.keys(SX).forEach(id=>$("sx_"+id).checked=false); sxCustom=[]; $("sx_temp").value=""; $("sx_addMsg").textContent=""; $("sx_saveMsg").textContent=""; $("sx_formMsg").textContent=""; renderSx(); });
 // Voice: speak symptoms (Web Speech API where the browser has it) and hear the results read out (works offline)
 const SXW = typeof window!=="undefined" ? window : {};
+const sxEs = () => typeof I18N!=="undefined" && I18N.lang==="es";
 const SpeechRec = SXW.SpeechRecognition || SXW.webkitSpeechRecognition;
 let sxRec=null;
 if(SpeechRec){ $("sx_mic").hidden=false; $("sx_micNote").hidden=false; }
 $("sx_mic").addEventListener("click",()=>{
   if(sxRec){ sxRec.stop(); return; }
-  sxRec=new SpeechRec(); sxRec.lang="en-US"; sxRec.interimResults=true; let heard="";
+  sxRec=new SpeechRec(); sxRec.lang=sxEs()?"es-US":"en-US"; sxRec.interimResults=true; let heard="";
   sxRec.onresult=e=>{ heard=[...e.results].map(r=>r[0].transcript).join(" "); $("sx_text").value=heard; };
   sxRec.onerror=e=>{ $("sx_addMsg").textContent = e.error==="not-allowed"||e.error==="service-not-allowed" ? "Microphone access was blocked. You can type your symptoms instead." : e.error==="network" ? "Voice needs an internet connection. You can type your symptoms instead." : e.error==="no-speech" ? "Didn't hear anything. Tap Speak and try again." : "Voice didn't work this time. You can type your symptoms instead."; };
   sxRec.onend=()=>{ sxRec=null; $("sx_mic").textContent="🎤 Speak"; if(heard.trim()) sxAdd(); };
@@ -191,12 +201,13 @@ $("sx_speak").addEventListener("click",()=>{
   if(sxSynth.speaking){ sxStopSpeaking(); return; }
   const txt=el=>el?el.textContent.trim():"", alert=$("sxAlert").querySelector(".alert");
   const parts=[txt(alert&&alert.querySelector("strong")), ...[...(alert?alert.querySelectorAll("span, li"):[])].map(txt)];
-  const opts=[...$("sxMatches").querySelectorAll(".sxopt")].slice(0,3).map(o=>txt(o.querySelector(".nm"))+", "+txt(o.querySelector(".pct")).replace("%"," percent"));
-  if(opts.length) parts.push("What it might be: "+opts.join(". ")+".");
+  const opts=[...$("sxMatches").querySelectorAll(".sxopt")].slice(0,3).map(o=>txt(o.querySelector(".nm"))+", "+txt(o.querySelector(".pct")).replace("%",sxEs()?" por ciento":" percent"));
+  const T=s=>(typeof I18N!=="undefined" && I18N.t(s)) || s;
+  if(opts.length) parts.push(T("What it might be:")+" "+opts.join(". ")+".");
   const next=[...$("sxNext").querySelectorAll(".gocheck")].map(a=>txt(a).replace("›",""));
-  if(next.length) parts.push("Your next step: "+next.join(", or ")+".");
-  parts.push("This is a guide to how soon to get care, not a diagnosis.");
-  const u=new SXW.SpeechSynthesisUtterance(parts.filter(Boolean).join(" ")); u.lang="en-US"; u.rate=0.95;
+  if(next.length) parts.push(T("Your next step:")+" "+next.join(sxEs()?", o ":", or ")+".");
+  parts.push(T("This is a guide to how soon to get care, not a diagnosis."));
+  const u=new SXW.SpeechSynthesisUtterance(parts.filter(Boolean).join(" ")); u.lang=sxEs()?"es-US":"en-US"; u.rate=0.95;
   u.onend=u.onerror=()=>{ $("sx_speak").textContent="🔊 Read aloud"; };
   sxSynth.cancel(); sxSynth.speak(u); $("sx_speak").textContent="■ Stop reading";
 });

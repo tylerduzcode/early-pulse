@@ -134,7 +134,7 @@ function renderMatcher(r, modelP){
   if(!selected || !top.find(c=>c.id===selected)) selected = top[0].id;
   const signs = Object.entries(SIGNS).filter(([k])=>res.sym[k]).map(([,v])=>v);
   $("conds").innerHTML = (res.any?"":`<p class="note">No symptoms selected. Tick how you feel in the form to rank conditions.</p>`)
-    + (signs.length?`<p class="note">Also using your readings: ${signs.join(", ")}.</p>`:"")
+    + (signs.length?`<p class="note">Also using your readings: ${tlist(signs)}.</p>`:"")
     + top.map(c=>{ const C=CONDITIONS[c.id];
       return `<button type="button" class="cond" data-id="${c.id}" aria-pressed="${c.id===selected}"><span class="nm">${C.name}</span><span class="pct">${(c.p*100).toFixed(0)}%</span><span class="pb"><i style="width:${(c.p*100).toFixed(1)}%"></i></span><span><span class="pill ${C.urgency}">${C.urgencyText}</span></span></button>`;
     }).join("");
@@ -148,7 +148,7 @@ function renderResearch(id, sym){
   $("research").innerHTML = `
     <div class="panel-head"><h2>${C.name}</h2><span class="pill ${C.urgency}">${C.urgencyText}</span></div>
     <p>${C.summary}</p>
-    ${matched.length?`<p class="note">Matches what you entered: ${matched.join(", ")}.</p>`:""}
+    ${matched.length?`<p class="note">Matches what you entered: ${tlist(matched)}.</p>`:""}
     <div class="rgrid">
       <div><h3>Warning signs</h3><ul>${C.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>
       <div><h3>Risk factors</h3><ul>${C.risk.map(x=>`<li>${x}</li>`).join("")}</ul></div>

@@ -105,6 +105,12 @@ button.chip{cursor:pointer} .chip.custom{background:var(--bg);border-color:var(-
 .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.25rem var(--display);letter-spacing:-.01em}
 .brand svg{width:30px;height:20px;stroke:var(--peach)}
+.langsw{display:inline-flex;margin-left:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px;gap:2px}
+.langsw button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:#fff;border:0;border-radius:999px;padding:5px 12px 5px 8px;font:700 .85rem var(--display);cursor:pointer}
+.langsw .flag{height:14px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
+.langsw button[aria-pressed="true"]{background:#fff;color:#2a3245}
+.langsw button:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.langmsg{margin:0;color:#fff;background:rgba(0,0,0,.2);border-radius:8px;padding:6px 10px;font-size:.88rem}
 .installbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:700 .85rem var(--display);cursor:pointer} .installbtn:hover{background:rgba(255,255,255,.24)}
 .hero .tabs{border-color:rgba(255,255,255,.28)} .hero:not(.home) .hero-top{border-bottom:0;padding-bottom:0}
 .greet h1{font:300 clamp(2rem,5vw,3rem) var(--display);letter-spacing:-.02em;margin:0;color:#fff} .greet h1 b{font-weight:800}
@@ -157,7 +163,7 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
 .whyb{display:flex;flex-direction:column;gap:6px;padding:8px 0 2px}
 .whyb .wh{margin:4px 0 0;font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .whyb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.whyb li{display:flex;gap:10px;align-items:baseline;color:var(--ink)}
+.whyb li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;color:var(--ink)} .whyb li .wt{margin-right:2px}
 .wt{flex:none;min-width:82px;text-align:center;font:700 .72rem var(--display);padding:2px 8px;border-radius:999px}
 .wt.w3{background:var(--accent);color:var(--on-accent)} .wt.w2{background:var(--accent-3);color:#fff} .wt.w1{background:var(--accent-soft);color:#1f2a3d} .wt.w0{background:var(--line);color:var(--muted)}
 .sxflow{display:flex;flex-direction:column;gap:20px;max-width:860px;width:100%;margin:0 auto}
@@ -186,7 +192,9 @@ a.hcard:focus-visible,.biglinks a:focus-visible,.brand:focus-visible,.nclose:foc
   <div class="hero-in">
     <div class="hero-top">
       <a class="brand" href="#home"><svg viewBox="0 0 34 22" aria-hidden="true"><polyline points="0,12 9,12 12,4 16,19 20,8 23,12 34,12" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Early Pulse</a>
+      <div class="langsw" role="group" aria-label="Language / Idioma" translate="no"><button type="button" data-lang="en" aria-pressed="true" lang="en"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.000" width="19" height="0.769" fill="#b22234"/><rect y="1.538" width="19" height="0.769" fill="#b22234"/><rect y="3.077" width="19" height="0.769" fill="#b22234"/><rect y="4.615" width="19" height="0.769" fill="#b22234"/><rect y="6.154" width="19" height="0.769" fill="#b22234"/><rect y="7.692" width="19" height="0.769" fill="#b22234"/><rect y="9.231" width="19" height="0.769" fill="#b22234"/><rect width="7.6" height="5.385" fill="#3c3b6e"/><g fill="#fff"><circle cx="0.65" cy="0.60" r="0.28"/><circle cx="1.90" cy="0.60" r="0.28"/><circle cx="3.15" cy="0.60" r="0.28"/><circle cx="4.40" cy="0.60" r="0.28"/><circle cx="5.65" cy="0.60" r="0.28"/><circle cx="6.90" cy="0.60" r="0.28"/><circle cx="0.65" cy="1.65" r="0.28"/><circle cx="1.90" cy="1.65" r="0.28"/><circle cx="3.15" cy="1.65" r="0.28"/><circle cx="4.40" cy="1.65" r="0.28"/><circle cx="5.65" cy="1.65" r="0.28"/><circle cx="6.90" cy="1.65" r="0.28"/><circle cx="0.65" cy="2.70" r="0.28"/><circle cx="1.90" cy="2.70" r="0.28"/><circle cx="3.15" cy="2.70" r="0.28"/><circle cx="4.40" cy="2.70" r="0.28"/><circle cx="5.65" cy="2.70" r="0.28"/><circle cx="6.90" cy="2.70" r="0.28"/><circle cx="0.65" cy="3.75" r="0.28"/><circle cx="1.90" cy="3.75" r="0.28"/><circle cx="3.15" cy="3.75" r="0.28"/><circle cx="4.40" cy="3.75" r="0.28"/><circle cx="5.65" cy="3.75" r="0.28"/><circle cx="6.90" cy="3.75" r="0.28"/><circle cx="0.65" cy="4.80" r="0.28"/><circle cx="1.90" cy="4.80" r="0.28"/><circle cx="3.15" cy="4.80" r="0.28"/><circle cx="4.40" cy="4.80" r="0.28"/><circle cx="5.65" cy="4.80" r="0.28"/><circle cx="6.90" cy="4.80" r="0.28"/></g></svg><span>English</span></button><button type="button" data-lang="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 15 10" aria-hidden="true"><rect width="15" height="10" fill="#fff"/><rect y="0" width="15" height="2" fill="#ed0000"/><rect y="4" width="15" height="2" fill="#ed0000"/><rect y="8" width="15" height="2" fill="#ed0000"/><polygon points="0,0 8.66,5 0,10" fill="#0050f0"/><polygon points="2.90,3.25 3.29,4.46 4.56,4.46 3.54,5.21 3.93,6.42 2.90,5.67 1.87,6.42 2.26,5.21 1.24,4.46 2.51,4.46" fill="#fff"/></svg><span>Español</span></button></div>
     </div>
+    <p class="langmsg" id="langMsg" role="status" hidden translate="no"></p>
     <div class="greet" id="greet">
       <h1 id="hello">Good afternoon</h1>
       <p class="tag" id="tagline">Health checks that help you notice warning signs early and know when to see a doctor.</p>

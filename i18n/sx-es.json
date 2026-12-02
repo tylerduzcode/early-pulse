@@ -1,0 +1,608 @@
+{
+ "fever": [
+  "fiebre",
+  "fiebre o sensacion de fiebre",
+  "calentura",
+  "temperatura alta",
+  "tengo fiebre",
+  "afiebrado",
+  "afiebrada",
+  "febril"
+ ],
+ "chills": [
+  "escalofrios",
+  "escalofrios o temblores",
+  "tiritando",
+  "tirito de frio",
+  "me dan escalofrios",
+  "tiritar"
+ ],
+ "fatigue": [
+  "muy cansado",
+  "muy cansada",
+  "muy cansado o debil",
+  "agotado",
+  "agotada",
+  "sin energia",
+  "sin fuerzas",
+  "debilidad general",
+  "fatiga",
+  "cansancio"
+ ],
+ "aches": [
+  "dolores en el cuerpo",
+  "dolor de cuerpo",
+  "dolor muscular",
+  "dolor de musculos",
+  "me duele todo el cuerpo",
+  "cuerpo cortado",
+  "musculos adoloridos",
+  "dolores en el cuerpo o los musculos"
+ ],
+ "coldsweat": [
+  "sudor frio",
+  "sudor frio o piel humeda y fria",
+  "sudores frios",
+  "piel humeda",
+  "piel pegajosa",
+  "sudando frio"
+ ],
+ "nightsweats": [
+  "sudores nocturnos",
+  "sudores nocturnos que empapan",
+  "sudo en la noche",
+  "sudor por la noche",
+  "me despierto empapado",
+  "me despierto empapada",
+  "sudo mucho de noche"
+ ],
+ "weightloss": [
+  "bajar de peso sin intentarlo",
+  "bajando de peso",
+  "perdida de peso",
+  "perdiendo peso",
+  "adelgazando",
+  "baje de peso"
+ ],
+ "weightgain": [
+  "aumento de peso sin comer mas",
+  "subiendo de peso",
+  "aumento de peso",
+  "ganando peso",
+  "engordando",
+  "subi de peso"
+ ],
+ "thirst": [
+  "mucha sed",
+  "tengo mucha sed",
+  "sediento",
+  "sedienta",
+  "boca seca",
+  "sed excesiva"
+ ],
+ "dizzy": [
+  "mareado",
+  "mareada",
+  "mareado o aturdido",
+  "mareo",
+  "mareos",
+  "aturdido",
+  "aturdida",
+  "vertigo",
+  "todo me da vueltas",
+  "cabeza ligera"
+ ],
+ "faint": [
+  "se desmayo o casi se desmaya",
+  "desmayo",
+  "me desmaye",
+  "desmayarse",
+  "perdi el conocimiento",
+  "casi me desmayo",
+  "desmayado",
+  "desmayada"
+ ],
+ "glands": [
+  "ganglios inflamados en el cuello",
+  "ganglios inflamados",
+  "ganglios hinchados",
+  "bolitas en el cuello",
+  "bultos en el cuello",
+  "ganglios"
+ ],
+ "feelcold": [
+  "siente frio cuando otros no",
+  "siempre tengo frio",
+  "siempre con frio",
+  "frio todo el tiempo",
+  "friolento",
+  "friolenta"
+ ],
+ "feelhot": [
+  "siente calor y suda cuando otros no",
+  "siempre tengo calor",
+  "siempre con calor",
+  "calor todo el tiempo",
+  "acalorado",
+  "acalorada"
+ ],
+ "headache": [
+  "dolor de cabeza",
+  "me duele la cabeza",
+  "jaqueca",
+  "migrana",
+  "cefalea",
+  "duele la cabeza"
+ ],
+ "worsthead": [
+  "dolor de cabeza repentino y fuerte",
+  "el peor dolor de cabeza",
+  "peor dolor de cabeza de mi vida",
+  "dolor de cabeza muy fuerte de repente",
+  "dolor de cabeza repentino",
+  "dolor de cabeza explosivo"
+ ],
+ "stiffneck": [
+  "cuello rigido",
+  "no puedo mover el cuello",
+  "cuello engarrotado",
+  "cuello tieso",
+  "no puedo doblar el cuello",
+  "cuello duro"
+ ],
+ "confusion": [
+  "confundido",
+  "confundida",
+  "confundido o con sueno fuera de lo normal",
+  "confusion",
+  "desorientado",
+  "desorientada",
+  "no dice cosas con sentido",
+  "somnoliento",
+  "somnolienta"
+ ],
+ "facedroop": [
+  "cara caida de un lado",
+  "cara caida",
+  "boca chueca",
+  "cara torcida",
+  "se le cayo la cara",
+  "cara chueca"
+ ],
+ "speech": [
+  "habla arrastrada",
+  "habla arrastrada o dificultad para encontrar palabras",
+  "no puede hablar",
+  "no puedo hablar",
+  "dificultad para hablar",
+  "arrastra las palabras",
+  "habla rara",
+  "lengua trabada"
+ ],
+ "numb": [
+  "debilidad o entumecimiento de un lado",
+  "entumecimiento",
+  "adormecimiento",
+  "brazo dormido",
+  "pierna dormida",
+  "debilidad de un lado",
+  "hormigueo de un lado",
+  "un lado debil",
+  "entumido",
+  "entumida"
+ ],
+ "vision": [
+  "cambios en la vista",
+  "vista borrosa",
+  "vision borrosa",
+  "vision doble",
+  "veo doble",
+  "perdida de la vista",
+  "veo manchas",
+  "no veo bien"
+ ],
+ "anxiety": [
+  "ansiedad",
+  "ansioso",
+  "ansiosa",
+  "ataque de panico",
+  "panico",
+  "nervioso",
+  "nerviosa",
+  "preocupado",
+  "preocupada",
+  "angustia"
+ ],
+ "lowmood": [
+  "animo bajo",
+  "triste",
+  "tristeza",
+  "deprimido",
+  "deprimida",
+  "depresion",
+  "sin esperanza",
+  "sin ganas de nada",
+  "desanimado",
+  "desanimada"
+ ],
+ "selfharm": [
+  "pensamientos de hacerse dano",
+  "suicida",
+  "quiero morir",
+  "quiero morirme",
+  "hacerme dano",
+  "matarme",
+  "quitarme la vida",
+  "no quiero vivir"
+ ],
+ "sorethroat": [
+  "dolor de garganta",
+  "me duele la garganta",
+  "garganta irritada",
+  "garganta adolorida",
+  "ardor de garganta",
+  "picazon en la garganta",
+  "carraspera"
+ ],
+ "runnynose": [
+  "moqueo",
+  "moqueo o nariz tapada",
+  "nariz tapada",
+  "nariz congestionada",
+  "congestion nasal",
+  "mocos",
+  "escurrimiento nasal",
+  "nariz que gotea",
+  "nariz suelta"
+ ],
+ "itchyeyes": [
+  "ojos llorosos",
+  "comezon en los ojos",
+  "me pican los ojos",
+  "ojos llorosos con comezon",
+  "alergia",
+  "alergias",
+  "estornudos",
+  "estornudo mucho",
+  "fiebre del heno"
+ ],
+ "earache": [
+  "dolor de oido",
+  "me duele el oido",
+  "infeccion de oido",
+  "dolor de oidos",
+  "oido tapado",
+  "me duele la oreja"
+ ],
+ "sinus": [
+  "dolor o presion en la cara",
+  "sinusitis",
+  "presion en la cara",
+  "dolor en la cara",
+  "dolor de frente",
+  "presion en la frente",
+  "senos nasales"
+ ],
+ "smell": [
+  "perdio el olfato o el gusto",
+  "no huelo",
+  "no siento sabor",
+  "perdi el olfato",
+  "perdi el gusto",
+  "sin olfato",
+  "sin gusto"
+ ],
+ "swallow": [
+  "dificultad para tragar",
+  "no puedo tragar",
+  "me cuesta tragar",
+  "duele al tragar",
+  "dolor al tragar",
+  "trabajo para tragar"
+ ],
+ "throatswell": [
+  "hinchazon de labios",
+  "labios hinchados",
+  "lengua hinchada",
+  "se me cierra la garganta",
+  "garganta hinchada",
+  "hinchazon de lengua",
+  "hinchazon de labios lengua o garganta"
+ ],
+ "chestpain": [
+  "dolor de pecho",
+  "dolor en el pecho",
+  "me duele el pecho",
+  "presion en el pecho",
+  "opresion en el pecho",
+  "pecho apretado",
+  "dolor del corazon",
+  "dolor presion u opresion en el pecho"
+ ],
+ "sob": [
+  "falta de aire",
+  "me falta el aire",
+  "sin aliento",
+  "me cuesta respirar",
+  "dificultad para respirar",
+  "me ahogo",
+  "respiracion corta",
+  "me canso al respirar"
+ ],
+ "severesob": [
+  "no puedo respirar",
+  "le cuesta mucho respirar o no puede decir frases completas",
+  "no puede respirar",
+  "jadeando",
+  "boqueando",
+  "lucho para respirar",
+  "no puede decir frases completas"
+ ],
+ "cough": [
+  "tos",
+  "tosiendo",
+  "tengo tos",
+  "toso mucho",
+  "tos seca",
+  "tos con flema"
+ ],
+ "coughblood": [
+  "tos con sangre",
+  "toso sangre",
+  "escupo sangre",
+  "tosiendo sangre",
+  "flema con sangre",
+  "sangre al toser"
+ ],
+ "wheeze": [
+  "silbido al respirar",
+  "silbido en el pecho",
+  "chiflido en el pecho",
+  "pecho silba",
+  "respiracion con silbido",
+  "sibilancias"
+ ],
+ "palp": [
+  "palpitaciones",
+  "corazon acelerado",
+  "corazon agitado",
+  "latidos rapidos",
+  "latidos fuertes",
+  "latidos irregulares",
+  "el corazon me late rapido",
+  "taquicardia",
+  "corazon brincando"
+ ],
+ "nausea": [
+  "nauseas",
+  "asco",
+  "ganas de vomitar",
+  "tengo asco",
+  "me siento con asco",
+  "basca"
+ ],
+ "vomit": [
+  "vomito",
+  "vomitos",
+  "vomitando",
+  "estoy vomitando",
+  "devolviendo",
+  "guacareando"
+ ],
+ "diarrhea": [
+  "diarrea",
+  "chorrillo",
+  "heces sueltas",
+  "evacuaciones liquidas",
+  "soltura",
+  "estomago suelto",
+  "popo aguada"
+ ],
+ "abdpain": [
+  "dolor de estomago",
+  "me duele el estomago",
+  "dolor de barriga",
+  "dolor de panza",
+  "me duele la panza",
+  "dolor abdominal",
+  "colicos",
+  "dolor de pancita",
+  "retortijones",
+  "dolor de vientre"
+ ],
+ "rlq": [
+  "dolor fuerte en la parte baja derecha",
+  "dolor abajo a la derecha",
+  "apendice",
+  "apendicitis",
+  "dolor del lado derecho de la barriga",
+  "dolor en la parte baja derecha",
+  "dolor de la parte baja derecha de la panza"
+ ],
+ "heartburn": [
+  "acidez",
+  "agruras",
+  "acidez o ardor despues de comer",
+  "reflujo",
+  "ardor despues de comer",
+  "indigestion",
+  "ardor en la boca del estomago"
+ ],
+ "constip": [
+  "estrenimiento",
+  "estrenido",
+  "estrenida",
+  "no puedo hacer popo",
+  "no puedo evacuar",
+  "no voy al bano",
+  "tapado del estomago"
+ ],
+ "blackstool": [
+  "heces negras",
+  "heces con sangre",
+  "popo negra",
+  "popo con sangre",
+  "sangre en las heces",
+  "sangrado por el recto",
+  "excremento negro",
+  "sangre en el excremento"
+ ],
+ "vomitblood": [
+  "vomito con sangre",
+  "vomitando sangre",
+  "vomito sangre",
+  "vomito como cafe molido",
+  "vomitar sangre",
+  "devolviendo sangre"
+ ],
+ "burnpee": [
+  "ardor al orinar",
+  "dolor al orinar",
+  "arde al orinar",
+  "me arde al hacer pipi",
+  "infeccion urinaria",
+  "infeccion de orina",
+  "ardor o dolor al orinar",
+  "duele al orinar"
+ ],
+ "freqpee": [
+  "orinar mas seguido",
+  "orino mucho",
+  "orinar mucho",
+  "ganas de orinar a cada rato",
+  "orino a cada rato",
+  "hago pipi a cada rato",
+  "orinar seguido"
+ ],
+ "bloodpee": [
+  "sangre en la orina",
+  "orina con sangre",
+  "pipi con sangre",
+  "orina rosada",
+  "orina roja",
+  "sangre al orinar"
+ ],
+ "flank": [
+  "dolor de rinones",
+  "dolor en el costado",
+  "dolor de costado",
+  "dolor en la espalda o el costado",
+  "dolor debajo de las costillas",
+  "dolor de los rinones"
+ ],
+ "littlepee": [
+  "orinar muy poco",
+  "orinar muy poco o nada",
+  "no puedo orinar",
+  "casi no orino",
+  "no he orinado",
+  "orina oscura",
+  "no orino"
+ ],
+ "rash": [
+  "sarpullido",
+  "salpullido",
+  "erupcion",
+  "brote en la piel",
+  "manchas rojas",
+  "granitos",
+  "erupcion en la piel"
+ ],
+ "spreadred": [
+  "piel roja caliente e hinchada",
+  "infeccion de la piel",
+  "celulitis",
+  "piel roja e hinchada",
+  "enrojecimiento que se extiende",
+  "piel roja que se extiende",
+  "piel caliente e hinchada"
+ ],
+ "hives": [
+  "urticaria",
+  "ronchas",
+  "ronchas que pican",
+  "habones",
+  "ronchas con comezon"
+ ],
+ "mole": [
+  "lunar",
+  "un lunar o mancha nuevo",
+  "lunar que cambia",
+  "lunar nuevo",
+  "lunar raro",
+  "mancha nueva en la piel",
+  "lunar que crece"
+ ],
+ "slowheal": [
+  "cortadas o llagas que tardan en sanar",
+  "heridas que no sanan",
+  "heridas que no cierran",
+  "tarda en sanar",
+  "llagas que no sanan",
+  "cicatriza lento"
+ ],
+ "breast": [
+  "bulto en el seno",
+  "bolita en el seno",
+  "bulto en la axila",
+  "bolita en la axila",
+  "bulto o cambio en el seno",
+  "cambio en el seno",
+  "bulto en el pecho de mujer",
+  "bolita en el pecho de mujer"
+ ],
+ "legswell": [
+  "una pierna hinchada",
+  "pierna hinchada",
+  "pantorrilla hinchada",
+  "dolor de pantorrilla",
+  "coagulo",
+  "coagulo en la pierna",
+  "pierna roja"
+ ],
+ "ankles": [
+  "tobillos hinchados",
+  "pies hinchados",
+  "ambos tobillos o pies hinchados",
+  "se me hinchan los pies",
+  "se me hinchan los tobillos",
+  "piernas hinchadas"
+ ],
+ "joint": [
+  "dolor de articulaciones",
+  "dolor en las articulaciones",
+  "me duelen las coyunturas",
+  "dolor de coyunturas",
+  "artritis",
+  "articulaciones adoloridas",
+  "dolor de rodillas"
+ ],
+ "back": [
+  "dolor de espalda",
+  "me duele la espalda",
+  "dolor de cintura",
+  "dolor en la espalda baja",
+  "dolor de espalda baja",
+  "dolor lumbar"
+ ],
+ "tremor": [
+  "temblor",
+  "temblores",
+  "manos temblorosas",
+  "me tiemblan las manos",
+  "tiemblan las manos",
+  "manos temblando",
+  "temblor en las manos"
+ ],
+ "slowmove": [
+  "movimientos lentos",
+  "movimientos lentos o rigidez",
+  "rigidez",
+  "muy lento al moverme",
+  "muy lenta al moverme",
+  "arrastro los pies",
+  "lentitud",
+  "musculos rigidos",
+  "camino arrastrando los pies"
+ ]
+}
