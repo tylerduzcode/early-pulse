@@ -229,7 +229,7 @@ function erShow(pt, label){
   $("er_status").innerHTML=`<span data-t>Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.</span>${unv?` <span translate="no">${esc(unv.h[0])}</span> <span data-t>is closer, but federal data doesn't list emergency services there. Call to check, and if it does have an ER, enter its drive time above:</span> <span translate="no">${esc(unv.h[5])}</span>`:""}`;
 }
 async function erFind(){
-  const z=$("er_zip").value.replace(/D/g,"").slice(0,5);
+  const z=$("er_zip").value.replace(/\D/g,"").slice(0,5);   // digits only, so " 55901" and "55901-1234" both work
   if(z.length!==5){ $("er_status").textContent="Enter a 5-digit US ZIP code."; return; }
   await erLoad(); if(!ER) return;
   const pt=zipPoint(z); if(!pt){ $("er_status").textContent=`ZIP code ${z} wasn't found. Check it and try again.`; return; }

@@ -29,5 +29,6 @@ const sxEs = fs.existsSync(__dirname+"/i18n/sx-es.json") ? fs.readFileSync(__dir
 const app = "const SX_ES = "+JSON.stringify(JSON.parse(sxEs))+";\n" + ["src/prelude.js","src/conditions.js","src/heart.js","src/diabetes-ui.js","src/lung-ui.js","src/parkinsons-ui.js","src/breast-ui.js","src/more-ui.js","src/stroke-ui.js","src/bp-ui.js","src/symptoms-kb.js","src/symptoms-ui.js","src/prevent-ui.js","src/legal-ui.js","src/app.js","src/i18n.js"].map(p).join("\n");
 // Leaflet 1.9.4 (BSD-2-Clause, see src/vendor/LEAFLET-LICENSE): stylesheet inlined, script from cdnjs (the phone app swaps in a local copy)
 const leafletCss = "<style>/* Leaflet 1.9.4 */\n" + p("src/vendor/leaflet.css") + "</style>\n";
-const leafletJs = '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>\n';
+// integrity: the browser refuses the file unless it matches Leaflet 1.9.4 byte for byte (checked against the npm copy)
+const leafletJs = '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>\n';
 fs.writeFileSync(__dirname+"/early-pulse.html", p("src/head.html").replace("/*FONTS*/", p("src/fonts.css")) + "\n" + leafletCss + views + "\n" + leafletJs + "<script>\n" + models + parkMeta + "</script>\n<script>\n" + app + "</script>\n");

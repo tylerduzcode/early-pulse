@@ -2,7 +2,12 @@
 const HEART_KEY = "earlypulse.history.v1";
 const isNum = v => typeof v === "number" && isFinite(v);
 const show = v => isNum(v) ? v : "–";          // never print NaN / null
-function loadList(key){ try{ const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+// Saved history is shown in tables. Every site on tylerduzcode.github.io shares this browser storage, so treat what
+// comes back as untrusted: keep only entries that are objects, and strip < and > from every saved text so nothing
+// stored here (or planted by another page) can ever become HTML.
+const cleanSaved = x => typeof x==="string" ? x.replace(/[<>]/g,"") : Array.isArray(x) ? x.map(cleanSaved)
+  : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,cleanSaved(v)])) : x;
+function loadList(key){ try{ const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v.filter(e=>e && typeof e==="object" && !Array.isArray(e)).map(cleanSaved) : []; }catch(e){ return []; } }
 function saveList(key, h){ try{ localStorage.setItem(key, JSON.stringify(h)); return true; }catch(e){ return false; } }
 let heartHist = loadList(HEART_KEY);
 let isExample = false;

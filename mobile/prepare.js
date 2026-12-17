@@ -3,8 +3,9 @@
 const fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto");
 const root = path.join(__dirname, "..");
 require(path.join(root, "build.js"));            // rebuild early-pulse.html from early-pulse.src.html + ml.js
-const body = fs.readFileSync(path.join(root, "early-pulse.html"), "utf8").replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>', '<script src="leaflet.js"></script>');
-const page = `<!doctype html>
+const body = fs.readFileSync(path.join(root, "early-pulse.html"), "utf8").replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet\/1\.9\.4\/leaflet\.js"[^>]*><\/script>/, '<script src="leaflet.js"></script>');
+if (!body.includes('<script src="leaflet.js"></script>')) throw new Error("Leaflet script tag not found");
+let page = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -37,6 +38,16 @@ if ("serviceWorker" in navigator && !window.Capacitor && /^https?:$/.test(locati
 </body>
 </html>
 `;
+// Content-Security-Policy: only the page's own scripts may run (each inline script is allowed by the SHA-256 hash of its
+// exact text, so injected script can't), and the app only talks to itself, plus OpenStreetMap for street map images.
+// GitHub Pages can't send security headers, so the policy is a <meta> tag. (frame-ancestors can't be set this way.)
+// Browsers turn CRLF into LF before hashing a script, and Windows checkouts give the sources CRLF, so normalize first
+page = page.replace(/\r\n?/g, "\n");
+const hashes = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
+const csp = ["default-src 'self'", `script-src 'self' ${hashes.join(" ")}`, "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://tile.openstreetmap.org", "font-src 'self'", "connect-src 'self'", "media-src 'self' blob:",
+  "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join("; ");
+page = page.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
 const www = path.join(__dirname, "www");
 fs.rmSync(path.join(www, "data", "heart.csv"), { force: true });            // replaced by heart-combined.csv
 fs.mkdirSync(path.join(www, "data"), { recursive: true });

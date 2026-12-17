@@ -1,0 +1,2 @@
+# The website page carries hashes of its own scripts (Content-Security-Policy), so its bytes must not change
+mobile/www/index.html -text

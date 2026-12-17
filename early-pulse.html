@@ -2108,7 +2108,7 @@ button.danger[data-armed="1"]{background:var(--bad);color:#fff}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* Early Pulse ML core: trains on the UCI Heart Disease data (Cleveland, Hungary, VA Long Beach, Switzerland).
    Pure JavaScript, no libraries: CSV parsing, encoding, softmax (logistic) regression, k-nearest neighbours, evaluation. */
@@ -2626,7 +2626,12 @@ function matchConditions(r, modelP){
 const HEART_KEY = "earlypulse.history.v1";
 const isNum = v => typeof v === "number" && isFinite(v);
 const show = v => isNum(v) ? v : "–";          // never print NaN / null
-function loadList(key){ try{ const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+// Saved history is shown in tables. Every site on tylerduzcode.github.io shares this browser storage, so treat what
+// comes back as untrusted: keep only entries that are objects, and strip < and > from every saved text so nothing
+// stored here (or planted by another page) can ever become HTML.
+const cleanSaved = x => typeof x==="string" ? x.replace(/[<>]/g,"") : Array.isArray(x) ? x.map(cleanSaved)
+  : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,cleanSaved(v)])) : x;
+function loadList(key){ try{ const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v.filter(e=>e && typeof e==="object" && !Array.isArray(e)).map(cleanSaved) : []; }catch(e){ return []; } }
 function saveList(key, h){ try{ localStorage.setItem(key, JSON.stringify(h)); return true; }catch(e){ return false; } }
 let heartHist = loadList(HEART_KEY);
 let isExample = false;
@@ -4305,7 +4310,7 @@ function erShow(pt, label){
   $("er_status").innerHTML=`<span data-t>Nearest confirmed emergency room is about ${mins} minutes away. Your caution level below is set from this.</span>${unv?` <span translate="no">${esc(unv.h[0])}</span> <span data-t>is closer, but federal data doesn't list emergency services there. Call to check, and if it does have an ER, enter its drive time above:</span> <span translate="no">${esc(unv.h[5])}</span>`:""}`;
 }
 async function erFind(){
-  const z=$("er_zip").value.replace(/D/g,"").slice(0,5);
+  const z=$("er_zip").value.replace(/\D/g,"").slice(0,5);   // digits only, so " 55901" and "55901-1234" both work
   if(z.length!==5){ $("er_status").textContent="Enter a 5-digit US ZIP code."; return; }
   await erLoad(); if(!ER) return;
   const pt=zipPoint(z); if(!pt){ $("er_status").textContent=`ZIP code ${z} wasn't found. Check it and try again.`; return; }
